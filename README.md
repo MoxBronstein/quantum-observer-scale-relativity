@@ -3,6 +3,7 @@
 
 **Author:** Mox Bronstein
 
+[![DOI](https://zenodo.org/badge/github/1510243812.svg)](https://doi.org/10.5281/zenodo.25604910)
 [![Preprint EN](https://img.shields.io/badge/Preprint-English%20PDF-1b4f72.svg)](papers/scale_relativity/manuscript_en.pdf)
 [![Preprint ZH](https://img.shields.io/badge/Preprint-中文版%20PDF-a93226.svg)](papers/scale_relativity/manuscript_zh.pdf)
 [![Reproducibility](https://img.shields.io/badge/Audit-REPRODUCIBILITY.md-1e8449.svg)](REPRODUCIBILITY.md)
