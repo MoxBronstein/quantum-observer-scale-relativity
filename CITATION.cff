@@ -1,12 +1,19 @@
 cff-version: 1.2.0
-message: "If you use the preprints, figures, datasets, or simulation code from this repository, please cite it using the metadata below."
+message: "If you use the preprints, figures, datasets, or simulation code from this repository, please cite either the concept DOI (all versions) or the specific immutable Zenodo version DOI below."
 title: "Scale Relativity of Finite Quantum Observers: Conservation-Law Amplification, Autonomous Clock Backaction, and Local Thermodynamic Causality"
 type: software
 authors:
   - family-names: "Bronstein"
     given-names: "Mox"
-version: "1.0.0"
+version: "1.0.1"
 doi: "10.5281/zenodo.25604910"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25604910"
+    description: "Zenodo concept DOI representing all versions (always resolves to the latest release)."
+  - type: doi
+    value: "10.5281/zenodo.25604911"
+    description: "Zenodo immutable snapshot DOI for release v1.0.0."
 date-released: "2026-12-24"
 license: "MIT"
 keywords:

@@ -78,8 +78,9 @@ quantum-observer-scale-relativity/
 ├── REPRODUCIBILITY.md                        # Theorem <-> Script <-> JSON <-> Figure traceability & failure audit log
 ├── reproduce.py                              # One-click --verify-only / --full reproduction driver
 ├── requirements.txt                          # Minimal Python dependencies (numpy, scipy, matplotlib)
-├── CITATION.cff                              # CFF 1.2.0 citation metadata (GitHub "Cite this repository")
-├── LICENSE                                   # MIT License (code)
+├── CITATION.cff                              # CFF 1.2.0 citation metadata (concept + version DOIs)
+├── LICENSE                                   # Standard MIT License (code)
+├── LICENSE-SCOPE.md                          # Dual-license scope (code MIT / papers CC BY 4.0)
 ├── .gitignore                                # Excludes LaTeX/Python/Drive temporary artifacts
 │
 ├── papers/
@@ -124,6 +125,8 @@ This repository documents an open human–AI collaborative exploration in quantu
 
 ---
 
-## License
+## License & Citation
 
-All simulation, plotting, and reproduction code in this repository is licensed under the [MIT License](LICENSE) (Copyright © 2026 Mox Bronstein). All English and Chinese preprints (`.tex` / `.pdf`), theoretical drafts, and figures under `papers/` are licensed under [CC BY 4.0](papers/LICENSE-CC-BY-4.0.txt).
+All simulation, plotting, and reproduction code in this repository is licensed under the [MIT License](LICENSE) (Copyright © 2026 Mox Bronstein). All English and Chinese preprints (`.tex` / `.pdf`), theoretical drafts, and figures under `papers/` are licensed under [CC BY 4.0](papers/LICENSE-CC-BY-4.0.txt) (see [LICENSE-SCOPE.md](LICENSE-SCOPE.md) for the exact scope split).
+
+To cite the project as a whole (always resolving to the latest release), use the Zenodo concept DOI [`10.5281/zenodo.25604910`](https://doi.org/10.5281/zenodo.25604910); to cite an immutable snapshot, use the corresponding Zenodo version DOI (e.g., [`10.5281/zenodo.25604911`](https://doi.org/10.5281/zenodo.25604911) for `v1.0.0`; see [`CITATION.cff`](CITATION.cff) and Zenodo's **Versions** panel).
