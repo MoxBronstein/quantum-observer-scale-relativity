@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use the preprints, figures, datasets, or simulation code from this repository, please cite it using the metadata below."
+title: "Scale Relativity of Finite Quantum Observers: Conservation-Law Amplification, Autonomous Clock Backaction, and Local Thermodynamic Causality"
+type: software
+authors:
+  - family-names: "Bronstein"
+    given-names: "Mox"
+version: "1.0.0"
+date-released: "2026-12-24"
+license: "MIT"
+keywords:
+  - quantum measurement
+  - quantum reference frames
+  - Wigner-Araki-Yanase theorem
+  - decoherence-free subspaces
+  - autonomous quantum clocks
+  - Quantum Darwinism
+  - Universal Lindblad Equation
+  - thermodynamic irreversibility
+  - no-signaling

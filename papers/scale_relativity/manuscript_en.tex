@@ -1,0 +1,716 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.80}
+\setlength{\emergencystretch}{1.5em}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\arccosh}{\operatorname{arccosh}}
+\newcommand{\Neel}{\mathrm{N\acute{e}el}}
+\newcommand{\QRF}{\mathrm{QRF}}
+\newcommand{\DFS}{\mathrm{DFS}}
+\newcommand{\ULE}{\mathrm{ULE}}
+\newcommand{\FTL}{\mathrm{FTL}}
+\newcommand{\scr}{\mathrm{scr}}
+\newcommand{\stab}{\mathrm{stab}}
+\newcommand{\win}{\mathrm{win}}
+\newcommand{\post}{\mathrm{post}}
+\newcommand{\br}{\mathrm{br}}
+\newcommand{\disp}{\mathrm{disp}}
+\newcommand{\latch}{\mathrm{latch}}
+\newcommand{\flip}{\mathrm{flip}}
+\newcommand{\tun}{\mathrm{tun}}
+\newcommand{\pump}{\mathrm{pump}}
+\newcommand{\Zeno}{\mathrm{Zeno}}
+\newcommand{\diss}{\mathrm{diss}}
+\newcommand{\cond}{\mathrm{cond}}
+\newcommand{\tot}{\mathrm{tot}}
+\newcommand{\typ}{\mathrm{typ}}
+\newcommand{\rel}{\mathrm{rel}}
+\newcommand{\imp}{\mathrm{imp}}
+\newcommand{\thrm}{\mathrm{th}}
+\newcommand{\bath}{\mathrm{bath}}
+\newcommand{\Lamb}{\mathrm{Lamb}}
+\newcommand{\ssstate}{\mathrm{ss}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\id}{\mathbb{I}}
+
+\title{\textbf{Scale Relativity of Finite Quantum Observers:\\ Conservation-Law Amplification, Autonomous Clock Backaction, and Local Thermodynamic Causality}}
+\author{Mox Bronstein}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Standard formulations of quantum measurement and relativistic timekeeping rely on complementary idealizations: measuring devices are treated as infinite classical exteriors, while clocks are treated as zero-backaction probes of unbounded energy bandwidth. Here we develop a scale-free dynamical framework in which measurement fidelity, redundant classical objectivity, temporal backaction, and thermodynamic irreversibility are determined solely by dimensionless relative resource ratios between an observed system $S$ and a finite physical observer $O$, without introducing absolute length, mass, or collapse-rate constants. We prove six main theorems supported by small-scale numerical verification. Pure $SU(2)$-conserving two-body exchange obeys a $1/N_O$ single-quantum no-amplification bound, showing that conservation-compatible broadcasting requires charge-neutral encoding inside a symmetry-protected decoherence-free subspace (DFS), where Wigner--Araki--Yanase (WAY) measurement errors cross over smoothly as a function of $\eta_{\QRF} = 2\Delta L_F / N_S$. Coupling the DFS register to an autonomous finite-bandwidth tight-binding clock yields an exact Chebyshev transmission barrier, sub-barrier $\Pi_{\br}^4$ conditional dispersive decoherence, a scaling split between transient ($\Omega_C \propto \sqrt{N_R}$) and persistent ($\Omega_C \propto N_R$) bandwidth thresholds, sector-selective reverse filtering above the latching limit, and---when the clock also serves as the energy reference frame---a four-regime phase diagram with an optimal wavepacket width $\sigma_C^*$. Coupling the bistable register to a local thermal bath via the Universal Lindblad Equation reveals a double-sided thermodynamic habitable zone bounded by high-temperature melting and low-temperature ground-state cat pumping, whose logarithmic width opens linearly with $N_R$, while local dissipation inelastically lifts super-band clock reflection and converts closed-clock bandwidth into entropy production $\Sigma_O$. Finally, we prove a local thermodynamic causality theorem: observer-carried finite-temperature baths preserve exact no-signaling ($D_{\FTL} \equiv 0$), whereas any shared nonlocal finite-temperature bath generates Kramers--Kronig-enforced positive Lamb-shift signaling. Four mesoscopic signatures testable on 8--12 qubit superconducting and trapped-ion chains are identified.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Textbook quantum mechanics and relativity both idealize the observer. In quantum theory, a measuring device is treated as an external classical system with effectively infinite Hilbert-space capacity and zero conservation-law backaction, making projective readout decoupled from the unitary evolution of the observed system. In relativity, ideal clocks and rods are treated as arbitrarily sharp spacetime probes whose energy bandwidth, mass, and interaction recoil are taken to zero. While both idealizations work well in macroscopic laboratory settings, neither holds when the observer is itself a finite quantum many-body system sharing energy, conserved charges, and dynamical degrees of freedom with the system under study.
+
+Five lines of work are relevant here. First, quantum reference frame (QRF) theory~\cite{Bartlett2007,Loveridge2018,Giacomini2019} eliminates external classical frames via group-averaging or symmetry constraints, demonstrating the frame-relativity of superposition and entanglement and showing that finite-dimensional frames degrade sharp observables into approximate positive operator-valued measures; complementary resource-theoretic studies have further linked quantum reference frames and catalytic coherence to thermodynamic constraints under time-translation symmetry~\cite{Aberg2014,Lostaglio2015,Popescu2018}. However, QRF analyses are predominantly kinematic or resource-theoretic; they do not incorporate the dynamical competition between multi-copy classical broadcasting and internal many-body scrambling. Second, the Page--Wootters relational time formalism~\cite{Page1983,Giovannetti2015} derives conditional Schr\"odinger evolution from a global Hamiltonian constraint, yet quantitative studies have mostly focused on perturbative phase errors proportional to $\Delta E_S / \Omega_C$ in few-body systems rather than the nonlinear backaction transitions of an observer acting simultaneously as a finite clock and a many-body memory.
+
+Along a third axis, Salecker--Wigner clock bounds~\cite{Salecker1958}, the Wigner--Araki--Yanase (WAY) theorem~\cite{Wigner1952,Araki1960,Ozawa2002}, its asymmetry resource-theory formulation~\cite{Ahmadi2013}, covariant no-broadcasting theorems for quantum asymmetry and coherence~\cite{Lostaglio2019,Marvian2019}, and finite-dimensional autonomous quantum clocks~\cite{Woods2019} establish rigorous trade-offs between conserved-quantity variance, asymmetry, clock dimension, and single-shot gate or measurement fidelity, but leave open how conservation laws interact with macroscopic multi-fragment redundancy and persistent record stabilization. Fourth, Quantum Darwinism (QD)~\cite{Zurek2009}, Spectrum Broadcast Structures (SBS)~\cite{Horodecki2015,Le2019}, and spin-environment amplification studies~\cite{Riedel2012,Zwolak2014,Zwolak2016} formalize classical objectivity through redundant information proliferation across environment fragments ($R_\delta \ge 2$ and positive tripartite mutual information $I_3 > 0$), with recent circuit-QED analyses highlighting how mesoscopic objectivity depends explicitly on observer resources~\cite{Feller2023}; yet these treatments typically assume an external ideal time parameter, and finite many-body registers with internal scrambling interactions generically degrade objective plateaus into delocalized, information-scrambling regimes where no local fragment holds classical information~\cite{Riedel2012}. Fifth, thermodynamic uncertainty relations, autonomous clock precision bounds~\cite{Erker2017}, and the third law of quantum measurement~\cite{Guryanova2020} quantify the diverging entropic cost of ideal projective readout and high-accuracy ticks, but are typically formulated as single-point inequalities rather than coupled dynamical phase diagrams bridging reversible coherence, persistent objectivity, scrambling, and clock stalling.
+
+A central structural question therefore remains open: \emph{can measurement fidelity, redundant classical objectivity, clock backaction, and thermodynamic irreversibility emerge from a single dynamical framework containing no absolute length, mass, or collapse-rate constants, in which every phase boundary is determined solely by dimensionless relative resource ratios between the observer $O$ and the system $S$?}
+
+To answer this question without introducing ad hoc modifications of quantum mechanics, we enforce five physical consistency requirements throughout this work:
+\begin{enumerate}
+\item \emph{Absence of absolute scale constants}: No fixed background length, mass, or spontaneous collapse rate (such as those constrained by underground radiation searches, cantilever heating bounds, and short-range force tests~\cite{Bassi2013,Vinante2020,Lee2020}) is introduced into the fundamental equations.
+\item \emph{Fluctuation--dissipation separation from gravity}: An infinite-temperature ($\beta = 0$) symmetric decoherence bath has an identically vanishing retarded linear response function, $\chi(t) = +i\theta(t)\langle[\hat{O}(t),\hat{O}(0)]\rangle_{\beta=0} \equiv 0$, and therefore cannot mediate any conservative potential. All clock delays and reflections studied here arise from local interaction energetics and conservation laws, without gravitational unification claims.
+\item \emph{Preservation of vacuum Lorentz invariance}: No cosmological preferred rest frame or vacuum ultraviolet cutoff is postulated; finite energy bandwidths $\Omega_C$, reference-frame spreads $\Delta L_F$, and bath inverse temperatures $\beta_O$ belong exclusively to the internal proper-frame resources of a localized physical observer.
+\item \emph{Linearity, smooth crossovers, and zero exogenous heating}: No state-dependent nonlinearities or piecewise threshold switches are permitted. Isolated systems exhibit zero spontaneous heating, closed-system measurements conserve total free energy, and the transition from microscopic coherence to macroscopic objectivity proceeds smoothly.
+\item \emph{Local thermodynamic causality}: Every finite-temperature thermal bath ($\beta_O > 0$) is local to the observer that carries it; spacelike-separated observers never share a finite-temperature bath.
+\end{enumerate}
+
+The scale-free structure of any theory satisfying these requirements is constrained immediately by dimensional analysis.
+
+\begin{lemma}[Dimensional Locking]\label{lem:dim_lock}
+Let the closed unitary dynamics of a system $S$ and a finite physical observer $O$ contain no absolute length, mass, time, or collapse-rate constants, so that all dimensionful parameters reside in the interaction and internal energy scales $\{\omega_S, g, J_{\scr}, \kappa, \Omega_C\}$ (with $\hbar = 1$) together with finite Hilbert-space dimensions $\{d_S, d_F, d_R, d_C\}$. By the Buckingham $\Pi$ theorem, every dimensionless informational or dynamical order parameter---such as interferometric visibility $V$, tripartite mutual information $I_3$, redundancy $R_\delta$, transmission probability $T$, and measurement error $P_{\mathrm{err}}$---depends exclusively on the vector of dimensionless relative resource ratios $\bm{\Pi} = (\eta_{\QRF}, \Pi_\omega, \Pi_{\br}, \Pi_{\scr}, \Pi_{\latch}, \Pi_S, W, \sigma_C)$, and any emergent effective rate $\Gamma$ must scale as $\Gamma = \omega_{\mathrm{dyn}}\,\mathcal{F}(\bm{\Pi})$ for an intrinsic dynamical frequency $\omega_{\mathrm{dyn}}$. Extending the observer to include a local thermal bath at inverse temperature $\beta_O$ supplements $\bm{\Pi}$ with the dimensionless thermodynamic ratios $(\Pi_{\flip}, \Pi_\beta, \Pi_{\thrm})$.
+\end{lemma}
+
+The rest of the paper is organized as follows. In Sec.~\ref{sec:way_dfs}, we prove a single-quantum no-amplification bound for pure $SU(2)$-conserving exchange, construct a symmetry-protected $2N_R$-spin logical DFS register, and establish the smooth WAY--QRF crossover across $N_S \in \{1,2\}$. In Sec.~\ref{sec:clock}, we replace external pulse timing with an autonomous finite-bandwidth tight-binding clock, derive exact Chebyshev barrier reflection, sub-barrier $\Pi_{\br}^4$ conditional dispersive decoherence, the $\sqrt{N_R}$ versus $N_R$ persistence scaling law, sector-selective reverse filtering, and the combined $C \equiv F$ four-regime phase diagram. Section~\ref{sec:thermo} introduces local finite-temperature dissipation via the Universal Lindblad Equation, deriving the double-sided thermodynamic habitable zone, its exponential opening with $N_R$, and the quantitative conversion between closed-clock bandwidth $\Omega_C$ and open-system entropy production $\Sigma_O$. Section~\ref{sec:causality} proves the local thermodynamic causality theorem contrasting observer-carried KMS baths against shared nonlocal baths. Finally, Sec.~\ref{sec:discussion} outlines four falsifiable mesoscopic signatures for 8--12 qubit quantum processors and clarifies the scope and interpretive boundaries of our results.
+
+\section{Conservation Laws and Symmetry-Protected Amplification}\label{sec:way_dfs}
+
+When a quantum measurement respects an additive global conservation law, two distinct requirements compete: reading out a system observable that does not commute with the conserved charge requires a reference frame carrying coherence across charge sectors, whereas broadcasting the outcome redundantly to many register fragments requires macroscopic amplification. Before constructing a register capable of both tasks, we establish that the simplest two-body symmetric exchange interaction cannot amplify a single quantum into a macroscopic objective record.
+
+\subsection{Single-Quantum No-Amplification under Pure \texorpdfstring{$SU(2)$}{SU(2)} Exchange}
+
+\begin{lemma}[Single-Quantum No-Amplification]\label{lem:no_amp}
+Let a single-qubit system $S$ with spin operator $\hat{\mathbf{s}}_S = \frac{1}{2}\bm{\sigma}_S$ interact with an $N_O$-qubit observer $O$ having collective spin $\hat{\mathbf{J}}_O = \frac{1}{2}\sum_{k=1}^{N_O}\bm{\sigma}_k$ under the $SU(2)$-conserving exchange Hamiltonian $H = g\,\hat{\mathbf{s}}_S \cdot \hat{\mathbf{J}}_O$. Suppose $O$ is initialized in the spin-coherent state $|\phi_O(0)\rangle = |\mathbf{n}\rangle^{\otimes N_O} \equiv |J_O, +J_O\rangle_{\mathbf{n}}$ with $J_O = N_O/2$. Then for all evolution times $t \ge 0$, the reduced density matrices induced on any single observer qubit $k \in \{1,\dots,N_O\}$ by the orthogonal system branches $|\pm_{\mathbf{n}}\rangle_S$ satisfy
+\begin{equation}\label{eq:no_amp_bound}
+D\bigl(\rho_{O_k}^{(+)}(t),\,\rho_{O_k}^{(-)}(t)\bigr) \le \frac{1}{N_O},
+\qquad
+I(S:O_1) = \mathcal{O}\!\left(\frac{\ln N_O}{N_O}\right) \xrightarrow{\;N_O \to \infty\;} 0,
+\end{equation}
+where $D(\rho,\sigma) = \frac{1}{2}\|\rho-\sigma\|_1$ is the trace distance. Consequently, pure two-body conserving exchange cannot produce a macroscopic Quantum Darwinism plateau ($R_\delta = 0$).
+\end{lemma}
+
+\begin{proof}
+Using $\hat{\mathbf{s}}_S \cdot \hat{\mathbf{J}}_O = \frac{1}{2}(\hat{\mathbf{J}}_{\tot}^2 - \frac{3}{4} - \hat{\mathbf{J}}_O^2)$ and quantizing along $\mathbf{n}$, the branch $|+_{\mathbf{n}}\rangle_S |J_O, +J_O\rangle_{\mathbf{n}}$ is an exact eigenstate of total spin $J_{\tot} = J_O + \frac{1}{2}$ with eigenvalue $+\frac{g N_O}{4}$, so $\rho_{O_k}^{(+)}(t) \equiv |+_{\mathbf{n}}\rangle\langle +_{\mathbf{n}}|$ for all $t$. The orthogonal branch $|-_{\mathbf{n}}\rangle_S |J_O, +J_O\rangle_{\mathbf{n}}$ carries total magnetic quantum number $M_{\tot} = J_O - \frac{1}{2}$ and lies inside the two-dimensional invariant subspace spanned by $|J_O \pm \frac{1}{2}, J_O - \frac{1}{2}\rangle$:
+\begin{align}
+\bigl|J_O+\tfrac{1}{2},\,J_O-\tfrac{1}{2}\bigr\rangle &= \frac{1}{\sqrt{N_O+1}}\,|-_{\mathbf{n}}\rangle|J_O,J_O\rangle + \sqrt{\frac{N_O}{N_O+1}}\,|+_{\mathbf{n}}\rangle|J_O,J_O-1\rangle, \quad E_+ = +\frac{g N_O}{4}, \\
+\bigl|J_O-\tfrac{1}{2},\,J_O-\tfrac{1}{2}\bigr\rangle &= \sqrt{\frac{N_O}{N_O+1}}\,|-_{\mathbf{n}}\rangle|J_O,J_O\rangle - \frac{1}{\sqrt{N_O+1}}\,|+_{\mathbf{n}}\rangle|J_O,J_O-1\rangle, \quad E_- = -\frac{g(N_O+2)}{4}.
+\end{align}
+Thus $O$ remains trapped in $\mathrm{span}\{|J_O,J_O\rangle, |J_O,J_O-1\rangle\}$, where the singly excited Dicke state is the symmetric $W$-state $|J_O,J_O-1\rangle = N_O^{-1/2}\sum_{k=1}^{N_O}|-_{\mathbf{n}}\rangle_k\bigotimes_{j\ne k}|+_{\mathbf{n}}\rangle_j$. Tracing over $S$ and all observer qubits except $k$ yields
+\begin{equation}
+\rho_{O_k}^{(-)}(t) = \left(1 - \frac{p_1(t)}{N_O}\right)|+_{\mathbf{n}}\rangle\langle +_{\mathbf{n}}| + \frac{p_1(t)}{N_O}\,|-_{\mathbf{n}}\rangle\langle -_{\mathbf{n}}|,
+\qquad
+p_1(t) = \frac{4N_O}{(N_O+1)^2}\sin^2\!\left(\frac{g(N_O+1)t}{4}\right) \le 1.
+\end{equation}
+Therefore $D(\rho_{O_k}^{(+)}(t),\rho_{O_k}^{(-)}(t)) = p_1(t)/N_O \le 1/N_O$, and the Fannes--Audenaert continuity bound for von Neumann entropy implies $I(S:O_1) = \mathcal{O}((\ln N_O)/N_O) \to 0$.
+\end{proof}
+
+Exact numerical integration across $N_O \in \{2,4,6,8,12,16,32\}$ reproduces the analytic excitation probability $p_1(t)$ to machine precision ($\le 1.57\times 10^{-15}$, with a full 32-dimensional cross-check at $N_O=4$ agreeing to $8.88\times 10^{-16}$), yielding $\max_t D(\rho_{O_1}^{(+)},\rho_{O_1}^{(-)}) = 0.4444$ at $N_O=2$ falling monotonically to $0.00367$ at $N_O=32$, while for a system initialized in the equal-weight superposition $(|+_{\mathbf{n}}\rangle + |-_{\mathbf{n}}\rangle)/\sqrt{2}$, the temporal maximum of single-fragment mutual information $\max_t I(S:O_1)$ drops from $0.355$ bits to $0.0144$ bits, as shown in Fig.~\ref{fig:way_dfs}(a). The physical lesson of Lemma~\ref{lem:no_amp} is structural: to achieve macroscopic multi-copy amplification while honoring an additive conservation law, the observer must decouple the charge-bearing reference frame $F$ from a charge-neutral register $R$ whose pointer states amplify at zero net charge cost. This separation also clarifies the relation to the covariant no-broadcasting theorems of Lostaglio and M\"uller~\cite{Lostaglio2019} and Marvian and Spekkens~\cite{Marvian2019}, which prove that quantum asymmetry (coherence relative to a conserved charge) cannot be broadcast across multiple copies. Our construction fully respects those no-go theorems: the finite reference frame $F$ supplies and pays the WAY asymmetry cost required to access the non-commuting system observable, whereas redundant multi-copy broadcasting propagates classical pointer information encoded inside a charge-neutral, symmetry-protected decoherence-free subspace (DFS)~\cite{Zanardi1997,Lidar1998} carrying $L_R = 0$ and zero net asymmetry.
+
+\subsection{\texorpdfstring{$2N_R$}{2NR} Logical DFS Encoding and Operator Separation}
+
+Consider the tripartite Hilbert space $\mathcal{H}_S \otimes \mathcal{H}_F \otimes \mathcal{H}_R$ endowed with a global additive $U(1)$ conserved charge $\hat{L}_{\tot} = \hat{L}_S + \hat{L}_F + \hat{L}_R$ and resonant free Hamiltonian $H_0 = \omega_0 \hat{L}_{\tot}$. The observed system $S$ consists of $N_S \in \{1,2\}$ qubits with $\hat{L}_S = \frac{1}{2}\sum_{a=1}^{N_S}\sigma_a^z$ (using $\sigma^z|0\rangle = +|0\rangle$, $\sigma^z|1\rangle = -|1\rangle$, $\sigma^+|1\rangle=|0\rangle$, $\sigma^-|0\rangle=|1\rangle$). The reference frame $F$ occupies the $N_F$-qubit symmetric Dicke sector $J_F = N_F/2$ (dimension $d_F = N_F + 1$) with $\hat{L}_F = \hat{J}_F^z = \sum_{m=-J_F}^{J_F} m\,|J_F,m\rangle\langle J_F,m|$. The register $R$ is encoded in $2N_R$ physical spins grouped into $N_R$ pairs $(2\alpha-1, 2\alpha)$ ($\alpha=1,\dots,N_R$), each spanning the zero-charge two-dimensional logical DFS $\mathcal{H}_\alpha^{(\DFS)} = \mathrm{span}\{|0_\alpha\rangle_L \equiv |01\rangle,\ |1_\alpha\rangle_L \equiv |10\rangle\}$ (so the $N_R$-pair logical space retains dimension $2^{N_R}$). On each pair we define logical Pauli operators
+\begin{equation}\label{eq:logical_pauli}
+\hat{Z}_\alpha^L \equiv \frac{1}{2}(\sigma_{2\alpha-1}^z - \sigma_{2\alpha}^z),
+\qquad
+\hat{X}_\alpha^L \equiv \sigma_{2\alpha-1}^+\sigma_{2\alpha}^- + \sigma_{2\alpha-1}^-\sigma_{2\alpha}^+,
+\qquad
+\hat{Y}_\alpha^L \equiv -i(\sigma_{2\alpha-1}^+\sigma_{2\alpha}^- - \sigma_{2\alpha-1}^-\sigma_{2\alpha}^+).
+\end{equation}
+
+\begin{lemma}[Logical DFS Algebra and Operator Separation]\label{lem:dfs}
+The logical operators~\eqref{eq:logical_pauli} satisfy standard $SU(2)$ Pauli commutation relations on $\mathcal{H}_\alpha^{(\DFS)}$ and commute identically with the global register charge $\hat{L}_R = \frac{1}{2}\sum_{k=1}^{2N_R}\sigma_k^z$: $[\hat{X}_\alpha^L,\hat{L}_R] = [\hat{Y}_\alpha^L,\hat{L}_R] = [\hat{Z}_\alpha^L,\hat{L}_R] \equiv 0$. Furthermore, three distinct physical roles are algebraically separated:
+\begin{enumerate}
+\item \emph{Writing generator}: $\hat{G}_R \equiv \frac{1}{2}\sum_{\alpha=1}^{N_R}\hat{X}_\alpha^L$ rotates the neutral product ready state $|+_{Y,L}\rangle^{\otimes N_R}$ (where $|+_{Y,L}\rangle = (|0_L\rangle + i|1_L\rangle)/\sqrt{2}$) under impulse $\theta = \pm\pi/2$ into orthogonal macroscopic pointer states,
+\begin{equation}\label{eq:neel_write}
+e^{-i(\pm\frac{\pi}{2})\hat{G}_R}\,|+_{Y,L}\rangle^{\otimes N_R} =
+\begin{cases}
+|0_L\rangle^{\otimes N_R} \equiv |\Neel_+\rangle, & (+),\\
+i^{N_R}|1_L\rangle^{\otimes N_R} \equiv i^{N_R}|\Neel_-\rangle, & (-),
+\end{cases}
+\end{equation}
+yielding maximal single-fragment distinguishability ($R_\delta = N_R$) inside the $L_R = 0$ sector.
+\item \emph{Pointer order parameter and stabilization potential}: $\hat{M}_R \equiv \sum_{\alpha=1}^{N_R}\hat{Z}_\alpha^L$ defines the $U(1)$-conserving collective potential $H_{\stab} = -\kappa \hat{M}_R^2$ ($[H_{\stab},\hat{L}_R] \equiv 0$), whose degenerate minima at $-\kappa N_R^2$ lock $|\Neel_\pm\rangle$.
+\item \emph{Symmetry protection versus writing dispersion}: Any global $U(1)$ collective dephasing channel $\mathcal{D}[\hat{L}_R]$ annihilates all states in $\mathcal{H}_R^{(\DFS)}$ identically ($\mathcal{D}[\hat{L}_R](\rho_{\DFS}) \equiv 0$). Finite-$\eta_{\QRF}$ fluctuations act along $\hat{G}_R$ to induce rotation-angle dispersion rather than pointer stabilization; resistance to internal scrambling instead stems from the $L_R=0$ symmetry sector and the collective potential $-\kappa \hat{M}_R^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Direct evaluation on $|0_L\rangle = |01\rangle$ and $|1_L\rangle = |10\rangle$ gives $\hat{Z}_\alpha^L|0_L\rangle = +|0_L\rangle$, $\hat{Z}_\alpha^L|1_L\rangle = -|1_L\rangle$, $\hat{X}_\alpha^L|0_L\rangle = |1_L\rangle$, and $[\hat{X}_\alpha^L,\hat{Y}_\alpha^L] = 2i\hat{Z}_\alpha^L$. Since each logical operator preserves total spin projection $\frac{1}{2}(\sigma_{2\alpha-1}^z + \sigma_{2\alpha}^z)$ on every pair, all three commute with $\hat{L}_R$, and $\hat{L}_R|_{\mathcal{H}_R^{(\DFS)}} \equiv 0$. On each logical qubit, $e^{\mp i(\pi/4)\hat{X}_\alpha^L} = (\id \mp i\hat{X}_\alpha^L)/\sqrt{2}$, which maps $(|0_L\rangle + i|1_L\rangle)/\sqrt{2}$ to $|0_L\rangle$ ($+$) or $i|1_L\rangle$ ($-$), establishing Eq.~\eqref{eq:neel_write}.
+\end{proof}
+
+Direct numerical comparison on $N_R = 2$ (4 physical spins) confirms this separation: under global $U(1)$ collective noise $\mathcal{D}[\hat{L}_R]$, the logical DFS encoding exhibits $0.0$ Frobenius Lindblad leakage, $0.0$ trace-distance drift over $t = 5$, and preserves $I(S:R_1) = 1.000$ bit, whereas a single-spin $N_R$-qubit encoding using $\hat{G}_R = \hat{J}_R^z$ to write into $|\pm_x\rangle^{\otimes N_R}$ suffers a non-commuting stabilization term ($\|[H_{\stab},\hat{L}_R]\|_F = 5.657$ for $H_{\stab} = -\kappa(\sum_{k=1}^{N_R}\sigma_k^x)^2$, which evaluates exactly to $4\sqrt{2}$ at $\kappa = 1$), Lindblad leakage $0.791$, trace-distance drift $0.601$, and collapse of $I(S:R_1)$ from $1.000$ to $0.0049$ bits.
+
+\subsection{Smooth WAY--QRF Crossover and \texorpdfstring{$N_S \in \{1,2\}$}{NS in {1,2}} Scale Collapse}
+
+We examine two Hermitian, $H_0$-conserving measurement couplings on $\mathcal{H}_S \otimes \mathcal{H}_F \otimes \mathcal{H}_R$. In \emph{Form~I} (normalized Pegg--Barnett relative coupling for $N_S$-qubit cat-basis readout on $\mathcal{H}_S^{(\mathrm{cat})} = \mathrm{span}\{|0^{\otimes N_S}\rangle, |1^{\otimes N_S}\rangle\}$ with effective charge spread $\Delta L_S = N_S/2$ and coherent eigenstates $|\mathrm{GHZ}_\pm\rangle_S = (|0^{\otimes N_S}\rangle \pm |1^{\otimes N_S}\rangle)/\sqrt{2}$),
+\begin{equation}\label{eq:form1}
+H_{\mathrm{int}}^{\mathrm{I}} = g\,\hat{A}_S^{(\rel, N_S)} \otimes \hat{G}_R,
+\qquad
+\hat{A}_S^{(\rel, N_S)} \equiv \left(\prod_{a=1}^{N_S}\sigma_a^+\right)(\hat{E}_F^-)^{N_S} + \left(\prod_{a=1}^{N_S}\sigma_a^-\right)(\hat{E}_F^+)^{N_S},
+\end{equation}
+where $\hat{E}_F^+ = \sum_{m=-J_F}^{J_F-1}|J_F,m+1\rangle\langle J_F,m|$ and $\hat{E}_F^- = (\hat{E}_F^+)^\dagger$. In \emph{Form~II} (unnormalized local additive collective exchange at $N_S = 1$, containing no explicit $N_F$ count or normalization), the identity $\sigma^\pm = \frac{1}{2}(\sigma^x \pm i\sigma^y)$ and $\hat{J}_F^\pm = \hat{J}_F^x \pm i\hat{J}_F^y = \sum_{j=1}^{N_F}\sigma_j^\pm$ yields
+\begin{equation}\label{eq:form2}
+H_{\mathrm{int}}^{\mathrm{II}} = g\bigl(\sigma_S^+\hat{J}_F^- + \sigma_S^-\hat{J}_F^+\bigr)\otimes \hat{G}_R = g\bigl(\sigma_S^x\hat{J}_F^x + \sigma_S^y\hat{J}_F^y\bigr)\otimes \hat{G}_R.
+\end{equation}
+
+\begin{theorem}[Smooth WAY--QRF Crossover and Scale Invariance]\label{thm:way_dfs}
+Define the dimensionless relative resource ratio
+\begin{equation}\label{eq:eta_qrf}
+\eta_{\QRF} \equiv \frac{\Delta L_F}{\Delta L_S} = \frac{2\Delta L_F}{N_S},
+\end{equation}
+where $\Delta L_F$ is the standard deviation of $\hat{L}_F$ in the reference-frame state $|\phi_F\rangle = \sum_{m=-J_F}^{J_F} c_m |J_F,m\rangle$. In the zero-scrambling baseline ($J_{\scr} = \kappa = 0$) at fixed writing impulse $\theta_{\imp} = \pi/2$, the following four properties hold:
+\begin{enumerate}
+\item \emph{Exact free-energy conservation}: $[H_{\mathrm{int}}^{\mathrm{I,II}}, H_0] \equiv 0$. Isolated systems ($g = 0$) undergo zero spontaneous heating; during active measurement ($g > 0$, $\eta_{\QRF} > 0$), energy is exchanged internally between $S$ and $F$ to measure the non-commuting observable while total free energy $\langle H_0\rangle$ remains conserved, with zero exogenous heating.
+\item \emph{Closed-form Form~I crossover and $N_S \in \{1,2\}$ collapse}: Evolving $|\mathrm{GHZ}_+\rangle_S|\phi_F\rangle|+_{Y,L}\rangle^{\otimes N_R}$ for impulse $\theta_{\imp} = g\tau = \pi/2$ populates $|\Neel_+\rangle$, $|\Neel_-\rangle$, and the unrotated zero-kernel state $|+_{Y,L}\rangle^{\otimes N_R}$ with exact probabilities
+\begin{equation}\label{eq:way_exact}
+P(+ \mid \mathrm{GHZ}_+) = \frac{1 - p_{\mathrm{edge}} + \mathcal{O}_{N_S}}{2},\;\;
+P(- \mid \mathrm{GHZ}_+) = \frac{1 - p_{\mathrm{edge}} - \mathcal{O}_{N_S}}{2},\;\;
+P(0 \mid \mathrm{GHZ}_+) = p_{\mathrm{edge}},
+\end{equation}
+where $\mathcal{O}_{N_S} = \sum_{m=-J_F}^{J_F-N_S} c_m^* c_{m+N_S}$ and $p_{\mathrm{edge}} = \frac{1}{2}\sum_{m>J_F-N_S}|c_m|^2 + \frac{1}{2}\sum_{m<-J_F+N_S}|c_m|^2$. For a Gaussian reference packet $c_m \propto \exp[-m^2/(4\Delta L_F^2)]$ well inside the ladder ($J_F \gtrsim 3\Delta L_F \Rightarrow p_{\mathrm{edge}} \ll 1$), the wrong-branch flip probability $P_{\mathrm{err}} \equiv P(- \mid \mathrm{GHZ}_+)$ (distinct from the unrotated boundary kernel weight $P(0) = p_{\mathrm{edge}}$) reduces to
+\begin{equation}\label{eq:way_collapse}
+P_{\mathrm{err}}(\eta_{\QRF}) = \frac{1 - e^{-1/(2\eta_{\QRF}^2)}}{2} \;\xrightarrow{\;\eta_{\QRF} \gg 1\;}\; \frac{1}{4\eta_{\QRF}^2},
+\end{equation}
+depending solely on $\eta_{\QRF} = 2\Delta L_F/N_S$, so $N_S=2$ and $N_S=1$ collapse onto one curve (requiring $4\times$ as many uncorrelated reference spins $N_F$ at $N_S=2$ for identical fidelity).
+\item \emph{Microscopic coherence limit ($\eta_{\QRF} = 1$)}: For $N_S = N_F = 1$ and $|\phi_F\rangle = |+_x\rangle_F$, exact summation gives $p_{\mathrm{edge}} = 1/2$, $\mathcal{O}_1 = 1/2$, so $P(0) = 1/2$, $P(+) = 1/2$, and $P(-) = 0$: half the weight remains in the unrotated kernel $\{|00\rangle,|11\rangle\}$ and half forms maximally entangled Bell pairs, preventing classical projection without any piecewise switch.
+\item \emph{Form~II transverse WAY scaling}: On $|\phi_F\rangle = |+_x\rangle^{\otimes N_F}$, $\hat{J}_F^x$ is an exact eigenstate ($\langle\hat{J}_F^x\rangle = N_F/2$, $\Var(\hat{J}_F^x) \equiv 0$), so the relative WAY backaction arises entirely from the transverse term $\hat{J}_F^y$, whose relative variance obeys $\Var(\hat{J}_F^y)/\langle\hat{J}_F^x\rangle^2 = 1/N_F = \eta_{\QRF}^{-2}$. Fixing the writing impulse $\theta_{\imp} = g\langle\hat{J}_F^x\rangle\tau = g N_F \tau/2 = \pi/2$ yields a transverse disturbance amplitude $\theta_{\imp}/\eta_{\QRF}$ and an $\eta_{\QRF}^{-2}$ error decay free of $g N_F t$ rapid-oscillation artifacts.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Commutation with $H_0 = \omega_0(\hat{L}_S + \hat{L}_F + \hat{L}_R)$ follows from $[\sigma_a^\pm,\hat{L}_S] = \mp\sigma_a^\pm$, $[\hat{E}_F^\mp,\hat{L}_F] = \pm\hat{E}_F^\mp$, $[\hat{J}_F^\mp,\hat{L}_F] = \pm\hat{J}_F^\mp$, and Lemma~\ref{lem:dfs}. On $\mathcal{H}_S^{(\mathrm{cat})} \otimes \mathcal{H}_F$, $\hat{A}_S^{(\rel,N_S)}$ block-diagonalizes into $(2J_F + 1 - N_S)$ two-dimensional subspaces spanned by $|\Phi_m^\pm\rangle = (|0^{\otimes N_S}\rangle|J_F,m\rangle \pm |1^{\otimes N_S}\rangle|J_F,m+N_S\rangle)/\sqrt{2}$ with eigenvalues $\pm 1$, plus $2N_S$ boundary states annihilated by $\hat{A}_S^{(\rel,N_S)}$. Decomposing $|\mathrm{GHZ}_+\rangle_S|\phi_F\rangle$ into these eigenspaces gives $|\langle\Phi_m^\pm|\mathrm{GHZ}_+,\phi_F\rangle|^2 = \frac{1}{4}|c_m \pm c_{m+N_S}|^2$ and kernel weight $p_{\mathrm{edge}}$; summing over $m$ and applying Eq.~\eqref{eq:neel_write} yields Eq.~\eqref{eq:way_exact}. Replacing the sum by a Gaussian integral for $J_F \gtrsim 3\Delta L_F$ gives $\mathcal{O}_{N_S} = \exp[-N_S^2/(8\Delta L_F^2)] = \exp[-1/(2\eta_{\QRF}^2)]$, proving Eq.~\eqref{eq:way_collapse}. Setting $N_S = N_F = 1$ with $c_{\pm 1/2} = 1/\sqrt{2}$ gives Eq.~\eqref{eq:way_exact} directly as $P(0)=P(+)=1/2, P(-)=0$. For Form~II on $|+_x\rangle^{\otimes N_F}$, $\langle\hat{J}_F^x\rangle = N_F/2$, $\Var(\hat{J}_F^x)=0$, and $\Var(\hat{J}_F^y) = N_F/4$, so $\Var(\hat{J}_F^y)/\langle\hat{J}_F^x\rangle^2 = 1/N_F = \eta_{\QRF}^{-2}$.
+\end{proof}
+
+Figure~\ref{fig:way_dfs}(b)--(d) displays the exact numerical verification of Theorem~\ref{thm:way_dfs}. For Gaussian reference packets at $\eta_{\QRF} \ge 2$, the numerical error matches Eq.~\eqref{eq:way_collapse} within a maximum relative deviation of $2.30\times 10^{-3}$, and the $N_S=1$ and $N_S=2$ curves collapse to within $1.53\times 10^{-3}$. For physical binomial spin-coherent states $|+_x\rangle^{\otimes N_F}$, the finite-$N_F$ boundary weight $p_{\mathrm{edge}} = 2^{-N_F}$ produces a finite-size offset at very small $N_F$ (at $\eta_{\QRF}=2.0$, $P_{\mathrm{err}}=0.0376$ for $N_S=1, N_F=4$ versus $0.0590$ for $N_S=2, N_F=16$), which rapidly converges to the collapse curve once $N_F \ge 8$ (relative difference $3.58\%$ at $\eta_{\QRF}=2.83$ and $0.32\%$ at $\eta_{\QRF}=4.0$). Under Form~II [Fig.~\ref{fig:way_dfs}(c)], the algebraic identity~\eqref{eq:form2} and $[H_{\mathrm{int}}^{\mathrm{II}}, H_0]=0$ hold to $0.0$ error, $\Var(\hat{J}_F^x)$ vanishes to $\le 5.7\times 10^{-14}$, and the magnetization error decays smoothly with log-log slope $-2.22$ tracking $\eta_{\QRF}^{-2}$. Across all tested cases, total free-energy conservation holds to $|\Delta\langle H_0\rangle| \le 1.11\times 10^{-15}$ (e.g., for $N_S=1, N_F=8$, $\Delta E_S = -0.8068$ is balanced by $\Delta E_F = +0.8068$ to $5.55\times 10^{-16}$), while $I_3$ rises smoothly from $0.046$ to $0.941$ bits as Wigner-friend interferometric visibility $V_{SF}$ falls from $0.968$ to $0.166$ [Fig.~\ref{fig:way_dfs}(d)].
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig1_way_dfs.pdf}
+\caption{Conservation-law amplification and smooth WAY--QRF crossover. (a) Single-fragment distinguishability under pure $SU(2)$-conserving two-body exchange (Lemma~\ref{lem:no_amp}): trace distance $\max_t D(\rho_{O_1}^{(+)},\rho_{O_1}^{(-)})$ (circles) lies below the $1/N_O$ bound (dashed) across $N_O = 2\text{--}32$, driving $I(S:O_1)$ (squares) to zero. (b) Form~I measurement error $P_{\mathrm{err}}$ versus $\eta_{\QRF} = 2\Delta L_F/N_S$ (Theorem~\ref{thm:way_dfs}): Gaussian reference packets for $N_S=1$ and $N_S=2$ collapse onto Eq.~\eqref{eq:way_collapse} (solid line) within $1.53\times 10^{-3}$ for $\eta_{\QRF}\ge 2$, while physical spin-coherent states converge once the binomial boundary weight $2^{-N_F}$ decays ($N_F \ge 8$). (c) Unnormalized Form~II local additive exchange ($N_S=1$, $N_R=4$): magnetization error $(1-\langle\hat{M}_R\rangle/N_R)/2$ and infidelity $1-P(\Neel_+)$ scale smoothly alongside the exact transverse WAY variance $\Var(\hat{J}_F^y)/\langle\hat{J}_F^x\rangle^2 = \eta_{\QRF}^{-2}$. (d) Smooth crossover from microscopic Wigner visibility $V_{SF}$ to redundant objectivity $I_3$ across $N_S=1,2$ with zero piecewise threshold.}
+\label{fig:way_dfs}
+\end{figure}
+
+\section{Autonomous Finite-Bandwidth Clock Backaction and the Four-Regime Phase Diagram}\label{sec:clock}
+
+We now remove the external timing pulse $\tau$ and embed the measurement inside a time-independent Hamiltonian on $\mathcal{H}_S \otimes \mathcal{H}_R \otimes \mathcal{H}_C$ ($N_S \in \{1,2\}$, $N_R \in \{2,4,6,8,12\}$, $d_C \in [64,400]$):
+\begin{equation}\label{eq:H_18B}
+H_{\tot} = \frac{\omega_S}{2}\sum_{a=1}^{N_S}\sigma_a^x + J_{\scr}\hat{H}_{\scr}^{(R)} - \kappa\hat{M}_R^2 \otimes \hat{\Pi}_C^{(\post)} - \frac{\Omega_C}{4}\sum_{m=0}^{d_C-2}\bigl(|m+1\rangle\langle m| + |m\rangle\langle m+1|\bigr) + H_{\mathrm{int}}.
+\end{equation}
+Here $H_C$ is a one-dimensional tight-binding autonomous clock of total energy bandwidth $\Omega_C$ (hopping $J_C = \Omega_C/4$, dispersion $E(k) = -\frac{\Omega_C}{2}\cos k$, maximal group velocity $v_g = \Omega_C/2$ at $k_0 = \pi/2$), initialized in a Gaussian wavepacket $\psi_C(m) \propto \exp[-(m-m_0)^2/(4\sigma_C^2) + i k_0 m]$ to the left of the interaction window $\hat{\Pi}_C^{(\win)} = \sum_{m=m_1}^{m_1+W-1}|m\rangle\langle m|_C$. The internal scrambler $\hat{H}_{\scr}^{(R)}$ is a zero-mean, all-to-all disordered $Z_2$-symmetric many-body Hamiltonian acting on the $N_R$ logical DFS qubits (random single-qubit transverse fields $h_{x,\alpha} \sim U(-0.75,0.75)$ shifted to zero mean, plus random two-body $\hat{X}_\alpha^L \hat{X}_\beta^L, \hat{Y}_\alpha^L \hat{Y}_\beta^L, \hat{Z}_\alpha^L \hat{Z}_\beta^L, \hat{Y}_\alpha^L \hat{Z}_\beta^L, \hat{Z}_\alpha^L \hat{Y}_\beta^L$ couplings commuting with $\hat{P}_{Z_2} = \prod_\alpha \hat{X}_\alpha^L$, normalized to unit eigenvalue RMS). While earlier analyses of spin-environment amplification~\cite{Zwolak2016}, redundancy decay under intra-environment interactions~\cite{Riedel2012}, and observer-resource sensitivity in Quantum Darwinism~\cite{Feller2023} examined how finite register dynamics restricts objective plateaus under an external time parameter, embedding $\hat{H}_{\scr}^{(R)}$ inside Eq.~\eqref{eq:H_18B} further incorporates finite-bandwidth autonomous clock backaction and sector-selective reverse filtering.
+
+Crucially, the stabilization potential $H_{\stab} = -\kappa \hat{M}_R^2 \otimes \hat{\Pi}_C^{(\post)}$ is autonomously gated by the post-window clock projector $\hat{\Pi}_C^{(\post)} = \sum_{m \ge m_1+W}|m\rangle\langle m|_C$. Because the neutral ready state $|+_{Y,L}\rangle^{\otimes N_R}$ is not an eigenstate of $\hat{M}_R$, a permanently active $-\kappa\hat{M}_R^2$ acts as a one-axis twisting Hamiltonian during the pre-window flight time $t_{\mathrm{tr}} = 2(m_1-m_0)/\Omega_C$ and scrambles the register prior to measurement. Gating $H_{\stab}$ autonomously via $\hat{\Pi}_C^{(\post)}$ preserves time-translation invariance, eliminates pre-window twisting, and creates a sharp energy-release step at $m_1+W$ that directly probes the clock's capacity to absorb stabilization energy.
+
+In the symmetric block-encoded mode, the $N_R$ logical register qubits are partitioned into $N_S$ blocks of size $\Pi_S = N_R/N_S$ with $H_{\mathrm{int}}^{(\mathrm{sym})} = g\sum_{a=1}^{N_S}\sigma_a^z \otimes \hat{G}_R^{(a)} \otimes \hat{\Pi}_C^{(\win)}$ and writing impulse $\theta_{\imp} = 2gW/\Omega_C = \pi/2$. To probe branch-dependent clock delays, we also consider the asymmetric bright/dark readout $H_{\mathrm{int}}^{(\mathrm{asym})} = g|1\rangle\langle 1|_S \otimes \hat{G}_R \otimes \hat{\Pi}_C^{(\win)}$ acting on $|0_L\rangle^{\otimes N_R}$ with $\theta_{\imp} = \pi$.
+
+\subsection{Exact Chebyshev Reflection and Sub-Barrier Dispersive Decoherence}
+
+\begin{lemma}[Exact Tight-Binding Barrier Transmission]\label{lem:chebyshev}
+At $\omega_S = J_{\scr} = \kappa = 0$, expand the system--register state in eigenstates $|\mu\rangle$ of $\sum_a \hat{A}_S^{(a)}\otimes\hat{G}_R^{(a)}$ with barrier energy $V_\mu$, and define the dimensionless backaction ratio $\Pi_{\br}(\mu) \equiv 2V_\mu/\Omega_C$. For a monochromatic clock plane wave incident at $k_0 = \pi/2$ ($E = 0$) on a $W$-site rectangular window, the exact complex transmission amplitude and transmission probability are
+\begin{equation}\label{eq:chebyshev}
+t(\Pi_{\br}, W) = \frac{e^{-i\frac{\pi}{2}W}}{\cos(Wk') - i\,\dfrac{\sin(Wk')}{\sin k'}},
+\qquad
+T(\Pi_{\br}, W) = |t|^2 = \frac{1}{1 + \Pi_{\br}^2\, U_{W-1}(\Pi_{\br})^2},
+\end{equation}
+where $\cos k' \equiv \Pi_{\br}$ and $U_n(x) = \sin[(n+1)\arccos x]/\sin(\arccos x)$ is the Chebyshev polynomial of the second kind.
+\end{lemma}
+
+\begin{proof}
+The stationary tight-binding equation $-J_C(\psi_{m+1}+\psi_{m-1}) + V_m\psi_m = 0$ ($J_C = \Omega_C/4$) across $m=1,\dots,W$ is equivalent to the unimodular transfer-matrix recursion $(\psi_{m+1},\psi_m)^\top = M(\psi_m,\psi_{m-1})^\top$ with $M = \bigl(\begin{smallmatrix} 2\Pi_{\br} & -1 \\ 1 & 0 \end{smallmatrix}\bigr)$. Induction via the Chebyshev recurrence yields $M^W = \bigl(\begin{smallmatrix} U_W & -U_{W-1} \\ U_{W-1} & -U_{W-2} \end{smallmatrix}\bigr)$ evaluated at $\Pi_{\br}$. Matching the left scattering ansatz $\psi_m = e^{i\frac{\pi}{2}m} + r e^{-i\frac{\pi}{2}m}$ ($m\le 1$) and right transmitted wave $\psi_m = t e^{i\frac{\pi}{2}m}$ ($m \ge W$) yields $t e^{i\frac{\pi}{2}W} = 2i/[2U_{W-1} + i(U_W - U_{W-2})]$. Substituting the identities $U_W + U_{W-2} = 2\Pi_{\br} U_{W-1}$ and $U_W - U_{W-2} = 2\cos(Wk')$ gives Eq.~\eqref{eq:chebyshev}.
+\end{proof}
+
+Equation~\eqref{eq:chebyshev} cleanly separates three regimes: sub-barrier transmission ($|\Pi_{\br}| < 1$, envelope $\ge 1 - \Pi_{\br}^2$), the exact algebraic critical point $T(\pm 1, W) = (1+W^2)^{-1}$, and super-barrier evanescent stalling ($|\Pi_{\br}| > 1$, $T \sim 4(1-\Pi_{\br}^{-2})e^{-2W\arccosh|\Pi_{\br}|}$) where measurement backaction reflects the clock wavepacket and halts time progression.
+
+\begin{lemma}[Sub-Barrier Dispersive Decoherence and Bimodal Arrival Delay]\label{lem:disp_decoh}
+In the sub-barrier regime $|\Pi_{\br}(\mu)| < 1$, the window group velocity slows to $v_g'(\mu) = \frac{\Omega_C}{2}\sqrt{1 - \Pi_{\br}(\mu)^2}$, inducing a spatial lag relative to free flight of $\Delta m_{\mathrm{exit}}(\mu) = W\bigl[(1-\Pi_{\br}(\mu)^2)^{-1/2} - 1\bigr] \approx \frac{W}{2}\Pi_{\br}(\mu)^2$.
+\begin{enumerate}
+\item For the normalized conditional transmitted clock wavepacket of width $\sigma_C$,
+\begin{equation*}
+|\psi_C^{(\mathrm{trans})}(\mu)\rangle \equiv \frac{\hat{\Pi}_C^{(\post)}|\psi_C^{(\mathrm{sc})}(\mu)\rangle}{\|\hat{\Pi}_C^{(\post)}|\psi_C^{(\mathrm{sc})}(\mu)\rangle\|},
+\end{equation*}
+evaluating at the typical register fluctuation $\mu_{\typ} = \sqrt{N_R}/2$, with $\Pi_{\br,\typ} = g\sqrt{N_R}/\Omega_C = \theta_{\imp}\sqrt{N_R}/(2W)$, yields the quartic dispersive decoherence exponent
+\begin{equation}\label{eq:gamma_disp}
+\Gamma_{\disp} \equiv -\ln\bigl|\langle\psi_C^{(\mathrm{trans})}(\mathrm{free})|\psi_C^{(\mathrm{trans})}(\mu_{\typ})\rangle\bigr| \approx \frac{[\Delta m_{\mathrm{exit}}(\mu_{\typ})]^2}{8\sigma_C^2} \approx \frac{W^2\,\Pi_{\br,\typ}^4}{32\,\sigma_C^2}.
+\end{equation}
+If instead the unprojected full wavepacket is evaluated without conditioning on $\hat{\Pi}_C^{(\post)}$, Fabry--P\'erot reflection losses $1 - T \propto \Pi_{\br}^2$ dominate and mask the quartic scaling.
+\item Under asymmetric bright/dark coupling $H_{\mathrm{int}}^{(\mathrm{asym})} = g|1\rangle\langle 1|_S \otimes \hat{G}_R \otimes \hat{\Pi}_C^{(\win)}$, the $|0\rangle_S$ branch propagates freely ($V_0 \equiv 0$) while the $|1\rangle_S$ branch experiences barrier slowing, splitting the conditional clock arrival position distribution $P(m_C \mid a_S)$ into two peaks separated by $\Delta m_{\mathrm{exit}} \approx \frac{W}{2}\Pi_{\br,\typ}^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Two Gaussian packets of spatial width $\sigma_C$ displaced by $\Delta m$ have overlap $|\langle\psi_0|\psi_{\Delta m}\rangle| = \exp[-\Delta m^2/(8\sigma_C^2)]$. Expanding $\Delta m_{\mathrm{exit}}(\mu) = W[(1-\Pi_{\br}^2)^{-1/2}-1] = \frac{W}{2}\Pi_{\br}^2 + \mathcal{O}(\Pi_{\br}^4)$ gives Eq.~\eqref{eq:gamma_disp}. Under $H_{\mathrm{int}}^{(\mathrm{asym})}$, the $|0\rangle_S$ and $|1\rangle_S$ sectors are decoupled and acquire zero and $\Delta m_{\mathrm{exit}}$ lag, respectively.
+\end{proof}
+
+Numerical propagation on a $d_C=400$ chain ($W=12$, $\sigma_C=4.0$) verifies Lemma~\ref{lem:chebyshev} to $4.66\times 10^{-15}$ for single-frequency transmission, matches the exact critical points $T(1,W)=(1+W^2)^{-1}$ for $W \in \{1,4,8,12\}$ to $\le 6.00\times 10^{-16}$, and agrees with the wavepacket spectral integral within $1.43\times 10^{-2}$ across $\Pi_{\br} \in [0.1,1.8]$ (maximum in-window trapping $0.0315$), as shown in Fig.~\ref{fig:clock_habitable}(a). Figure~\ref{fig:clock_habitable}(b) verifies Lemma~\ref{lem:disp_decoh}: on $\Pi_{\br}\in[0.15,0.45]$, the conditional transmitted wavepacket exhibits a log-log slope of $3.67$ approaching the quartic law~\eqref{eq:gamma_disp}, whereas the unprojected wavepacket yields slope $2.34$ dominated by reflection. Under asymmetric bright/dark readout ($W=10$, $N_R=4$), the conditional arrival separation grows monotonically from $0.235$ sites at $\Pi_{\br,\typ}=0.2$ to $0.829$, $1.334$, and $1.785$ sites at $\Pi_{\br,\typ}=0.4, 0.6, 0.8$ (with branch transmissions $T_0 = 1.000$ versus $T_1 = 0.977, 0.883, 0.751, 0.596$); because this observable averages conditionally transmitted arrivals over the binomial eigenspectrum $\mu \in \{0,\pm 1,\pm 2\}$ of $\hat{G}_R$---where the $\mu=0$ sector carrying $37.5\%$ weight incurs zero lag and high-$|\mu|$ sectors are reflection-filtered at large $\Pi_{\br,\typ}$---it lies systematically below the single-eigenvalue barrier lag formula.
+
+\subsection{Transient SQL versus Persistent Linear Bandwidth Scaling and Reverse Filtering}
+
+\begin{theorem}[Observer Habitable Zone and Persistence Scaling]\label{thm:clock_habitable}
+To write $N_R = \Pi_S N_S$ redundant logical copies of an $N_S$-qubit system using a single autonomous clock transit, the observer bandwidth $\Omega_C$ must satisfy two distinct scaling thresholds depending on whether objectivity is merely transient or persists after window exit:
+\begin{enumerate}
+\item \emph{Transient writing threshold ($\kappa = 0$)}: Preventing barrier reflection requires $\Pi_{\br,\typ} = \theta_{\imp}\sqrt{N_R}/(2W) < 1$, while completing writing faster than system precession and internal scrambling requires $\max(\omega_S,J_{\scr})\tau_{\win} \ll 1$ with $\tau_{\win} = 2W/\Omega_C$ (in particular, defining the dimensionless scrambling ratio $\Pi_{\scr} \equiv J_{\scr}\tau_{\win} = 2WJ_{\scr}/\Omega_C$, which equals $\frac{\pi}{2}J_{\scr}/g$ at fixed impulse $\theta_{\imp}=\pi/2$); eliminating $g$ and $W$ yields the standard quantum limit (SQL) bound
+\begin{equation}\label{eq:sql_bound}
+\frac{\Omega_C}{\sqrt{N_R}\,\max(\omega_S,J_{\scr})} = \frac{\Omega_C}{\sqrt{\Pi_S N_S}\,\max(\omega_S,J_{\scr})} \;\gg\; \theta_{\imp} = \frac{\pi}{2}.
+\end{equation}
+\item \emph{Persistent post-exit latching threshold ($\kappa > 0$)}: Stabilizing $|\Neel_\pm\rangle$ against single-bit scrambling flips across the energy gap $\Delta E_{\flip} = 4\kappa(N_R - 1)$ requires $\kappa > \kappa_{\min} \equiv J_{\scr}/[4(N_R - 1)]$. Simultaneously, entering the latching region $\hat{\Pi}_C^{(\post)}$ releases energy $\Delta E_{\latch} = \kappa N_R^2$ into the tight-binding clock band; exact step-potential matching yields the transmission probability
+\begin{equation}\label{eq:step_trans}
+T_{\mathrm{step}}(\Pi_{\latch}) =
+\begin{cases}
+\dfrac{2\sqrt{1-\Pi_{\latch}^2}}{1+\sqrt{1-\Pi_{\latch}^2}}, & 0 \le \Pi_{\latch} \equiv \dfrac{2\kappa N_R^2}{\Omega_C} \le 1,\\[8pt]
+0, & \Pi_{\latch} > 1,
+\end{cases}
+\end{equation}
+imposing the upper bound $\kappa < \kappa_{\max} \equiv \Omega_C/(2N_R^2)$. Non-emptiness of the latching window $[\kappa_{\min},\kappa_{\max}]$ tightens the clock bandwidth requirement to linear scaling in $N_R$:
+\begin{equation}\label{eq:linear_bound}
+\frac{J_{\scr}}{4(N_R - 1)} < \kappa < \frac{\Omega_C}{2N_R^2}
+\quad\Longleftrightarrow\quad
+\frac{\Omega_C}{N_R J_{\scr}} = \frac{\Omega_C}{\Pi_S N_S J_{\scr}} > \frac{N_R}{2(N_R - 1)} \;\xrightarrow{\;N_R \gg 1\;}\; \frac{1}{2}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Combining $W > \frac{\theta_{\imp}}{2}\sqrt{N_R}$ with $W \ll \Omega_C/[2\max(\omega_S,J_{\scr})]$ immediately gives Eq.~\eqref{eq:sql_bound}. For the post-window step at $m_1+W$, energy conservation $E(k'') - \kappa N_R^2 = 0$ yields $\cos k'' = -2\kappa N_R^2/\Omega_C = -\Pi_{\latch}$. Shifting the step boundary to $m=1$, the stationary tight-binding equations at $m=0$ ($V_0=0$) and $m=1$ ($V_1=-\kappa N_R^2$) read $\psi_1 + \psi_{-1} = 0$ and $\psi_2 + \psi_0 = -2\Pi_{\latch}\psi_1 = 2\cos k''\,\psi_1$. Substituting the scattering ansatz $\psi_m = e^{i\frac{\pi}{2}m} + r e^{-i\frac{\pi}{2}m}$ ($m \le 0$) and $\psi_m = t e^{ik''(m-1)}$ ($m \ge 1$) gives $t = i(1-r)$ and $1+r = t e^{-ik''}$, whence $t = 2/(e^{-ik''}-i)$ and $|t|^2 = 2/(1+\sin k'')$. Multiplying by the group-velocity ratio $v_g''/v_g = \sin k'' = \sqrt{1-\Pi_{\latch}^2}$ yields Eq.~\eqref{eq:step_trans}. For $\Pi_{\latch} > 1$, no propagating mode exists in the band and $T_{\mathrm{step}} \equiv 0$. Combining $\kappa_{\min} < \kappa_{\max}$ produces Eq.~\eqref{eq:linear_bound}.
+\end{proof}
+
+\begin{corollary}[Sector-Selective Reverse Filtering]\label{cor:reverse_filter}
+When $\kappa > \kappa_{\max} = \Omega_C/(2N_R^2)$, the post-window latching step $H_{\stab} = -\kappa \hat{M}_R^2 \otimes \hat{\Pi}_C^{(\post)}$ reflects the classical pointer sector $|M_R| = N_R$ nearly completely ($T_{|M|=N_R} \to 0$), while register components scrambled by $H_{\scr}^{(R)}$ into low-$|M_R|$ error sectors (notably $M_R = 0$, where the step vanishes) continue to transmit freely. Thus, above $\kappa_{\max}$, the latching step acts as a sector-selective reverse filter that blocks classical pointer records while passing scrambled noise, driving conditional objectivity $I_3^{(\cond)} < 0$ and effective information flux $T\cdot I_1^{(\cond)} \to 0$ even while total transmission $T_{\mathrm{trans}}$ remains finite.
+\end{corollary}
+
+Figure~\ref{fig:clock_habitable}(c) confirms Theorem~\ref{thm:clock_habitable} and Corollary~\ref{cor:reverse_filter} for $N_R=4$, $\Omega_C=32$, and $J_{\scr}=0.70$ ($\kappa_{\min}=0.0583$, $\kappa_{\max}=1.0$). At $\kappa = 0$, post-exit scrambling yields $I_3^{(\cond)} = -0.378$ bits despite $T_{\mathrm{trans}} = 0.988$. Inside the habitable window ($\kappa = 0.30$), total transmission remains $T_{\mathrm{trans}} = 0.984$, the pointer-sector weight climbs to $T_{|M|=N_R} = 0.732$, and objectivity peaks at $I_3^{(\cond)} = +0.354$ bits with $T\cdot I_1^{(\cond)} = 0.596$ bits. Above $\kappa_{\max}$ ($\kappa = 1.60$), the pointer sector collapses to $T_{|M|=N_R} = 0.0078$ while scrambled error sectors transmit with $T_{|M|<N_R} = 0.723$ ($T_{\mathrm{trans}} = 0.731$), driving $I_3^{(\cond)} = -0.120$ bits and $T\cdot I_1^{(\cond)} = 0.027$ bits. Figure~\ref{fig:clock_habitable}(d) verifies the scaling divergence across $N_R \in \{2,4,6,8,12\}$: the persistent threshold $\Omega_C^*(N_R)$ tracks Eq.~\eqref{eq:linear_bound} with local log-slope $0.818$ matching the finite-$N_R$ derivative of $N_R^2/(N_R-1)$ (approaching linear scaling asymptotically), whereas the transient SQL threshold exhibits local slope $0.347$ (moderated by the non-reflecting $\mu=0$ binomial center for even $N_R$) with $\Omega_C^*/\sqrt{N_R}$ remaining bounded in $[1.81,2.18]$. In addition, block-encoded $N_S \in \{1,2\}$ tests at fixed $\Pi_S = 2$ and $\omega_S = 1.0$ show that scaling $\Omega_C$ from $16.0$ to $21.33$ and $32.0$ lifts per-copy fidelity $I_{\mathrm{copy}}/H_S$ at $N_S=2$ from $0.858$ to $0.901$ and $0.939$ (matching the $N_S=1$ baseline $0.829$ at fixed $\omega_S\tau_{\win}=0.75$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig2_clock_habitable.pdf}
+\caption{Autonomous tight-binding clock scattering, dispersive decoherence, and persistence scaling. (a) Exact Chebyshev transmission $T(\Pi_{\br}, W=12)$ (dotted, Lemma~\ref{lem:chebyshev}), wavepacket spectral integral (solid), and exact dynamical wavepacket transmission on $d_C=400$ (circles, max error $1.43\times 10^{-2}$). (b) Sub-barrier dispersive decoherence $\Gamma_{\disp}$ versus $\Pi_{\br}$ (Lemma~\ref{lem:disp_decoh}): conditional transmitted wavepacket (circles, fitted slope $3.67$) tracks the quartic lag formula (dotted), whereas the unprojected wavepacket (squares, slope $2.34$) is governed by quadratic reflection loss. (c) Double-sided autonomous latching window and sector-selective reverse filtering at $N_R=4, \Omega_C=32, J_{\scr}=0.70$ (Theorem~\ref{thm:clock_habitable} and Corollary~\ref{cor:reverse_filter}): above $\Pi_{\latch}=1$, pointer transmission $T_{|M|=N_R}$ drops to $0.0078$ while scrambled transmission $T_{|M|<N_R}$ rises to $0.723$, driving $I_3^{\cond} < 0$. (d) Threshold bandwidth $\Omega_C^*(N_R)$ at $T=0.5$: persistent latching scales linearly ($\propto N_R^2/(N_R-1)$) while transient writing follows SQL $\sqrt{N_R}$ scaling.}
+\label{fig:clock_habitable}
+\end{figure}
+
+\subsection{Combined Clock--Reference Frame (\texorpdfstring{$C \equiv F$}{C = F}) and Four-Regime Phase Diagram}
+
+Identifying the finite-bandwidth clock $C$ with the energy reference frame $F$ merges the conservation-law and autonomous-timing mechanisms into a three-body Hamiltonian on $\mathcal{H}_S \otimes \mathcal{H}_R \otimes \mathcal{H}_C$ ($N_S = 1$, $H_S = \frac{\omega_S}{2}\sigma_S^z$):
+\begin{equation}\label{eq:H_18C}
+H_{\tot}^{(\mathrm{unif})} = \frac{\omega_S}{2}\sigma_S^z + J_{\scr}\hat{H}_{\scr}^{(R)} - \kappa\hat{M}_R^2\otimes\hat{\Pi}_C^{(\post)} + H_C(\Omega_C) + g\bigl(\sigma_S^+\hat{K}_C^- + \sigma_S^-\hat{K}_C^+\bigr)\otimes\hat{G}_R,
+\end{equation}
+where the interaction operator is symmetrically Hermitized as $\hat{K}_C^\pm \equiv \frac{1}{2}\{\hat{E}_C^\pm, \hat{\Pi}_C^{(\win)}\}$.
+
+\begin{theorem}[Combined Four-Regime Phase Diagram and Optimal Wavepacket Width]\label{thm:unified}
+For the Hamiltonian~\eqref{eq:H_18C} with tight-binding momentum-kick operators $\hat{E}_C^\pm = e^{\pm i\Delta k\,\hat{m}_C}$ satisfying exact resonant energy matching $\sin\Delta k = 2\omega_S/\Omega_C = 2/\Pi_\omega$ ($\Pi_\omega \equiv \Omega_C/\omega_S > 2$):
+\begin{enumerate}
+\item \emph{Hermiticity and boundary-localized commutator}: $(\hat{K}_C^+)^\dagger = \hat{K}_C^-$, so $H_{\tot}^{(\mathrm{unif})}$ is Hermitian and conserves total energy identically. For any energy ladder satisfying $[H_C,\hat{E}_C^\pm] = \pm\omega_S\hat{E}_C^\pm$, the free-energy commutator is localized at the window edges and takes the exact anti-Hermitian form
+\begin{equation}\label{eq:boundary_comm}
+\bigl[H_S + H_C,\; \sigma_S^+\hat{K}_C^- + \sigma_S^-\hat{K}_C^+\bigr] = \frac{1}{2}\sigma_S^+\bigl\{\hat{E}_C^-,\,[H_C,\hat{\Pi}_C^{(\win)}]\bigr\} - \mathrm{H.c.},
+\end{equation}
+which enforces resonant on-shell transitions inside the window and prevents rotating-wave suppression by $e^{\pm i\omega_S t}$.
+\item \emph{Exact overlap and linear-band WAY ratio}: Because $[\hat{E}_C^\pm, \hat{\Pi}_C^{(\win)}] \equiv 0$ in the position representation, $\hat{K}_C^\pm = \sum_{m=m_1}^{m_1+W-1}e^{\pm i\Delta k\,m}|m\rangle\langle m|_C$. For a Gaussian clock wavepacket of width $\sigma_C$,
+\begin{equation}\label{eq:kick_overlap}
+\bigl|\langle\psi_C|\hat{E}_C^\pm|\psi_C\rangle\bigr| = \exp\!\left(-\frac{(\Delta k)^2\sigma_C^2}{2}\right) \;\approx\; \exp\!\left(-\frac{1}{2\eta_{\QRF}^2}\right),
+\qquad
+\eta_{\QRF} \equiv \frac{2\Delta E_C}{\omega_S} = \frac{\Pi_\omega}{2\sigma_C},
+\end{equation}
+where the first equality is exact for all $\Pi_\omega > 2$ and the second holds in the linear dispersion band $\Pi_\omega \gg 2$ ($\Delta k = \arcsin(2/\Pi_\omega) \approx 2/\Pi_\omega$).
+\item \emph{Optimal wavepacket width $\sigma_C^*$ and four dynamical regimes}: Sweeping $(\sigma_C, g, J_{\scr}, \kappa)$ generates four regimes: Regime~I (WAY-coherent, $\sigma_C \gg \Pi_\omega/2 \Rightarrow \eta_{\QRF} \lesssim 1$, $V_{SF} \to 1$), Regime~II (objective habitable, intermediate $\sigma_C^*$, $I_3^{(\cond)} > 0$ and high $T_{|M|=N_R}$), Regime~III (information-scrambling, $\kappa < \kappa_{\min}$ or $\Pi_{\scr} \gtrsim 1$, $I_3^{(\cond)} < 0$), and Regime~IV (clock-stalled, $\Pi_{\br}\gtrsim 1$, $\Pi_{\latch}>1$, or $\Pi_\omega \le 2$). Because large $\sigma_C$ hits the WAY coherence wall ($\eta_{\QRF}\propto \sigma_C^{-1}$) while small $\sigma_C$ hits sub-barrier dispersion and reflection ($\Gamma_{\disp} \propto \sigma_C^{-2}$), effective objectivity peaks at a nontrivial optimal width $\sigma_C^*$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\hat{E}_C^\pm$ and $\hat{\Pi}_C^{(\win)}$ are Hermitian conjugates and Hermitian respectively, $(\hat{K}_C^+)^\dagger = \frac{1}{2}\{\hat{\Pi}_C^{(\win)}, \hat{E}_C^-\} = \hat{K}_C^-$. Expanding $[H_S + H_C, \sigma_S^+\hat{K}_C^-]$ via $[H_S,\sigma_S^+] = +\omega_S\sigma_S^+$ and $[H_C,\hat{E}_C^-] = -\omega_S\hat{E}_C^-$ cancels the bulk term identically, leaving $\frac{1}{2}\sigma_S^+\{\hat{E}_C^-,[H_C,\hat{\Pi}_C^{(\win)}]\}$ localized at the window edges. Because $[H_S+H_C, A]$ is anti-Hermitian for any Hermitian $A$, the conjugate term enters with a minus sign, yielding Eq.~\eqref{eq:boundary_comm}. For a Gaussian packet $\psi_C(m) \propto \exp[-(m-m_0)^2/(4\sigma_C^2) + ik_0 m]$, the sum $\sum_m |\psi_C(m)|^2 e^{\pm i\Delta k\,m}$ equals $\exp[-(\Delta k)^2\sigma_C^2/2]$, and substituting $\Delta k \approx 2/\Pi_\omega$ yields Eq.~\eqref{eq:kick_overlap}.
+\end{proof}
+
+Exact numerical checks on a 16-site Peres ladder~\cite{Peres1980} verify Hermiticity of the symmetrized operator to $1.25\times 10^{-16}$ (compared to naive non-Hermitian norm $0.866$) and confirm Eq.~\eqref{eq:boundary_comm} across the entire finite ladder to $4.33\times 10^{-15}$, while total energy in the tight-binding dynamics ($N_R=4, d_C=180$) is conserved to $|\Delta E_{\tot}| = 2.00\times 10^{-15}$. Disabling the resonant momentum kick ($\Delta k = 0$) collapses pointer transmission from $0.942$ to $0.358$ and drives $I_3^{(\cond)}$ from $+0.234$ to $-0.006$ bits. Figure~\ref{fig:unified_mrom}(a)--(b) demonstrates the inverted-U window in $\sigma_C$: at $\Pi_\omega = 20$ ($\Omega_C = 32, \omega_S = 1.6$), $T\cdot I_1^{(\cond)}$ peaks at $0.782$ bits and $I_3^{(\cond)}$ at $+0.785$ bits at $\sigma_C^* = 2.2$, collapsing on both the small-$\sigma_C$ dispersion/reflection flank ($0.211$ at $\sigma_C=0.4$) and the large-$\sigma_C$ WAY flank ($0.071$ at $\sigma_C=16.0$). Reducing the bandwidth ratio to $\Pi_\omega = 10$ narrows and lowers the habitable peak to $T\cdot I_1^{(\cond)} = 0.581$ and $I_3^{(\cond)} = +0.578$ bits, directly illustrating scale relativity in $\Pi_\omega$.
+
+Figure~\ref{fig:unified_mrom}(c) displays all five working points across the four dynamical regimes: Regime~I ($\eta_{\QRF}=0.4$, $V_{SC}=0.9994$, $I_3^{(\cond)}=-0.009$), Regime~II ($\eta_{\QRF}=3.64, \kappa=0.35$, $T_{|M|=N_R}=0.790, T\cdot I_1^{(\cond)}=0.502, I_3^{(\cond)}=+0.293$), Regime~III ($\kappa=0$, $T_{|M|=N_R}=0.144, I_3^{(\cond)}=-0.340$), Regime~IVa ($\Pi_{\br,\typ}=1.4$, $T\cdot I_1^{(\cond)}=3.0\times 10^{-5}$), and Regime~IVb ($\Pi_{\latch}=1.6$, $T_{|M|=N_R}=0.0078, I_3^{(\cond)}=-0.100$). We note a finite-size subtlety at $N_R = 4$: in nearly pure tripartite evolution, scrambled states with $I_1 < 0.9 H_S$ exhibit a steep Page-curve rise at half-register size $k = N_R/2 = 2$, which pushes the interpolated redundancy $R_{0.1}$ (with information deficit $\delta = 0.1$) near $2$; consequently, distinguishing Regime~II from Regime~III at $N_R=4$ must rely primarily on the sign of $I_3^{(\cond)}$ (positive versus negative) together with $T\cdot I_1^{(\cond)}$ and $T_{|M|=N_R}$. Finally, Fig.~\ref{fig:unified_mrom}(d) audits the band-edge dispersion relation at $\sigma_C = 3.0$: the linear approximation $\Delta k \approx 2/\Pi_\omega$ agrees with exact $\arcsin(2/\Pi_\omega)$ to $0.25\%$ at $\Pi_\omega = 10$ and $0.015\%$ at $\Pi_\omega = 20$, while near the band edge ($\Pi_\omega = 2.2$) the exact overlap ($0.00285$) and linear estimate ($0.02426$) differ by a factor of $8.5$ ($750\%$ relative deviation), confirming the necessity of the exact formula in Eq.~\eqref{eq:kick_overlap}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig3_unified_mrom.pdf}
+\caption{Combined clock--reference-frame ($C\equiv F$) dynamics and four-regime phase diagram (Theorem~\ref{thm:unified}). (a) Inverted-U habitable window in clock wavepacket width $\sigma_C$ for $\Pi_\omega = 20$ (peak $T I_1^{\cond}=0.782$, $I_3^{\cond}=+0.785$ bits at $\sigma_C^*=2.2$) contrasted with bandwidth-squeezed $\Pi_\omega = 10$ (peak $0.581$ and $+0.578$ bits). (b) Competing boundary walls at $\Pi_\omega = 20$: small $\sigma_C$ suppresses transmission $T_{\mathrm{trans}}$ through dispersion and reflection, whereas large $\sigma_C$ suppresses the WAY momentum-kick overlap $|\langle\psi_C|\hat{E}_C^\pm|\psi_C\rangle|$, confining pointer magnetization $\langle\hat{M}_R\rangle_+/N_R$ to an intermediate window. (c) Diagnostic profile across all five working points: Regimes~I (WAY), II (objective), III (scrambling), IVa (barrier stalling), and IVb (latching reverse filter); $I_3^{\cond} > 0$ appears exclusively in Regime~II. (d) Band-edge audit ($\sigma_C=3$): exact $\Delta k = \arcsin(2/\Pi_\omega)$ versus linear $\Delta k \approx 2/\Pi_\omega$ overlap as $\Pi_\omega \to 2^+$.}
+\label{fig:unified_mrom}
+\end{figure}
+
+\section{Local Thermodynamic Habitable Zone and Entropy--Bandwidth Trade-Off}\label{sec:thermo}
+
+In the closed dynamics of Sec.~\ref{sec:clock}, stabilizing a persistent record against internal scrambling forced the autonomous clock bandwidth to grow linearly with register size ($\Omega_C \propto N_R J_{\scr}$) because all stabilization energy $\kappa N_R^2$ had to be absorbed by the clock band. We now endow the observer with a local thermal bath $B_O$ at inverse temperature $\beta_O > 0$ and examine how finite-temperature dissipation governs both the long-time stability of mesoscopic memory and the energetic cost of relieving clock backaction. Complementing resource-theoretic analyses of thermodynamic reference frames and time-translation asymmetry~\cite{Lostaglio2015,Popescu2018}, the explicit open-system master equation developed below yields both a double-sided thermodynamic habitable zone for mesoscopic records and a quantitative dynamical conversion from closed-clock bandwidth to local entropy production.
+
+\subsection{Universal Lindblad Equation and Gibbs Self-Consistency}
+
+Consider the bistable $Z_2$-symmetric register Hamiltonian $H_R = -\kappa\hat{M}_R^2 + J_{\scr}\hat{H}_{\scr}^{(R)}$. In the bistable regime ($\kappa > \kappa_{\min}$), the two lowest eigenstates $|E_0\rangle$ and $|E_1\rangle$ are nearly degenerate symmetric and antisymmetric superpositions of $|\Neel_\pm\rangle$ carrying opposite $Z_2$ parities $\hat{P}_{Z_2} = \pm 1$ (the ground-state parity sign depends on $N_R$ and the disorder realization), separated by a mesoscopic tunneling gap $\Delta E_{\tun} \equiv E_1 - E_0 \ll \Delta E_{\flip} = 4\kappa(N_R - 1)$. Applying the standard secular Davies master equation to such a quasi-degenerate doublet drops cross terms between $|E_0\rangle\langle E_1|$ and $|E_1\rangle\langle E_0|$ even when $\Delta E_{\tun} \ll \gamma_B$, unphysically erasing classical pointer states at all temperatures.
+
+To avoid this secular artifact while maintaining complete positivity and trace preservation (CPTP), we adopt the Universal Lindblad Equation (ULE)~\cite{Nathan2020},
+\begin{equation}\label{eq:ule}
+\dot{\rho}_R = -i[H_R,\rho_R] + \sum_\mu \mathcal{D}\bigl[L_{\ULE}^{(\mu)}\bigr](\rho_R),
+\qquad
+L_{\ULE}^{(\mu)} = \sum_{i,j}\sqrt{J(E_j - E_i)}\,\langle E_i|X_\mu|E_j\rangle\,|E_i\rangle\langle E_j|,
+\end{equation}
+where $\mathcal{D}[L](\rho) = L\rho L^\dagger - \frac{1}{2}\{L^\dagger L, \rho\}$ and the uniformly bounded KMS bath spectral density is taken as
+\begin{equation}\label{eq:kms_spec}
+J(\omega) = \frac{2\gamma_B}{1 + e^{-\beta_O\omega}}\,e^{-\omega^2\tau_B^2/2},
+\qquad
+\frac{J(-\omega)}{J(+\omega)} \equiv e^{-\beta_O\omega} \quad (\forall\,\omega \in \mathbb{R}).
+\end{equation}
+We compare three Hermitian coupling sets: a physically complete local spin bath $\{X_\alpha = \hat{Z}_\alpha^L, \hat{X}_\alpha^L\}$, collective pointer coupling $X = \hat{M}_R$, and parity-even transverse coupling $\{X_\alpha = \hat{X}_\alpha^L\}$.
+
+\begin{lemma}[ULE Detailed-Balance Residual Bound]\label{lem:ule_gibbs}
+Let $\rho_\beta = \sum_n p_n |E_n\rangle\langle E_n|$ ($p_n = e^{-\beta_O E_n}/Z$) be the exact Gibbs state of $H_R$. For any Hermitian coupling $X$ in Eq.~\eqref{eq:ule}:
+\begin{enumerate}
+\item Diagonal elements vanish identically: $\langle E_i|\mathcal{D}[L_{\ULE}](\rho_\beta)|E_i\rangle \equiv 0$ for all $\gamma_B, \beta_O, \tau_B$.
+\item Off-diagonal elements ($i \ne k$) obey the exact identity
+\begin{equation}\label{eq:ule_offdiag}
+\langle E_i|\mathcal{D}[L_{\ULE}](\rho_\beta)|E_k\rangle = -2\sinh^2\!\left(\frac{\beta_O(E_k - E_i)}{4}\right)\sum_j \sqrt{J(E_j-E_i)J(E_j-E_k)}\,X_{ij}X_{jk}\,p_j.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Using $X_{ji}^* = X_{ij}$ and exact KMS detailed balance $J(E_i-E_j) = (p_j/p_i)J(E_j-E_i)$, the diagonal entry is $\sum_j |X_{ij}|^2[J(E_j-E_i)p_j - p_i J(E_i-E_j)] \equiv 0$. For $i \ne k$, the gain term is $\sum_j \sqrt{J(E_j-E_i)J(E_j-E_k)}X_{ij}X_{jk}p_j$, while the loss term equals $-\frac{p_i+p_k}{2\sqrt{p_i p_k}}$ times the same sum. Using $1 - (p_i+p_k)/(2\sqrt{p_i p_k}) = 1 - \cosh[\beta_O(E_k-E_i)/2] = -2\sinh^2[\beta_O(E_k-E_i)/4]$ yields Eq.~\eqref{eq:ule_offdiag}.
+\end{proof}
+
+By Lemma~\ref{lem:ule_gibbs}, the non-secular residual vanishes quadratically for quasi-degenerate states ($E_k \approx E_i$) and is suppressed by Hamiltonian oscillation $-i(E_i-E_k)\rho_{ik}$ to $\mathcal{O}(\gamma_B/|E_i-E_k|)$ for non-degenerate transitions, ensuring $\|\rho_{\ssstate} - \rho_\beta\|_1 = \mathcal{O}(\gamma_B)$ in weak coupling. Using natural logarithms (nats) for thermodynamic entropy and base-2 logarithms (bits) for mutual information, the dissipated heat rate is $\dot{Q}_{\diss}(t) = -\Tr[H_R\mathcal{D}_{\ULE}(\rho_R(t))]$ ($Q_{\diss} > 0$ denoting cooling heat released to the bath), the total entropy production is
+\begin{equation}\label{eq:sigma_o}
+\Sigma_O \equiv \Delta S_{\mathrm{nats}}(R) + \beta_O Q_{\diss} = D(\rho_R(t_0)\|\rho_\beta) - D(\rho_R(t_f)\|\rho_\beta),
+\end{equation}
+and the dimensionless thermodynamic irreversibility ratio (in nat/nat) is $\Pi_{\thrm} \equiv \Sigma_O / [I(S:R)\ln 2]$. Because Spohn's monotonicity $-\frac{d}{dt}D(\rho\|\rho_{\ssstate}) \ge 0$~\cite{Spohn1978} holds relative to the true ULE steady state $\rho_{\ssstate}$ while $\rho_\beta$ carries an $\mathcal{O}(\beta_O\gamma_B^2)$ non-secular offset $D(\rho_{\ssstate}\|\rho_\beta)$, we restrict all thermodynamic audits to weak coupling $\gamma_B \le 0.05$. Direct numerical checks at $N_R = 4$ confirm Lemma~\ref{lem:ule_gibbs} to $5.25\times 10^{-20}$ (diagonal) and $3.26\times 10^{-18}$ (off-diagonal), with worst-case steady-state Gibbs trace distance $\|\rho_{\ssstate}-\rho_\beta\|_1 = 0.00379$ across $\gamma_B \in \{0.01,0.03,0.05\}$ and $\beta_O \in [0.5,5.0]$ [Fig.~\ref{fig:entropy_clock}(a)] and positive trajectory entropy production $\min \Sigma_O = +0.219\text{ nat}$.
+
+\subsection{Double-Sided Thermodynamic Habitable Zone and Scale Opening}
+
+We introduce two dimensionless thermodynamic resource ratios,
+\begin{equation}\label{eq:thermo_ratios}
+\Pi_{\flip} \equiv \beta_O \Delta E_{\flip} = 4\beta_O\kappa(N_R - 1),
+\qquad
+\Pi_\beta \equiv \beta_O \Delta E_{\tun}(N_R,\kappa,J_{\scr}),
+\end{equation}
+controlling thermal activation across the pointer barrier and low-temperature cooling across the tunneling gap, respectively.
+
+\begin{lemma}[Exact Doublet ULE Cat-Pumping Law]\label{lem:ule_pump}
+Within the low-energy tunneling doublet $\mathrm{span}\{|E_0\rangle,|E_1\rangle\}$ ($\Delta \equiv \Delta E_{\tun}$), let $\tau_x = |E_0\rangle\langle E_1| + |E_1\rangle\langle E_0|$ denote the pointer observable whose $\pm 1$ eigenstates are $|\Neel_\pm\rangle$. Then parity-even operators ($\hat{X}_\alpha^L$) satisfy $\langle E_0|\hat{X}_\alpha^L|E_1\rangle \equiv 0$ and cannot directly pump $|E_1\rangle \to |E_0\rangle$, whereas the parity-odd collective operator $X = \hat{M}_R$ ($\langle E_0|\hat{M}_R|E_1\rangle \approx N_R$) induces an exact pointer decay (cat-pumping) rate in the Heisenberg picture of
+\begin{equation}\label{eq:gamma_pump}
+\Gamma_{\pump}^{(\mathrm{coll})}(\Pi_\beta) = \frac{N_R^2}{2}\bigl(\sqrt{\Gamma_\downarrow} - \sqrt{\Gamma_\uparrow}\bigr)^2 = \gamma_B N_R^2\,e^{-\Delta^2\tau_B^2/2}\left[1 - \sech\!\left(\frac{\Pi_\beta}{2}\right)\right],
+\end{equation}
+where $\Gamma_\downarrow = J(+\Delta)$ and $\Gamma_\uparrow = J(-\Delta)$. For $N_R$ independent local $\hat{Z}_\alpha^L$ channels, $N_R^2$ is replaced by $N_R$.
+\end{lemma}
+
+\begin{proof}
+Setting $a = N_R\sqrt{\Gamma_\downarrow}$ and $b = N_R\sqrt{\Gamma_\uparrow}$ in $L_{\ULE} = a\tau_+ + b\tau_-$, the adjoint dissipator gives $L^\dagger\tau_x L - \frac{1}{2}\{L^\dagger L,\tau_x\} = [ab - \frac{1}{2}(a^2+b^2)]\tau_x = -\frac{1}{2}(a-b)^2\tau_x$. Substituting Eq.~\eqref{eq:kms_spec} and the identity $(1-e^{-x})^2/(1+e^{-2x}) = 1-\sech x$ ($x = \Pi_\beta/2$) yields Eq.~\eqref{eq:gamma_pump}.
+\end{proof}
+
+By contrast, the secular Davies approximation discards the constructive interference term $+ab$ and yields a temperature-independent destruction rate $\frac{1}{2}(a^2+b^2) = \gamma_B N_R^2 e^{-\Delta^2\tau_B^2/2}$ even at $\Pi_\beta = 0$. In the exact ULE, Eq.~\eqref{eq:gamma_pump} displays quadratic protection $\Gamma_{\pump} \propto \Pi_\beta^2/8$ for $\Pi_\beta \ll 1$, turning on to full-rate cooling into the unique symmetric cat ground state $|E_0\rangle$ only when $\Pi_\beta \gtrsim 1$ [Fig.~\ref{fig:thermal_habitable}(a), numerical error $2.22\times 10^{-16}$].
+
+\begin{lemma}[Two-Body Instanton Tunneling Splitting]\label{lem:tun_scale}
+Because the all-to-all scrambler $\hat{H}_{\scr}^{(R)}$ contains two-body double-flip terms ($\Delta M_R = \pm 4$), connecting $|\Neel_+\rangle$ ($M_R = +N_R$) to $|\Neel_-\rangle$ ($M_R = -N_R$) requires a minimum perturbative order of $k_{\min} = \lceil N_R / 2\rceil$. In the deep bistable regime ($J_{\scr} \ll \Delta E_{\flip}$), high-order Rayleigh--Schr\"odinger perturbation theory yields
+\begin{equation}\label{eq:tun_scale}
+\Delta E_{\tun}(N_R, \kappa, J_{\scr}) \sim \Delta E_{\flip}\left(\frac{c_1 J_{\scr}}{\kappa N_R^{3/2}}\right)^{\lceil N_R/2 \rceil} \sim \Delta E_{\flip}\,\exp\!\bigl[-c(\kappa/J_{\scr})\,N_R\bigr],
+\end{equation}
+producing an even--odd staircase with steep cross-order jumps ($N_R = 2\to 3$, $4\to 5$) and gentler same-order rises ($3\to 4$, $5\to 6$).
+\end{lemma}
+
+\begin{theorem}[Double-Sided Thermodynamic Habitable Zone and Scale Expansion]\label{thm:thermal_habitable}
+For a bistable register coupled to a physically complete local KMS bath $\{X_\alpha = \hat{Z}_\alpha^L, \hat{X}_\alpha^L\}$, persistent positive tripartite objectivity ($I_3 > 0$) over holding times $\gamma_B^{-1} \ll t_{\mathrm{hold}} \ll \Gamma_{\Zeno}^{-1}$ is confined to a double-sided thermodynamic habitable zone:
+\begin{equation}\label{eq:thermal_zone}
+\Pi_{\flip} \gg 1 \quad\text{and}\quad \Pi_\beta \ll 1
+\quad\Longleftrightarrow\quad
+\frac{1}{\Delta E_{\flip}} \;\ll\; \beta_O \;\ll\; \frac{1}{\Delta E_{\tun}}.
+\end{equation}
+At high temperature ($\Pi_{\flip} \lesssim 1$), local $\hat{X}_\alpha^L$ transitions thermally melt the record ($I_3 \to 0$) at Arrhenius rate $\Gamma_{\mathrm{act}} \sim \gamma_B N_R e^{-\Pi_{\flip}}$. At low temperature ($\Pi_\beta \gtrsim 1$), parity-odd $\hat{Z}_\alpha^L$ channels pump both pointer branches into the symmetric cat ground state $|E_0\rangle$ ($I_3 \to 0$). Inside the mid-temperature window, dephasing of the $|E_0\rangle,|E_1\rangle$ coherence by $\{\hat{Z}_\alpha^L\}$ induces quantum Zeno suppression of coherent tunneling to $\Gamma_{\Zeno} \sim \Delta E_{\tun}^2/(2\gamma_B N_R)$, locking classical records over exponentially long timescales. By Lemma~\ref{lem:tun_scale}, the logarithmic habitable width expands linearly with register size:
+\begin{equation}\label{eq:log_width}
+\Delta(\ln\beta_O) \equiv \ln\!\left(\frac{\Delta E_{\flip}}{\Delta E_{\tun}}\right) \;\sim\; c(\kappa/J_{\scr})\,N_R \;\xrightarrow{\;N_R \to \infty\;}\; \infty,
+\end{equation}
+closing in the microscopic limit ($N_R = 2$) and opening across an exponentially wide temperature range for macroscopic observers.
+\end{theorem}
+
+\begin{proof}
+Combining the Arrhenius escape rate $\Gamma_{\mathrm{act}} \propto e^{-\beta_O\Delta E_{\flip}}$ (requiring $\Pi_{\flip} \gg 1$ for thermal stability) with the ULE cat-pumping rate of Lemma~\ref{lem:ule_pump} (requiring $\Pi_\beta \ll 1$ to suppress ground-state cat collapse) yields Eq.~\eqref{eq:thermal_zone}. Within this intermediate window, the doublet evolves under $H_{\mathrm{eff}} = \frac{\Delta E_{\tun}}{2}\tau_z$ subject to $\tau_x$-dephasing at rate $\gamma_\phi \sim 2\gamma_B N_R \gg \Delta E_{\tun}$; adiabatic elimination of $\tau_y$ yields the standard Zeno relaxation rate $\Gamma_{\Zeno} = \Delta E_{\tun}^2/(2\gamma_\phi) \sim \Delta E_{\tun}^2/(2\gamma_B N_R)$. Taking the logarithm of $\Delta E_{\flip}/\Delta E_{\tun}$ from Eq.~\eqref{eq:tun_scale} gives Eq.~\eqref{eq:log_width}.
+\end{proof}
+
+Figure~\ref{fig:thermal_habitable}(b)--(d) displays the exact verification of Theorem~\ref{thm:thermal_habitable} at $N_R = 4$ ($\kappa = 0.35$, $J_{\scr} = 0.70$, $\gamma_B = 0.05$, $\tau_B = 0.15$, $t_{\mathrm{hold}} = 60.0$, $\Delta E_{\flip} = 4.20$, $\Delta E_{\tun} = 0.02136$). Under the complete local bath $\{Z_\alpha^L, X_\alpha^L\}$, $I_3(\beta_O)$ traces a clean inverted-U profile: high-temperature melting yields $I_3 = 0.000$ at $\beta_O = 0.01$, mid-temperature Zeno locking peaks at $I_3 = +0.729$ bits and $\langle\hat{M}_R\rangle_+/N_R = +0.904$ at $\beta_O = 3.18$ (where the secular Davies approximation falsely drives $I_3$ to $0.000$), and low-temperature cooling drives $P(|E_0\rangle) \to 1.000$ and $I_3 \to 0.000$ at $\beta_O = 600$. Comparing bath symmetries confirms the exact selection rules: collective $\hat{M}_R$ coupling provides symmetry-protected suppression of high-temperature activation (maintaining $I_3 = +0.367$ at $\beta_O = 0.01$ and peaking at $+0.814$) while still undergoing low-temperature cat pumping, whereas parity-even $\{X_\alpha^L\}$ coupling exhibits no low-temperature cat collapse ($I_3 = +0.897$, $P(|E_0\rangle) = 0.500$ at $\beta_O = 600$). Across $N_R \in \{2,3,4,5,6\}$ over a 40-seed disorder ensemble [Fig.~\ref{fig:thermal_habitable}(d)], the logarithmic width $\ln(\Delta E_{\flip}/\Delta E_{\tun})$ increases monotonically on all three estimators---single realization (seed~123: $0.22 \to 2.92 \to 5.28 \to 10.53 \to 10.69$), 40-seed mean ($1.17 \to 4.58 \to 5.36 \to 8.72 \to 10.47$), and 40-seed median ($1.01 \to 3.89 \to 5.11 \to 8.51 \to 10.08$)---explicitly exhibiting the $\lceil N_R/2\rceil$ two-body staircase (with enhanced variance at odd $N_R=3$ due to real-amplitude interference across the three zero-mean random fields $h_{x,\alpha}$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig4_thermal_habitable.pdf}
+\caption{Double-sided thermodynamic habitable zone and exponential scale opening (Lemma~\ref{lem:ule_pump} and Theorem~\ref{thm:thermal_habitable}). (a) Low-energy doublet cat-pumping rate $\Gamma_{\pump}$ versus $\Pi_\beta = \beta_O \Delta E_{\tun}$: numerical ULE (circles) agrees with Eq.~\eqref{eq:gamma_pump} (solid) to $2.22\times 10^{-16}$, whereas the secular Davies approximation (squares) exhibits an unphysical finite rate at $\Pi_\beta = 0$. (b) $N_R=4$ objectivity $I_3(\beta_O)$ at $t_{\mathrm{hold}}=60$: the complete local bath $\{Z_\alpha^L, X_\alpha^L\}$ (circles) exhibits a double-sided habitable zone (shaded, $\Pi_{\flip} > 1, \Pi_\beta < 1$), collective $\hat{M}_R$ coupling (squares) suppresses high-temperature activation, parity-even $\{X_\alpha^L\}$ coupling (triangles) eliminates low-temperature cat pumping, and secular Davies (star) erases mid-temperature objectivity. (c) Corresponding pointer magnetization $\langle\hat{M}_R\rangle_+/N_R$ and symmetric cat ground-state population $P(|E_0\rangle)$ for the complete local bath. (d) Monotonic exponential expansion of $\ln(\Delta E_{\flip}/\Delta E_{\tun})$ across $N_R = 2\text{--}6$ for a 40-seed disorder ensemble (mean $\pm 1\sigma$, median, and representative disorder realization seed~123).}
+\label{fig:thermal_habitable}
+\end{figure}
+
+\subsection{Local Dissipation Relief of Clock Reflection and \texorpdfstring{$\Omega_C \leftrightarrow \Sigma_O$}{Bandwidth-Entropy} Trade-Off}
+
+\begin{theorem}[Bandwidth-to-Entropy Resource Conversion]\label{thm:tradeoff}
+When a finite observer $(R,C)$ couples to a local KMS bath $B_O$ operating inside the habitable zone~\eqref{eq:thermal_zone}, the closed-clock linear bandwidth bottleneck $\Omega_C^{\mathrm{closed}} > 2\kappa N_R^2 \gtrsim \frac{1}{2}N_R J_{\scr}$ of Theorem~\ref{thm:clock_habitable} is converted into local thermodynamic entropy production through two quantitative channels:
+\begin{enumerate}
+\item \emph{Inelastic relief of super-band reflection}: In the fully coupled register--clock system governed by the global eigenbasis ULE of the baseline Hamiltonian $H_{RC}^{(0)} = J_{\scr}\hat{H}_{\scr}^{(R)}\otimes\id_C - \kappa\hat{M}_R^2\otimes\hat{\Pi}_C^{(\post)} + \id_R\otimes H_C$ with post-window bath couplings $X_\alpha \otimes \hat{\Pi}_C^{(\post)}$, downward KMS transitions absorb excess latching energy $\Delta E_{\latch}$ that exceeds the clock band ceiling ($\kappa > \kappa_{\max}$), inelastically opening pointer-sector transmission $T_{|M|=N_R}$ at the expense of positive entropy production without disturbing the pre-window clock state.
+\item \emph{Thermodynamic cost of persistent objectivity}: In two-stage post-exit cooling, relaxing a mismatched or high-energy register state into the deep pointer wells releases full-well locking heat $Q_{\diss}^{(\mathrm{full})} \sim \kappa N_R(N_R - 1) \gtrsim \frac{1}{4}N_R J_{\scr}$, producing linear-in-$N_R$ entropy $\Sigma_O^{(\mathrm{full})} \gtrsim \beta_O \kappa N_R(N_R - 1) \propto \beta_O N_R J_{\scr}$. When the clock has already written the pointer with residual scrambling error fraction $p_{\mathrm{err}}$, error-correction cooling releases $Q_{\diss}^{(\mathrm{corr})} \sim p_{\mathrm{err}}\Delta E_{\flip}$, so higher persistent objectivity and lower thermal flip error $\epsilon_{\thrm} \sim e^{-\Pi_{\flip}}$ require monotonically increasing $\Sigma_O$ and diverging irreversibility $\Pi_{\thrm} = \Sigma_O/[I(S:R)\ln 2]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Constructing $L_{\ULE}^{(\alpha)}$ in the exact global eigenbasis of $H_{RC}^{(0)}$ for $X_\alpha \otimes \hat{\Pi}_C^{(\post)}$ satisfies global KMS detailed balance and vanishes identically on clock states supported before $m_1+W$. When $\kappa > \kappa_{\max}$, elastic transitions from an incoming $E=0$ clock state into the $|M_R|=N_R$ post-window manifold are energetically forbidden because the clock band cannot absorb $\kappa N_R^2 > \Omega_C/2$; however, inelastic bath transitions emitting energy $\omega \approx \kappa N_R^2$ into $B_O$ are permitted by $J(+\omega) > 0$, restoring finite pointer transmission while exporting heat $Q_{\diss} > 0$. For full-well cooling from an $M_R \approx 0$ state into $|\Neel_\pm\rangle$, energy balance yields $Q_{\diss}^{(\mathrm{full})} \approx \kappa N_R^2 - \kappa N_R = \kappa N_R(N_R-1)$ (accounting for zero-point variance), and substituting into Eq.~\eqref{eq:sigma_o} gives $\Sigma_O^{(\mathrm{full})} \ge \beta_O Q_{\diss}^{(\mathrm{full})} - N_R\ln 2 \sim \beta_O \kappa N_R(N_R-1)$. Similarly, cooling an error fraction $p_{\mathrm{err}}$ across the single-flip gap $\Delta E_{\flip}$ dissipates $Q_{\diss}^{(\mathrm{corr})} \sim p_{\mathrm{err}}\Delta E_{\flip}$, linking higher post-cooling objectivity to larger $\Sigma_O$.
+\end{proof}
+
+We verify Theorem~\ref{thm:tradeoff} using a two-tier exact numerical architecture without memory-intensive full-system superoperators. In Tier~1, exploiting $\sigma_S^z$ conservation decouples the full density matrix $\rho_{SRC}$ for $N_R = 2, d_C = 44$ into three exact $176\times 176$ block master equations using the global eigenbasis ULE of $H_{RC}^{(0)}$. (By contrast, a naive clock-independent dissipator $L(H_R^{(\post)})\otimes\id_C$ violates pre-window detailed balance and induces unphysical negative entropy production.) Across all runs, pre-window heat exchange remains negligible ($|Q_{\mathrm{pre}}| \le 1.17\times 10^{-4}$) and trace preservation holds to $\le 3.33\times 10^{-16}$. In the super-band regime ($\kappa = 2.6 > \kappa_{\max} = 2.0$, $\beta_O = 2.5$), turning on local dissipation raises pointer-sector transmission $T_{|M|=N_R}$ by a factor of $4.67$---from $0.0401$ at $\gamma_B = 0$ to $0.0981$ at $\gamma_B = 0.05$ and $0.1874$ at $\gamma_B = 0.15$---while lifting $I_3^{(\cond)}$ from $-0.430$ to $-0.201$ and $-0.105$ bits [Fig.~\ref{fig:entropy_clock}(b)]. Note an important distinction regarding the reduced-state entropy $\Sigma_{RC} = \Delta S_{\mathrm{nats}}(RC) + \beta_O Q_{\diss}$ plotted in Fig.~\ref{fig:entropy_clock}(b): in the closed limit $\gamma_B = 0$, $\Sigma_{RC}$ takes a finite baseline value ($0.332\text{ nat}$ at $\kappa=2.6$ and $0.691\text{ nat}$ at $\kappa=0.6$) solely because pure unitary measurement entangles $S$ with $RC$, generating the reduced entanglement entropy $S_{\mathrm{nats}}(\rho_{RC}) = S_{\mathrm{nats}}(\rho_S) \le \ln 2$; the net irreversible bath entropy production $\Sigma_{\bath} \equiv \Delta S_{\mathrm{nats}}(SRC) + \beta_O Q_{\diss}$ is strictly zero at $\gamma_B = 0$ and increases to positive values upon opening the bath ($\Sigma_{RC} = 2.24$ and $4.92\text{ nat}$ at $\gamma_B = 0.05, 0.15$). We also record transparently that at the minimal size $N_R=2$ in gentle latching ($\kappa = 0.6$), although local cooling improves $T_{|M|=N_R}$ ($0.7238 \to 0.7492$) and magnetization ($-0.337 \to -0.218$), the large $N_R=2$ tunneling gap documented in Theorem~\ref{thm:thermal_habitable} slightly lowers $I_3^{(\cond)}$ ($-0.288 \to -0.322$), confirming that sustained positive $I_3$ requires $N_R \ge 4$.
+
+In Tier~2, exact two-stage evolution (sparse Krylov clock transit followed by exact $2^{N_R}$-dimensional ULE relaxation) maps the scaling across $N_R \in \{2,3,4\}$. For $N_R = 4$ post-exit error cooling across $\beta_O \in [0.55, 3.50]$ [Fig.~\ref{fig:entropy_clock}(c)], total entropy production rises monotonically from $\Sigma_O = 1.123$ to $4.504\text{ nat}$ (with $\Pi_{\thrm}$ rising from $6.47$ at $\beta_O=0.90$ to $17.59$ at $\beta_O=3.50$ across the $Q_{\diss}>0$ cooling domain) alongside monotonic gains in pointer weight ($0.637 \to 0.938$) and persistent objectivity ($I_3: +0.066 \to +0.330$ bits). For full-well locking at $\beta_O = 2.0$ across $N_R \in \{2,3,4\}$ [Fig.~\ref{fig:entropy_clock}(d)], dissipated heat scales monotonically as $Q_{\diss}^{(\mathrm{full})} = 0.958 \to 2.317 \to 3.437$ (tracking $\kappa N_R(N_R-1) = 0.70, 2.10, 4.20$) and total entropy production climbs linearly as $\Sigma_O^{(\mathrm{full})} = 2.585 \to 5.659 \to 8.159\text{ nat}$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig5_entropy_clock_tradeoff.pdf}
+\caption{ULE thermodynamic self-consistency, inelastic clock relief, and bandwidth-to-entropy conversion (Lemma~\ref{lem:ule_gibbs} and Theorem~\ref{thm:tradeoff}). (a) Weak-coupling ULE steady-state Gibbs trace distance $\|\rho_{\ssstate}-\rho_\beta\|_1 \times 10^3$ at $N_R=4$ remains $\le 3.79\times 10^{-3}$ for $\gamma_B \le 0.05$. (b) Tier~1 exact 176-dimensional global-eigenbasis ULE ($N_R=2, d_C=44, \beta_O=2.5$) in the super-band regime ($\kappa = 2.6 > \kappa_{\max}=2.0$): local dissipation yields a $4.67\times$ inelastic lift in pointer transmission $T_{|M|=N_R}$ alongside rising $\Sigma_{RC}$ (where the $\gamma_B=0$ baseline $0.33\text{ nat}$ reflects unitary $S$--$RC$ entanglement while net bath entropy production vanishes). (c) Tier~2 post-exit error cooling ($N_R=4$, $\beta_O \in [0.55,3.50]$): pointer population $P(|M_R|=N_R)$ and persistent objectivity $I_3$ rise monotonically with $\Sigma_O$. (d) Tier~2 full-well locking scaling across $N_R = 2,3,4$ ($\beta_O=2.0, \kappa=0.35$): $\Sigma_O^{(\mathrm{full})}$ and $Q_{\diss}^{(\mathrm{full})}$ grow monotonically alongside $\kappa N_R(N_R-1)$.}
+\label{fig:entropy_clock}
+\end{figure}
+
+\section{Local Thermodynamic Causality}\label{sec:causality}
+
+Sections~\ref{sec:way_dfs}--\ref{sec:thermo} established that persistent, low-bandwidth irreversible measurement requires a finite-temperature bath ($\beta_O > 0$). We now prove that relativistic signal locality uniquely determines where such a bath must reside.
+
+Let spacelike-separated observers Alice ($A$) and Bob ($B$) share the asymmetric entangled state $|\psi_{AB}(0)\rangle = \sqrt{0.75}|00\rangle + \sqrt{0.25}|11\rangle$. Bob chooses locally between two measurement/coupling settings $B_1 = \sigma_B^z$ and $B_2 = \sigma_B^x$, and we quantify instantaneous signaling at Alice by the trace distance
+\begin{equation}\label{eq:d_ftl}
+D_{\FTL}(t) \equiv \frac{1}{2}\bigl\|\rho_A^{(B_1)}(t) - \rho_A^{(B_2)}(t)\bigr\|_1.
+\end{equation}
+
+\begin{theorem}[Local Thermodynamic Causality]\label{thm:causality}
+\begin{enumerate}
+\item \emph{Local observer-carried KMS baths ($\beta_A > 0, \beta_B > 0$)}: When Alice and Bob each carry an independent local ULE bath, the composite Liouvillian is additive, $\dot{\rho}_{AB} = (\mathcal{L}_A^{(\beta_A)}\otimes\mathcal{I}_B + \mathcal{I}_A\otimes\mathcal{L}_B^{(\beta_B)})(\rho_{AB})$. Because every local CPTP generator is trace-preserving ($\Tr_B[\mathcal{L}_B^{(\beta_B)}(X)] \equiv 0$), Alice's reduced state obeys the closed local equation $\dot{\rho}_A = \mathcal{L}_A^{(\beta_A)}(\rho_A)$ independently of Bob's choice $B_m$ and temperature $\beta_B$, guaranteeing
+\begin{equation}\label{eq:local_zero_ftl}
+D_{\FTL}^{(\mathrm{local})}(t) \equiv 0 \qquad (\forall\,\beta_A,\beta_B \ge 0,\ \forall\,t \ge 0).
+\end{equation}
+\item \emph{Shared nonlocal finite-temperature bath ($\beta > 0$)}: If instead Alice and Bob couple to a single shared bath $H_{\tot} = H_A + H_B + H_{\bath} + \lambda(Z_A + B_m)\otimes\hat{O}_{\bath}$ initialized in $\rho_\beta = e^{-\beta H_{\bath}}/Z$, then by the quantum fluctuation--dissipation theorem and Kramers--Kronig causality, the zero-frequency retarded susceptibility is strictly positive for all $\beta > 0$:
+\begin{equation}\label{eq:kk_pos}
+\operatorname{Re}\tilde{\chi}_{\bath}(0) = \frac{2}{\pi}\int_0^\infty \frac{\tanh(\beta\omega/2)}{\omega}\,S_{\bath}(\omega)\,d\omega \;>\; 0 \qquad (\forall\,\beta > 0),
+\end{equation}
+whereas $\operatorname{Re}\tilde{\chi}_{\bath}(0) \equiv 0$ at $\beta = 0$. Consequently, any shared bath with $\beta > 0$ induces a nonzero nonlocal second-order Lamb-shift interaction $H_{\Lamb}^{(AB)} = -\lambda^2\operatorname{Re}\tilde{\chi}_{\bath}(0)\,Z_A \otimes B_m$, which maps Bob's choice $B_2 = \sigma_B^x$ into off-diagonal coherence at Alice and produces $\mathcal{O}(10^{-1})$ superluminal signaling.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) follows immediately by taking $\Tr_B$ of the additive master equation and using $\Tr_B[\mathcal{L}_B^{(\beta_B)}(\rho_{AB})] = 0$. For Part~(2), writing $\rho_\beta = \sum_n p_n |E_n\rangle\langle E_n|$ and the symmetrized spectrum $S_{\bath}(\omega) = \pi\sum_{n,m}(p_n+p_m)|\langle E_n|\hat{O}_{\bath}|E_m\rangle|^2\delta(\omega - (E_m-E_n))$, the spectral identity $(p_n - p_m)/(p_n + p_m) = \tanh[\beta(E_m-E_n)/2]$ converts the Lehmann sum $\operatorname{Re}\tilde{\chi}_{\bath}(0) = 2\sum_{E_m > E_n}(p_n-p_m)|\langle E_n|\hat{O}_{\bath}|E_m\rangle|^2/(E_m-E_n)$ directly into Eq.~\eqref{eq:kk_pos}. Since $S_{\bath}(\omega) \ge 0$ and $\tanh(\beta\omega/2)/\omega > 0$ for all $\beta > 0$ and $\omega > 0$, every non-trivial bath ($\hat{O}_{\bath}$ not commuting with $H_{\bath}$) satisfies $\operatorname{Re}\tilde{\chi}_{\bath}(0) > 0$. Second-order Redfield elimination yields $H_{\Lamb}^{(AB)} = -\lambda^2\operatorname{Re}\tilde{\chi}_{\bath}(0)\,Z_A\otimes B_m$. Under $B_1 = \sigma_B^z$, $H_{\Lamb}^{(AB)}$ commutes with $\sigma_A^z$ and leaves $\rho_A$ diagonal, whereas under $B_2 = \sigma_B^x$, $e^{-i H_{\Lamb}^{(AB)} t}|\psi_{AB}(0)\rangle$ generates nonzero $(\rho_A)_{01}(t)$, yielding $D_{\FTL} > 0$.
+\end{proof}
+
+Figure~\ref{fig:local_vs_shared} reports the exact numerical verification of Theorem~\ref{thm:causality}. Across four asymmetric local KMS bath pairs $(\beta_A,\beta_B) \in \{(0.5,0.5), (1.0,3.0), (2.5,5.0), (5.0,0.2)\}$ in which Bob switches both his local Hamiltonian ($H_B \propto \sigma_B^z \leftrightarrow \sigma_B^x$) and bath coupling basis ($\{X,Z\} \leftrightarrow \{Z,Y\}$), Alice's signaling trace distance remains at machine precision, $\max_t D_{\FTL}^{(\mathrm{local})} = 6.18\times 10^{-16}$ [Fig.~\ref{fig:local_vs_shared}(a)]. Conversely, on a shared 6-qubit non-integrable spin bath ($d_b = 64$), the discrete Kramers--Kronig identity~\eqref{eq:kk_pos} holds to $\le 8.3\times 10^{-17}$ across $\beta \in [0, 3.0]$: $\operatorname{Re}\tilde{\chi}_{\bath}(0)$ vanishes identically at $\beta = 0$ and climbs monotonically to $0.2434$ at $\beta = 3.0$ [Fig.~\ref{fig:local_vs_shared}(b)]. Correspondingly, second-order Lamb-shift signaling jumps from exact $0.0000$ at $\beta = 0$ to $0.3174$ at $\beta = 3.0$ ($\lambda = 0.65$), while exact unitary evolution of the 6-qubit shared bath climbs from a finite-bath $\mathcal{O}(\lambda^4)$ non-Markovian residual baseline of $0.1026$ at $\beta = 0$ to $0.1787$ at $\beta = 3.0$ (net finite-$\beta$ surge $+0.0761$). In a weak-coupling contrast ($\lambda = 0.25$) on the same 6-qubit bath [Fig.~\ref{fig:local_vs_shared}(c)], the $\beta = 0$ finite-bath higher-order residual drops by a factor of $3.09$ to $0.0332$ while the $\mathcal{O}(\lambda^2)$ Lamb-shift channel grows from $0.0000$ to $0.0526$, cleanly separating the finite-size non-Markovian residual from the Kramers--Kronig finite-temperature Lamb-shift channel.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Causal--thermodynamic trilemma for finite-temperature measurement baths (Theorem~\ref{thm:causality}). Only observer-carried local KMS baths simultaneously permit persistent thermal record stabilization, exact relativistic no-signaling, and intact vacuum Lorentz symmetry.}
+\label{tab:trilemma}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Bath architecture & Inverse temp. & Retarded $\chi(t)$ & Cooling / locking & No-signaling ($D_{\FTL}$) \\
+\midrule
+Shared nonlocal ($\beta = 0$) & $\beta = 0$ & $\equiv 0$ & None (melts) & $0$ (Markovian) \\
+Shared nonlocal ($\beta > 0$) & $\beta > 0$ & $\operatorname{Re}\tilde{\chi}(0) > 0$ & Active & Violated ($\mathcal{O}(10^{-1})$) \\
+Local observer-carried & $\beta_O > 0$ & Local inside $O$ & Habitable zone & Exact (num.\ $6.18\times 10^{-16}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As summarized in Table~\ref{tab:trilemma}, Theorem~\ref{thm:causality} closes a fundamental causal--thermodynamic trilemma: a global $\beta = 0$ bath avoids second-order Lamb-shift signaling only at the cost of zero cooling and high-temperature memory melting; a global $\beta > 0$ bath enables cooling only at the cost of $\mathcal{O}(10^{-1})$ superluminal signaling and vacuum Lorentz breaking; consequently, finite-temperature irreversible measurement is necessarily a local thermodynamic resource bound to each physical observer's proper frame.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig6_local_vs_shared_ftl.pdf}
+\caption{Local thermodynamic causality (Theorem~\ref{thm:causality}). (a) Fourteen-order-of-magnitude separation between observer-carried local KMS baths (L1--L4: four asymmetric $(\beta_A,\beta_B)$ pairs, $\max D_{\FTL} = 6.18\times 10^{-16}$, dashed line at $10^{-14}$) and a shared nonlocal 6-qubit thermal bath at $\beta=3.0$ (exact 6Q unitary $D_{\FTL}=0.1787$ and second-order Lamb shift $D_{\FTL}=0.3174$). (b) Exact discrete Kramers--Kronig zero-frequency susceptibility $\operatorname{Re}\tilde{\chi}_{\bath}(0)$ versus $\beta$ (identity error $\le 8.3\times 10^{-17}$), vanishing identically at $\beta = 0$ and remaining positive for all $\beta > 0$. (c) Shared 6-qubit bath $D_{\FTL}(\beta)$ comparing $\lambda = 0.65$ and weak coupling $\lambda = 0.25$: reducing $\lambda$ suppresses the $\beta = 0$ finite-bath $\mathcal{O}(\lambda^4)$ residual by $3.09\times$ while the $\mathcal{O}(\lambda^2)$ Lamb-shift channel dominates for $\beta > 0$.}
+\label{fig:local_vs_shared}
+\end{figure}
+
+\section{Experimental Signatures and Discussion}\label{sec:discussion}
+
+The scale-relative framework developed in Secs.~\ref{sec:way_dfs}--\ref{sec:causality} yields sharply distinct predictions from both textbook ideal-pulse measurement theory and absolute-scale objective collapse models~\cite{Bassi2013}. Unlike absolute-scale collapse models---whose deviations from linear quantum mechanics are suppressed by $16\text{--}18$ orders of magnitude on microscopic chips while predicting spontaneous heating in cryogenic cantilevers~\cite{Vinante2020} and underground radiation searches~\cite{Bassi2013}---the present framework introduces no absolute mass or length threshold, predicts zero spontaneous heating for isolated systems ($g=0$), and exhibits full multi-regime phase transitions on 8--12 qubit quantum processors whenever the local relative resource ratios are tuned into the mesoscopic regime ($\eta_{\QRF} \sim 1$, $\Pi_{\br} \sim 1$, or $\Pi_{\latch} \sim 1$).
+
+Specifically, four concrete mesoscopic signatures can be tested directly on programmable superconducting transmon arrays or trapped-ion chains:
+\begin{enumerate}
+\item \emph{Inverted-U habitable window in coupling, latching, and wavepacket width}: Whereas external classical pulse gating predicts that increasing coupling $g$ or stabilization $\kappa$ monotonically improves record fidelity against internal scrambling $J_{\scr}$, autonomous finite-bandwidth clock gating (Theorems~\ref{thm:clock_habitable} and \ref{thm:unified}) predicts a double-sided inverted-U collapse of $T\cdot I_1^{(\cond)}$ and $I_3^{(\cond)}$ when sweeping $g$, $\kappa$, or $\sigma_C$, with an optimal clock width $\sigma_C^*$ that widens and rises as $\Pi_\omega = \Omega_C/\omega_S$ increases.
+\item \emph{Outcome-conditioned bimodal clock arrival delay}: Under asymmetric bright/dark readout $g|1\rangle\langle 1|_S\otimes\hat{G}_R\otimes\hat{\Pi}_C^{(\win)}$ (Lemma~\ref{lem:disp_decoh}), conditioning final clock site measurements on the system outcome $a_S \in \{0,1\}$ reveals a sub-barrier spatial arrival shift $\Delta m_{\mathrm{exit}} \approx \frac{W}{2}\Pi_{\br,\typ}^2$ ($0.24\text{--}1.79$ sites for $\Pi_{\br,\typ}=0.2\text{--}0.8$) and a quartic $\Pi_{\br}^4$ conditional dispersive decoherence scaling prior to barrier reflection.
+\item \emph{Sector-selective reverse filtering}: Increasing post-window stabilization $\kappa$ beyond $\kappa_{\max} = \Omega_C/(2N_R^2)$ (Corollary~\ref{cor:reverse_filter}) causes classical pointer states ($|M_R|=N_R$) to reflect nearly completely ($T_{|M|=N_R} < 0.01$) while scrambled error sectors continue to transmit, driving $I_3^{(\cond)}$ negative even while total transmission remains high; coupling a local engineered cooling channel (Theorem~\ref{thm:tradeoff}) inelastically lifts $T_{|M|=N_R}$ (by $4.67\times$ in our 176-dimensional benchmark) at a measurable entropy-production cost.
+\item \emph{Double-sided thermodynamic habitable zone and $N_R$-scaling}: Coupling a bistable 4-to-6 logical-qubit register to a tunable-temperature bath (Theorem~\ref{thm:thermal_habitable}) produces both high-temperature Arrhenius melting and low-temperature parity-odd cat pumping ($P(|E_0\rangle)\to 1$, absent for purely parity-even couplings), while the logarithmic width $\ln(\Delta E_{\flip}/\Delta E_{\tun})$ expands monotonically along the two-body $\lceil N_R/2\rceil$ staircase with $N_R$.
+\end{enumerate}
+
+Two methodological clarifications regarding platform dependence and interpretation are in order. First, concerning data collapse across platforms, Lemma~\ref{lem:dim_lock} guarantees \emph{exact curve collapse} onto dimensionless coordinates $(\eta_{\QRF}, \Pi_\omega, \Pi_{\br}, \Pi_{\latch}, \Pi_{\flip}, \Pi_\beta)$ across varying absolute energy scales $\Omega_C$ and system sizes $N_S \in \{1,2\}$ within any single dispersion family (such as nearest-neighbor tight-binding clock chains); across hardware platforms with distinct dispersion relations (e.g., bosonic cavities versus spin chains), the quantitative prefactors depend on band geometry while the asymptotic scaling exponents---$\eta_{\QRF}^{-2}$ WAY decay, $\Pi_{\br}^4$ conditional dispersive decoherence, $\sqrt{N_R}$ versus $N_R$ persistence bandwidth scaling, and linear-in-$N_R$ logarithmic thermal window opening---remain universal. Second, every theorem proved in this paper is an exact consequence of standard linear unitary and CPTP open-system quantum mechanics. Tracing over the finite observer's clock or local bath yields an improper mixture describing ensemble statistics, redundant classical correlations, and local thermodynamics; resolving single-shot outcome definiteness remains an independent interpretive choice between purely unitary relational branching and objective linear-compatible stochastic unravelings attached to the same effective master equation.
+
+Taken together, these six theorems show that within standard linear quantum mechanics, measurement fidelity, redundant record formation, clock backaction, and thermal persistence are controlled by the dimensionless resource ratios connecting a localized finite observer to the system it probes, without introducing any fixed absolute scale cutoff.
+
+\paragraph{Data and Code Availability.}
+All exact numerical datasets, random-disorder specifications (disordered scrambler realization seed~123, 40-seed ensemble spanning seeds~100--139, and 6-qubit shared spin bath seed~42), and vector figure scripts are archived in the accompanying repository and can be audited or regenerated end-to-end via the reproduction driver \texttt{reproduce.py}.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bartlett2007}
+S.~D. Bartlett, T.~Rudolph, and R.~W. Spekkens,
+Reference frames, superselection rules, and quantum information,
+Rev. Mod. Phys. \textbf{79}, 555 (2007).
+
+\bibitem{Loveridge2018}
+L.~Loveridge, T.~Miyadera, and P.~Busch,
+Symmetry, reference frames, and relational quantities in quantum mechanics,
+Found. Phys. \textbf{48}, 135 (2018).
+
+\bibitem{Giacomini2019}
+F.~Giacomini, E.~Castro-Ruiz, and \v{C}.~Brukner,
+Quantum mechanics and the covariance of physical laws in quantum reference frames,
+Nat. Commun. \textbf{10}, 494 (2019).
+
+\bibitem{Page1983}
+D.~N. Page and W.~K. Wootters,
+Evolution without evolution: Dynamics described by stationary observables,
+Phys. Rev. D \textbf{27}, 2885 (1983).
+
+\bibitem{Giovannetti2015}
+V.~Giovannetti, S.~Lloyd, and L.~Maccone,
+Quantum time,
+Phys. Rev. D \textbf{92}, 045033 (2015).
+
+\bibitem{Salecker1958}
+H.~Salecker and E.~P. Wigner,
+Quantum limitations of the measurement of space-time distances,
+Phys. Rev. \textbf{109}, 571 (1958).
+
+\bibitem{Wigner1952}
+E.~P. Wigner,
+Die Messung quantenmechanischer Operatoren,
+Z. Phys. \textbf{133}, 101 (1952).
+
+\bibitem{Araki1960}
+H.~Araki and M.~M. Yanase,
+Measurement of quantum mechanical operators,
+Phys. Rev. \textbf{120}, 622 (1960).
+
+\bibitem{Ozawa2002}
+M.~Ozawa,
+Conservation laws, uncertainty relations, and quantum limits of measurements,
+Phys. Rev. Lett. \textbf{88}, 050402 (2002).
+
+\bibitem{Woods2019}
+M.~P. Woods, R.~Silva, and J.~Oppenheim,
+Autonomous quantum machines and finite-sized clocks,
+Ann. Henri Poincar\'e \textbf{20}, 125 (2019).
+
+\bibitem{Zurek2009}
+W.~H. Zurek,
+Quantum Darwinism,
+Nat. Phys. \textbf{5}, 181 (2009).
+
+\bibitem{Horodecki2015}
+R.~Horodecki, J.~K. Korbicz, and P.~Horodecki,
+Quantum origins of objectivity,
+Phys. Rev. A \textbf{91}, 032122 (2015).
+
+\bibitem{Erker2017}
+P.~Erker, M.~T. Mitchison, R.~Silva, M.~P. Woods, N.~Brunner, and M.~Huber,
+Autonomous quantum clocks: Does thermodynamics limit our ability to measure time?,
+Phys. Rev. X \textbf{7}, 031022 (2017).
+
+\bibitem{Guryanova2020}
+Y.~Guryanova, N.~Friis, and M.~Huber,
+Ideal projective measurements have infinite resource costs,
+Quantum \textbf{4}, 222 (2020).
+
+\bibitem{Bassi2013}
+A.~Bassi, K.~Lochan, S.~Satin, T.~P. Singh, and H.~Ulbricht,
+Models of wave-function collapse, underlying theories, and experimental tests,
+Rev. Mod. Phys. \textbf{85}, 471 (2013).
+
+\bibitem{Vinante2020}
+A.~Vinante, M.~Carlesso, A.~Bassi, A.~Chiasera, S.~Varas, P.~Falferi, B.~Margesin, R.~Mezzena, and H.~Ulbricht,
+Narrowing the parameter space of collapse models with ultracold layered force sensors,
+Phys. Rev. Lett. \textbf{125}, 100404 (2020).
+
+\bibitem{Lee2020}
+J.~G. Lee, E.~G. Adelberger, T.~S. Cook, S.~M. Fleischer, and B.~R. Heckel,
+New test of the gravitational $1/r^2$ law at separations down to $52\,\mu\mathrm{m}$,
+Phys. Rev. Lett. \textbf{124}, 101101 (2020).
+
+\bibitem{Nathan2020}
+F.~Nathan and M.~S. Rudner,
+Universal Lindblad equation for open quantum systems,
+Phys. Rev. B \textbf{102}, 115109 (2020).
+
+\bibitem{Spohn1978}
+H.~Spohn,
+Entropy production for quantum dynamical semigroups,
+J. Math. Phys. \textbf{19}, 1227 (1978).
+
+\bibitem{Peres1980}
+A.~Peres,
+Measurement of time by quantum clocks,
+Am. J. Phys. \textbf{48}, 552 (1980).
+
+\bibitem{Zanardi1997}
+P.~Zanardi and M.~Rasetti,
+Noiseless quantum codes,
+Phys. Rev. Lett. \textbf{79}, 3306 (1997).
+
+\bibitem{Lidar1998}
+D.~A. Lidar, I.~L. Chuang, and K.~B. Whaley,
+Decoherence-free subspaces for quantum computation,
+Phys. Rev. Lett. \textbf{81}, 2594 (1998).
+
+\bibitem{Ahmadi2013}
+M.~Ahmadi, D.~Jennings, and T.~Rudolph,
+The Wigner--Araki--Yanase theorem and the quantum resource theory of asymmetry,
+New J. Phys. \textbf{15}, 013057 (2013).
+
+\bibitem{Aberg2014}
+J.~\AA berg,
+Catalytic coherence,
+Phys. Rev. Lett. \textbf{113}, 150402 (2014).
+
+\bibitem{Lostaglio2015}
+M.~Lostaglio, K.~Korzekwa, D.~Jennings, and T.~Rudolph,
+Quantum coherence, time-translation symmetry, and thermodynamics,
+Phys. Rev. X \textbf{5}, 021001 (2015).
+
+\bibitem{Popescu2018}
+S.~Popescu, A.~B. Sainz, A.~J. Short, and A.~Winter,
+Quantum reference frames and their applications to thermodynamics,
+Phil. Trans. R. Soc. A \textbf{376}, 20180111 (2018).
+
+\bibitem{Lostaglio2019}
+M.~Lostaglio and M.~P. M\"uller,
+Coherence and asymmetry cannot be broadcast,
+Phys. Rev. Lett. \textbf{123}, 020403 (2019).
+
+\bibitem{Marvian2019}
+I.~Marvian and R.~W. Spekkens,
+No-broadcasting theorem for quantum asymmetry and coherence and a trade-off relation for approximate broadcasting,
+Phys. Rev. Lett. \textbf{123}, 020404 (2019).
+
+\bibitem{Riedel2012}
+C.~J. Riedel, W.~H. Zurek, and M.~Zwolak,
+The rise and fall of redundancy in decoherence and quantum Darwinism,
+New J. Phys. \textbf{14}, 083010 (2012).
+
+\bibitem{Zwolak2014}
+M.~Zwolak, C.~J. Riedel, and W.~H. Zurek,
+Amplification, redundancy, and the quantum Chernoff information,
+Phys. Rev. Lett. \textbf{112}, 140406 (2014).
+
+\bibitem{Zwolak2016}
+M.~Zwolak, C.~J. Riedel, and W.~H. Zurek,
+Amplification, decoherence, and the acquisition of information by spin environments,
+Sci. Rep. \textbf{6}, 25277 (2016).
+
+\bibitem{Le2019}
+T.~P. Le and A.~Olaya-Castro,
+Strong quantum Darwinism and strong independence are equivalent to spectrum broadcast structure,
+Phys. Rev. Lett. \textbf{122}, 010403 (2019).
+
+\bibitem{Feller2023}
+A.~Feller, B.~Roussel, A.~Pontlevy, and P.~Degiovanni,
+Testing quantum Darwinism dependence on observers' resources,
+arXiv:2306.14745 (2023).
+
+\end{thebibliography}
+
+\end{document}
