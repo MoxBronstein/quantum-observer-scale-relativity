@@ -21,6 +21,7 @@ Standard quantum measurement theory idealizes the apparatus as an infinite class
 - **English Preprint (26 pp., LaTeX / PDF, 33 refs)**: [`papers/scale_relativity/manuscript_en.pdf`](papers/scale_relativity/manuscript_en.pdf) ([source `.tex`](papers/scale_relativity/manuscript_en.tex))
 - **中文学术预印本 (24 pp., XeLaTeX / `ctexart`, 33 refs)**: [`papers/scale_relativity/manuscript_zh.pdf`](papers/scale_relativity/manuscript_zh.pdf) ([source `.tex`](papers/scale_relativity/manuscript_zh.tex))
 - **Full Audit & Traceability Matrix**: [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md)
+- **Trilogy Single-Source-of-Truth Ledgers**: [`docs/NOTATION.md`](docs/NOTATION.md) (unified symbols, measurement conventions & qubit budget) | [`docs/THEOREM_LEDGER.md`](docs/THEOREM_LEDGER.md) (Tier A/B/C formal results across Papers 1–3)
 
 ---
 
@@ -56,12 +57,17 @@ Install minimal dependencies (`numpy`, `scipy`, `matplotlib`):
 pip install -r requirements.txt
 ```
 
-**Fast verification (< 1 s)** — validates all 6 archived `ALL_PASS` JSON datasets, all 4 historical failure audit logs (`*_v1_failed.json`), all 6 publication vector figures, and both compiled PDFs:
+**Tier 1 — Fast read-only verification (0.02 s)** — validates all 6 archived `ALL_PASS` JSON datasets, 17 numerical cross-checks against `REPRODUCIBILITY.md` and `manuscript_en.tex`, all 4 historical failure audit logs (`*_v1_failed.json`), all 12 figure files, and both compiled PDFs (plus 0 `VERIFY-BEFORE-TAG` markers):
 ```bash
 python reproduce.py --verify-only
 ```
 
-**Full end-to-end regeneration (~2 min)** — re-runs all six exact simulation modules (`18A -> 18B -> 18C -> 19A -> 19B -> 19C`) from scratch and regenerates all six publication figures:
+**Tier 2 — Live mathematical self-check (0.01 s, no writes to locked JSONs)** — runs lightweight live checks covering `lem:no_amp`, `lem:chebyshev`, Eq. `eq:boundary_comm` (Peres ladder vs. cosine tight-binding $\Pi_\omega=20$), `lem:ule_gibbs`, `prop:tun_scale`, and `thm:causality` (discrete Kramers--Kronig):
+```bash
+python reproduce.py --fast
+```
+
+**Tier 3 — Full end-to-end regeneration (~2 min)** — re-runs all six exact simulation modules (`18A -> 18B -> 18C -> 19A -> 19B -> 19C`) from scratch and regenerates all six publication figures:
 ```bash
 python reproduce.py --full
 ```

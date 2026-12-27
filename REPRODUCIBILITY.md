@@ -11,14 +11,18 @@ This document provides complete machine-level traceability between the frozen Ph
   - Disordered $Z_2$-symmetric all-to-all scrambler representative realization: `seed = 123`.
   - 40-seed disorder ensemble for $N_R \in \{2,3,4,5,6\}$ tunneling window expansion: `seeds = range(100, 140)`.
   - 6-qubit non-integrable shared thermal spin bath: `seed = 42`.
-- **Commands**:
+- **Commands (3-Tier CLI)**:
   ```bash
-  # Fast verification of all archived datasets, failure trails, figures, and PDFs (< 1 s)
+  # Tier 1 — Fast read-only verification of archived JSONs, 17 cross-checks, failure trails, figures, and PDFs (0.02 s; default)
   python reproduce.py --verify-only
 
-  # Full end-to-end rerun of all 6 simulation scripts + 6 publication figures (~2 min)
+  # Tier 2 — Live small-size / analytic self-checks (no writes to locked JSONs; 0.01 s)
+  python reproduce.py --fast
+
+  # Tier 3 — Full end-to-end rerun of all 6 simulation scripts + 6 publication figures (~2 min)
   python reproduce.py --full
   ```
+  - `--fast` live checks cover `lem:no_amp` ($1/N_O$ bound & 32D cross-check at $N_O=4$), `lem:chebyshev` (transfer matrix vs. closed form & critical points $\Pi_{\mathrm{br}}=\pm 1$), Eq. `eq:boundary_comm` (Peres ladder zero residual vs. cosine tight-binding Fig. 3 working point $\Pi_\omega=20$ bulk residual), `lem:ule_gibbs` (exact diagonal zero & off-diagonal identity), `prop:tun_scale` (exact logarithmic expansion & negative linear term at $\kappa=0.35, J_{\mathrm{scr}}=0.70$), and `thm:causality` (discrete Kramers--Kronig identity on a 4-qubit spin bath).
 
 ---
 
