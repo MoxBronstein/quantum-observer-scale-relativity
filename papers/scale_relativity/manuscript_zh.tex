@@ -17,6 +17,7 @@
   {6pt}{6pt}{\normalfont}{}{\bfseries}{。}{0.5em}{}
 \theoremstyle{zhplain}
 \newtheorem{theorem}{定理}
+\newtheorem{proposition}{命题}
 \newtheorem{lemma}{引理}
 \newtheorem{corollary}{推论}
 \renewcommand{\proofname}{\normalfont\textbf{证明}}
@@ -62,7 +63,7 @@
 \maketitle
 
 \begin{abstract}
-量子测量与相对论计时的标准理论都对观察者作了理想化处理：测量仪器被视为自由度无穷大的经典外部装置，而物理时钟被视为能量带宽无界且无反作用的探针。本文建立了一套无绝对尺度的动力学框架，其中不引入任何绝对长度、质量或坍缩速率常数，测量保真度、冗余经典客观性、时间反作用与热力学不可逆性完全由被测系统 $S$ 与有限物理观察者 $O$ 之间的无量纲相对资源比决定。我们证明了六项主定理，并给出小尺度数值验证。纯 $SU(2)$ 守恒二体交换满足单量子不可放大界 $1/N_O$，表明兼容全局守恒律的宏观广播需要在对称保护的无退相干子空间（DFS）内以零净守恒荷代价实现，此时维格纳--荒木--柳濑（WAY）测量误差仅由 $\eta_{\QRF} = 2\Delta L_F/N_S$ 控制并平滑过渡。将该 DFS 寄存器与有限带宽紧束缚自主时钟耦合，可导出矩形势垒的解析切比雪夫透射解、条件透射分量上的四次方亚势垒色散退相干律（$\propto \Pi_{\br}^4$）、瞬态写入（$\Omega_C \propto \sqrt{N_R}$）与出窗持久锁存（$\Omega_C \propto N_R$）之间的带宽标度分离、超过能带锁存上限后的扇区选择性逆向过滤效应，以及时钟兼任能量参考系时的四态相图与最优波包宽度 $\sigma_C^*$。借助通用林德布拉德方程（ULE）将双稳态寄存器耦合至局域有限温热浴，会出现由高温热熔化与低温对称猫态泵浦共同界定的双侧热力学宜居窗口，其对数宽度随寄存器规模 $N_R$ 线性张开；同时，局域耗散可非弹性缓解超能带时钟反射，将闭合时钟带宽定量转化为局域熵产生 $\Sigma_O$。最后，我们证明了局域热力学因果定理：观察者自带的局域有限温热浴满足无超距信号（$D_{\FTL} \equiv 0$）；相反，如果相隔类空的观察者共享同一个有限温热浴，Kramers--Kronig 正定性会带来二阶兰姆位移，从而产生超距信号。本文还提出了四项可在 8--12 比特超导与离子阱链上检验的介观特征。
+量子测量与相对论计时的标准理论都对观察者作了理想化处理：测量仪器被视为自由度无穷大的经典外部装置，而物理时钟被视为能量带宽无界且无反作用的探针。本文建立了一套无绝对尺度的动力学框架，其中不引入任何绝对长度、质量或坍缩速率常数，测量保真度、冗余经典客观性、时间反作用与热力学不可逆性完全由被测系统 $S$ 与有限物理观察者 $O$ 之间的无量纲相对资源比决定。我们确立了三项主定理，并辅以严格引理、模型内标度命题与小尺度数值验证。纯 $SU(2)$ 守恒二体交换满足单量子不可放大界 $1/N_O$，表明纯二体 $SU(2)$ 交换无法实现放大，而在对称保护的无退相干子空间（DFS）内以零净守恒荷代价编码则提供了一种满足全局守恒律且免疫集体退相干的充分构造，此时维格纳--荒木--柳濑（WAY）测量误差仅由 $\eta_{\QRF} = 2\Delta L_F/N_S$ 控制并平滑过渡。将该 DFS 寄存器与有限带宽紧束缚自主时钟耦合，可导出矩形势垒的解析切比雪夫透射解、条件透射分量上的领头阶四次方亚势垒色散退相干律（$\propto \Pi_{\br}^4$）、出窗势阶精确透射解、瞬态写入（$\Omega_C \propto \sqrt{N_R}$）与出窗持久锁存（$\Omega_C \propto N_R$）之间的带宽标度分离、超过能带锁存上限后的扇区选择性逆向过滤效应，以及时钟兼任能量参考系时的窗口边界对易子（在线性 Peres 阶梯上精确成立，在余弦紧束缚链上为附带显式体残差的在壳近似）与具有最优波包宽度 $\sigma_C^*$ 的四态相图。借助通用林德布拉德方程（ULE）将双稳态寄存器耦合至局域有限温热浴，会出现由高温热熔化与低温对称猫态泵浦共同界定的双侧热力学宜居窗口，其对数宽度在单位均方根归一化的全连接置乱下随寄存器规模 $N_R$ 超线性张开（约 $\frac{3}{4}N_R\ln N_R$ 加线性项）；同时，局域耗散可非弹性缓解超能带时钟反射，将闭合时钟带宽定量转化为局域熵产生 $\Sigma_O$。最后，我们证明了局域热力学因果定理：观察者自带的局域有限温热浴严格保持无信号原理（$D_{\FTL} \equiv 0$）；相反，如果相隔类空的观察者共享同一个有限温热浴，Kramers--Kronig 正定性会带来二阶兰姆位移，从而产生超距信号。本文还提出了四项映射至混合自旋链与玻色/合成维度时钟平台的介观特征（其中自旋寄存器 $N_S+2N_R$ 占 8--12 个物理比特）。
 \end{abstract}
 
 \section{引言}\label{sec:intro}
@@ -73,7 +74,7 @@
 
 第三，Salecker--Wigner 时钟界~\cite{Salecker1958}、维格纳--荒木--柳濑（WAY）定理~\cite{Wigner1952,Araki1960,Ozawa2002}及其不对称性资源论表述~\cite{Ahmadi2013}、量子不对称性与相干性的协变不可广播定理~\cite{Lostaglio2019,Marvian2019}以及有限维自主量子时钟研究~\cite{Woods2019}确立了守恒量方差、不对称性、时钟维数与单次量子门或测量保真度之间的权衡关系，但尚未阐明守恒律如何与宏观多碎片冗余广播及持久记录稳定化相互作用。第四，量子达尔文主义（QD）~\cite{Zurek2009}、谱广播结构（SBS）~\cite{Horodecki2015,Le2019}与自旋环境放大研究~\cite{Riedel2012,Zwolak2014,Zwolak2016}以跨环境碎片的冗余信息增殖（$R_\delta \ge 2$ 与正三体互信息 $I_3 > 0$）刻画了经典客观性，近期电路量子电动力学分析也揭示了介观客观性对观察者资源的显式依赖~\cite{Feller2023}；但这些工作通常假定外部理想时间参量，而有限多体寄存器内部的置乱耦合普遍会使客观平台退化为局域碎片均无经典信息的信息置乱区~\cite{Riedel2012}。第五，热力学不确定性关系、自主时钟精度热力学界~\cite{Erker2017}以及量子测量第三定律（third law of quantum measurement）~\cite{Guryanova2020}定量刻画了理想投影读出与高精度计时所需发散的熵代价，但多表现为单点不等式，缺乏在耦合多体动力学中连通可逆相干、持久客观性、信息置乱与时钟停摆的相图。
 
-由此引出一个尚未解决的问题：\emph{测量保真度、冗余经典客观性、时钟反作用与热力学不可逆性，能否在不引入任何绝对长度、质量或坍缩速率常数的同一动力学框架中涌现，并使全部相变边界仅由观察者 $O$ 与被测系统 $S$ 之间的无量纲相对资源比决定？}
+由此引出一个尚未解决的问题：\emph{测量保真度、冗余经典客观性、时钟反作用与热力学不可逆性，能否在不引入任何绝对长度、质量或坍缩速率常数的同一动力学框架中涌现，并使全部相变边界仅由观察者 $O$ 与被测系统 $S$ 之间的无量纲相对资源比决定？}（全文所称\emph{尺度相对性}专指标准线性量子力学内的有限观察者相对资源比框架，与 Laurent Nottale 的分形非可微时空理论 \emph{Relativit\'e d'\'Echelle} 无关。）
 
 为在不引入特设量子力学修正的前提下回答上述问题，本文遵循五项物理自洽性要求：
 \begin{enumerate}
@@ -90,7 +91,7 @@
 设系统 $S$ 与有限物理观察者 $O$ 的闭合幺正动力学不包含任何绝对长度、质量、时间或坍缩速率常数，全部有量纲参数仅由相互作用与内部能标集 $\{\omega_S, g, J_{\scr}, \kappa, \Omega_C\}$（取 $\hbar=1$）以及有限希尔伯特维数 $\{d_S, d_F, d_R, d_C\}$ 给出。由 Buckingham $\Pi$ 定理，任何无量纲信息论或动力学序参量——包括干涉可见度 $V$、三体互信息 $I_3$、客观冗余度 $R_\delta$、时钟透射概率 $T$ 与测量翻错率 $P_{\mathrm{err}}$——必然仅是无量纲相对资源比向量 $\bm{\Pi} = (\eta_{\QRF}, \Pi_\omega, \Pi_{\br}, \Pi_{\scr}, \Pi_{\latch}, \Pi_S, W, \sigma_C)$ 的函数；任何涌现有效速率 $\Gamma$ 必然满足 $\Gamma = \omega_{\mathrm{dyn}}\,\mathcal{F}(\bm{\Pi})$，其中 $\omega_{\mathrm{dyn}}$ 为体系内禀动力学频率。当进一步扩展为携带局域有限温热浴（逆温度 $\beta_O$）的开放观察者时，无量纲资源向量自然补充入热力学相对比 $(\Pi_{\flip}, \Pi_\beta, \Pi_{\thrm})$。
 \end{lemma}
 
-本文其余部分安排如下。第~\ref{sec:way_dfs} 节证明纯 $SU(2)$ 守恒交换下的单量子不可放大界，构造对称保护的 $2N_R$ 物理自旋逻辑 DFS 寄存器，并在 $N_S \in \{1,2\}$ 上建立 WAY--QRF 平滑过渡与标度坍缩。第~\ref{sec:clock} 节去除外部脉冲开关，引入有限带宽一维紧束缚自主时钟，导出矩形势垒切比雪夫透射解、条件透射四次方亚势垒色散退相干、瞬态 $\sqrt{N_R}$ 与持久 $N_R$ 带宽标度分离、扇区选择性逆向过滤，以及时钟--参考系合一（$C\equiv F$）下的四态相图。第~\ref{sec:thermo} 节借助通用林德布拉德方程引入观察者局域有限温耗散，证明双侧热力学宜居窗口及其随 $N_R$ 的指数张开，并定量刻画闭合时钟带宽 $\Omega_C$ 向局域熵产生 $\Sigma_O$ 的资源转化。第~\ref{sec:causality} 节证明局域热力学因果定理，对比观察者自带 KMS 热浴与共享有限温非局域热浴的信号性质。第~\ref{sec:discussion} 节提出面向 8--12 比特量子处理器的四项可检验介观特征，并界定跨平台标度与理论诠释边界。
+本文其余部分安排如下。第~\ref{sec:way_dfs} 节证明纯 $SU(2)$ 守恒交换下的单量子不可放大界，构造对称保护的 $2N_R$ 物理自旋逻辑 DFS 寄存器，并在 $N_S \in \{1,2\}$ 上建立 WAY--QRF 平滑过渡与标度坍缩。第~\ref{sec:clock} 节去除外部脉冲开关，引入有限带宽一维紧束缚自主时钟，导出矩形势垒切比雪夫透射解、领头阶条件透射四次方亚势垒色散退相干、出窗势阶精确透射解、瞬态 $\sqrt{N_R}$ 与持久 $N_R$ 带宽标度分离、扇区选择性逆向过滤，以及时钟--参考系合一（$C\equiv F$）下的四态相图。第~\ref{sec:thermo} 节借助通用林德布拉德方程引入观察者局域有限温耗散，证明双侧热力学宜居窗口及其随 $N_R$ 的超线性对数张开，并定量刻画闭合时钟带宽 $\Omega_C$ 向局域熵产生 $\Sigma_O$ 的资源转化。第~\ref{sec:causality} 节证明局域热力学因果定理，对比观察者自带 KMS 热浴与共享有限温非局域热浴的信号性质。第~\ref{sec:discussion} 节提出面向混合自旋寄存器（$N_S+2N_R$ 占 8--12 比特）与玻色或合成维度时钟平台的四项可检验介观特征，讨论相干与噪声预算，并界定跨平台标度与理论诠释边界。
 
 \section{守恒律与对称保护放大}\label{sec:way_dfs}
 
@@ -123,7 +124,7 @@ p_1(t) = \frac{4N_O}{(N_O+1)^2}\sin^2\!\left(\frac{g(N_O+1)t}{4}\right) \le 1.
 由此立得 $D(\rho_{O_k}^{(+)}(t),\rho_{O_k}^{(-)}(t)) = p_1(t)/N_O \le 1/N_O$，再由冯·诺依曼熵的 Fannes--Audenaert 连续性界即证 $I(S:O_1) = \mathcal{O}((\ln N_O)/N_O) \to 0$。
 \end{proof}
 
-在 $N_O \in \{2,4,6,8,12,16,32\}$ 上的数值演化与解析激发概率 $p_1(t)$ 吻合至机器精度（误差 $\le 1.57\times 10^{-15}$；$N_O=4$ 全 32 维交叉验证误差 $8.88\times 10^{-16}$）：单碎片最大迹距离 $\max_t D(\rho_{O_1}^{(+)},\rho_{O_1}^{(-)})$ 由 $N_O=2$ 时的 $0.4444$ 单调降至 $N_O=32$ 时的 $0.00367$，而在系统初始化于等权叠加态 $(|+_{\mathbf{n}}\rangle + |-_{\mathbf{n}}\rangle)/\sqrt{2}$ 下，单碎片互信息的时间最大值 $\max_t I(S:O_1)$ 相应由 $0.355$ 比特降至 $0.0144$ 比特，如图~\ref{fig:way_dfs}(a) 所示。引理~\ref{lem:no_amp} 表明：欲在遵守全局加性守恒律的同时实现宏观多副本放大，观察者必须将承载守恒荷的参考系 $F$ 与寄存器 $R$ 分离，使寄存器指针态在零净守恒荷代价的对称扇区内完成放大。这一结构分离同时澄清了本模型与 Lostaglio--M\"uller~\cite{Lostaglio2019} 及 Marvian--Spekkens~\cite{Marvian2019} 不可广播定理的关系：上述定理证明了相对于守恒荷的量子不对称性（相干性）无法在协变动力学下向多副本广播；本文构造完全遵守该禁行定理——有限参考系 $F$ 承担了读出不对易可观测量所需的 WAY 不对称性代价，而多副本冗余广播的仅是编码在零净守恒荷对称保护无退相干子空间（DFS，$L_R=0$，零净不对称性）~\cite{Zanardi1997,Lidar1998} 中的经典指针信息。
+在 $N_O \in \{2,4,6,8,12,16,32\}$ 上的数值演化与解析激发概率 $p_1(t)$ 吻合至机器精度（误差 $\le 1.57\times 10^{-15}$；$N_O=4$ 全 32 维交叉验证误差 $8.88\times 10^{-16}$）：单碎片最大迹距离 $\max_t D(\rho_{O_1}^{(+)},\rho_{O_1}^{(-)})$ 由 $N_O=2$ 时的 $0.4444$ 单调降至 $N_O=32$ 时的 $0.00367$，而在系统初始化于等权叠加态 $(|+_{\mathbf{n}}\rangle + |-_{\mathbf{n}}\rangle)/\sqrt{2}$ 下，单碎片互信息的时间最大值 $\max_t I(S:O_1)$ 相应由 $0.355$ 比特降至 $0.0144$ 比特，如图~\ref{fig:way_dfs}(a) 所示。引理~\ref{lem:no_amp} 的物理教训必须连同其三项显式假设一并陈述：$1/N_O$ 界依赖于 (i)~各向同性二体 $SU(2)$ 交换 $g\,\hat{\mathbf{s}}_S\cdot\hat{\mathbf{J}}_O$，(ii)~极化边界迪克初态 $|J_O,+J_O\rangle_{\mathbf{n}}$，以及 (iii)~观察者 $O$ 内部无放大哈密顿量。放宽这些条件可在无 DFS 情况下实现放大（例如，纯 $U(1)$ 守恒纵向耦合 $H=g\sigma_S^z\sum_{k=1}^{N_O}\sigma_k^z$ 在 $gt=\pi/2$ 对一切 $N_O$ 均给出 $D(\rho_{O_k}^{(+)},\rho_{O_k}^{(-)})=1$，而非极化初态亦会跳出二维单激发子空间）。因此，将承载守恒荷的参考系 $F$ 与无退相干子空间内的零净守恒荷寄存器 $R$ 分离，并非一切守恒律兼容广播的普适必要条件，而是一种能够同时实现非对易读出、多副本冗余放大并免疫全局 $U(1)$ 集体退相干的\emph{充分}构造。这一结构分离同时澄清了本模型与 Lostaglio--M\"uller~\cite{Lostaglio2019} 及 Marvian--Spekkens~\cite{Marvian2019} 不可广播定理的关系：上述定理证明了相对于守恒荷的量子不对称性（相干性）无法在协变动力学下向多副本广播；本文构造完全遵守该禁行定理——有限参考系 $F$ 承担了读出不对易可观测量所需的 WAY 不对称性代价，而多副本冗余广播的仅是编码在零净守恒荷对称保护无退相干子空间（DFS，$L_R=0$，零净不对称性）~\cite{Zanardi1997,Lidar1998} 中的经典指针信息。
 
 \subsection{\texorpdfstring{$2N_R$}{2NR} 逻辑 DFS 编码与算符功能分离}
 
@@ -242,9 +243,9 @@ T(\Pi_{\br}, W) = |t|^2 = \frac{1}{1 + \Pi_{\br}^2\, U_{W-1}(\Pi_{\br})^2},
 式~\eqref{eq:chebyshev} 划分出三个散射区：亚势垒透射区（$|\Pi_{\br}|<1$，包络下界 $1-\Pi_{\br}^2$）、代数临界点 $T(\pm 1,W)=(1+W^2)^{-1}$，以及超势垒倏逝停摆区（$|\Pi_{\br}|>1$，$T\sim 4(1-\Pi_{\br}^{-2})e^{-2W\arccosh|\Pi_{\br}|}$），后者因测量反作用反射时钟波包而导致时间演化受阻。
 
 \begin{lemma}[亚势垒色散退相干与非对称双峰到达延迟]\label{lem:disp_decoh}
-在亚势垒区 $|\Pi_{\br}(\mu)|<1$ 内，窗口中时钟群速度减慢至 $v_g'(\mu)=\frac{\Omega_C}{2}\sqrt{1-\Pi_{\br}(\mu)^2}$，出窗后相对自由飞行的空间滞后为 $\Delta m_{\mathrm{exit}}(\mu) = W\bigl[(1-\Pi_{\br}(\mu)^2)^{-1/2}-1\bigr] \approx \frac{W}{2}\Pi_{\br}(\mu)^2$。
+在亚势垒区 $|\Pi_{\br}(\mu)|<1$ 内，窗口中时钟群速度减慢至 $v_g'(\mu)=\frac{\Omega_C}{2}\sqrt{1-\Pi_{\br}(\mu)^2}$，出窗后相对自由飞行的空间滞后为 $\Delta m_{\mathrm{exit}}(\mu) = W\bigl[(1-\Pi_{\br}(\mu)^2)^{-1/2}-1\bigr] = \frac{W}{2}\Pi_{\br}(\mu)^2 + \mathcal{O}(\Pi_{\br}(\mu)^4)$。
 \begin{enumerate}
-\item 对空间宽度 $\sigma_C$ 的归一化条件透射时钟波包
+\item 在 $|\Pi_{\br,\typ}| \ll 1$ 领头阶下，对空间宽度 $\sigma_C$ 的归一化条件透射时钟波包
 \begin{equation*}
 |\psi_C^{(\mathrm{trans})}(\mu)\rangle \equiv \frac{\hat{\Pi}_C^{(\post)}|\psi_C^{(\mathrm{sc})}(\mu)\rangle}{\|\hat{\Pi}_C^{(\post)}|\psi_C^{(\mathrm{sc})}(\mu)\rangle\|},
 \end{equation*}
@@ -265,44 +266,56 @@ T(\Pi_{\br}, W) = |t|^2 = \frac{1}{1 + \Pi_{\br}^2\, U_{W-1}(\Pi_{\br})^2},
 
 \subsection{瞬态 SQL 与持久线性带宽标度及逆向过滤}
 
-\begin{theorem}[观察者宜居窗口与持久化带宽标度]\label{thm:clock_habitable}
-设有限物理观察者 $(R,C)$ 通过自主时钟单次过窗为 $N_S$ 比特系统写入 $N_R=\Pi_S N_S$ 个逻辑客观副本，其时钟带宽 $\Omega_C$ 依记录是否需要出窗后持久存活而服从两类截然不同的标度门槛：
-\begin{enumerate}
-\item \emph{瞬态写入门槛（$\kappa=0$）}：规避势垒反射要求 $\Pi_{\br,\typ}=\theta_{\imp}\sqrt{N_R}/(2W) < 1$，而写入快于系统自演化与窗内置乱要求 $\max(\omega_S,J_{\scr})\tau_{\win} \ll 1$，其中 $\tau_{\win}=2W/\Omega_C$（特别地，定义无量纲置乱比 $\Pi_{\scr}\equiv J_{\scr}\tau_{\win}=2WJ_{\scr}/\Omega_C$，在恒定冲量 $\theta_{\imp}=\pi/2$ 下等价于 $\frac{\pi}{2}J_{\scr}/g$）；联立消去 $g$ 与 $W$ 得标准量子极限（SQL）下界
-\begin{equation}\label{eq:sql_bound}
-\frac{\Omega_C}{\sqrt{N_R}\,\max(\omega_S,J_{\scr})} = \frac{\Omega_C}{\sqrt{\Pi_S N_S}\,\max(\omega_S,J_{\scr})} \;\gg\; \theta_{\imp} = \frac{\pi}{2}.
-\end{equation}
-\item \emph{出窗持久锁存门槛（$\kappa>0$）}：跨越单逻辑比特翻转能隙 $\Delta E_{\flip}=4\kappa(N_R-1)$ 抵抗出窗后局域置乱要求 $\kappa > \kappa_{\min}\equiv J_{\scr}/[4(N_R-1)]$。与此同时，时钟进入锁存区 $\hat{\Pi}_C^{(\post)}$ 时须由紧束缚能带吸收锁存释放能 $\Delta E_{\latch}=\kappa N_R^2$，台阶散射透射概率为
+\begin{lemma}[出窗势阶精确透射]\label{lem:step_trans}
+在 $\omega_S = J_{\scr} = 0$ 基准下，指针扇区 $|M_R|=N_R$ 进入出窗锁存区 $\hat{\Pi}_C^{(\post)}$ 时向紧束缚时钟能带释放能量 $\Delta E_{\latch}=\kappa N_R^2$。对以 $k_0=\pi/2$（$E=0$）入射的单频时钟平面波，精确台阶势匹配给出透射概率
 \begin{equation}\label{eq:step_trans}
 T_{\mathrm{step}}(\Pi_{\latch}) =
 \begin{cases}
 \dfrac{2\sqrt{1-\Pi_{\latch}^2}}{1+\sqrt{1-\Pi_{\latch}^2}}, & 0 \le \Pi_{\latch} \equiv \dfrac{2\kappa N_R^2}{\Omega_C} \le 1,\\[8pt]
-0, & \Pi_{\latch} > 1,
+0, & \Pi_{\latch} > 1.
 \end{cases}
 \end{equation}
-从而施加能带上限 $\kappa < \kappa_{\max}\equiv \Omega_C/(2N_R^2)$。锁存窗口 $[\kappa_{\min},\kappa_{\max}]$ 非空等价于线性带宽门槛：
-\begin{equation}\label{eq:linear_bound}
-\frac{J_{\scr}}{4(N_R - 1)} < \kappa < \frac{\Omega_C}{2N_R^2}
-\quad\Longleftrightarrow\quad
-\frac{\Omega_C}{N_R J_{\scr}} = \frac{\Omega_C}{\Pi_S N_S J_{\scr}} > \frac{N_R}{2(N_R - 1)} \;\xrightarrow{\;N_R \gg 1\;}\; \frac{1}{2}.
-\end{equation}
-\end{enumerate}
-\end{theorem}
+\end{lemma}
 
 \begin{proof}
-联立 $W>\frac{\theta_{\imp}}{2}\sqrt{N_R}$ 与 $W\ll \Omega_C/[2\max(\omega_S,J_{\scr})]$ 即得式~\eqref{eq:sql_bound}。对窗口后沿 $m_1+W$ 处的向下势阶，能量守恒 $E(k'')-\kappa N_R^2=0$ 给出 $\cos k''=-2\kappa N_R^2/\Omega_C=-\Pi_{\latch}$。将台阶边界平移至 $m=1$，定态方程在 $m=0$（$V_0=0$）与 $m=1$（$V_1=-\kappa N_R^2$）处分别为 $\psi_1+\psi_{-1}=0$ 与 $\psi_2+\psi_0=-2\Pi_{\latch}\psi_1=2\cos k''\,\psi_1$。代入散射波 $\psi_m=e^{i\frac{\pi}{2}m}+re^{-i\frac{\pi}{2}m}$（$m\le 0$）与 $\psi_m=te^{ik''(m-1)}$（$m\ge 1$），解得 $t=i(1-r)$ 与 $1+r=te^{-ik''}$，故 $t=2/(e^{-ik''}-i)$，$|t|^2=2/(1+\sin k'')$。乘以群速度比 $v_g''/v_g=\sin k''=\sqrt{1-\Pi_{\latch}^2}$ 即得式~\eqref{eq:step_trans}；当 $\Pi_{\latch}>1$ 时能带内无传播模，$T_{\mathrm{step}}\equiv 0$。联立 $\kappa_{\min}<\kappa_{\max}$ 得式~\eqref{eq:linear_bound}。
+由能量守恒 $E(k'')-\kappa N_R^2=0$ 得 $\cos k''=-2\kappa N_R^2/\Omega_C=-\Pi_{\latch}$。将台阶边界平移至 $m=1$，定态紧束缚方程在 $m=0$（$V_0=0$）与 $m=1$（$V_1=-\kappa N_R^2$）处分别为 $\psi_1+\psi_{-1}=0$ 与 $\psi_2+\psi_0=-2\Pi_{\latch}\psi_1=2\cos k''\,\psi_1$。代入散射波 $\psi_m=e^{i\frac{\pi}{2}m}+re^{-i\frac{\pi}{2}m}$（$m\le 0$）与 $\psi_m=te^{ik''(m-1)}$（$m\ge 1$），解得 $t=i(1-r)$ 与 $1+r=te^{-ik''}$，故 $t=2/(e^{-ik''}-i)$，$|t|^2=2/(1+\sin k'')$。乘以群速度比 $v_g''/v_g=\sin k''=\sqrt{1-\Pi_{\latch}^2}$ 即得式~\eqref{eq:step_trans}；当 $\Pi_{\latch}>1$ 时能带内无传播模，$T_{\mathrm{step}}\equiv 0$。
+\end{proof}
+
+\begin{proposition}[观察者宜居窗口与持久化带宽标度]\label{prop:clock_habitable}
+设有限物理观察者 $(R,C)$ 通过自主时钟单次过窗为 $N_S$ 比特系统写入 $N_R=\Pi_S N_S$ 个逻辑客观副本，其时钟带宽 $\Omega_C$ 依记录是否需要出窗后持久存活而服从两类截然不同的标度判据：
+\begin{enumerate}
+\item \emph{瞬态写入门槛（$\kappa=0$）}：规避势垒反射要求 $\Pi_{\br,\typ}=\theta_{\imp}\sqrt{N_R}/(2W) < 1$，而写入快于系统自演化与窗内置乱要求 $\max(\omega_S,J_{\scr})\tau_{\win} \ll 1$，其中 $\tau_{\win}=2W/\Omega_C$（特别地，定义无量纲置乱比 $\Pi_{\scr}\equiv J_{\scr}\tau_{\win}=2WJ_{\scr}/\Omega_C$，在恒定冲量 $\theta_{\imp}=\pi/2$ 下等价于 $\frac{\pi}{2}J_{\scr}/g$）；联立消去 $g$ 与 $W$ 得标准量子极限（SQL）标度判据
+\begin{equation}\label{eq:sql_bound}
+\frac{\Omega_C}{\sqrt{N_R}\,\max(\omega_S,J_{\scr})} = \frac{\Omega_C}{\sqrt{\Pi_S N_S}\,\max(\omega_S,J_{\scr})} \;\gg\; \theta_{\imp} = \frac{\pi}{2}.
+\end{equation}
+\item \emph{出窗持久锁存门槛（$\kappa>0$）}：跨越单逻辑比特翻转能隙 $\Delta E_{\flip}=4\kappa(N_R-1)$ 抵抗出窗后局域置乱给出由非对角矩阵元 $h_1\equiv\max_\alpha|\langle 1_\alpha|\hat{H}_{\scr}^{(R)}|\Neel_+\rangle|$ 决定的微扰标度稳定性判据：
+\begin{equation*}
+\kappa \;\gtrsim\; \kappa_{\min}^{\eff} \equiv \frac{J_{\scr}\,h_1}{4(N_R-1)}
+\qquad\text{（量级参考：取 } h_1\sim 1 \text{ 得 } \kappa_{\min}\equiv\frac{J_{\scr}}{4(N_R-1)}\text{）}.
+\end{equation*}
+在极小尺寸 $N_R=2$ 处，双翻转项直接连通 $|\Neel_+\rangle$ 与 $|\Neel_-\rangle$ 且势垒为零（$\Delta E_{\mathrm{2-flip}}=8\kappa(N_R-2)=0$）。对于单位均方根归一化的随机 $Z_2$ 对称置乱器 $\hat{H}_{\scr}^{(R)}$（40 种子系综，种子~100--139），实测最大单翻转矩阵元 $h_1$ 随无序实现剧烈涨落——均值（最小--最大）在 $N_R=2$ 为 $0.493$（$0.186$--$0.930$）、$N_R=3$ 为 $0.438$（$0.212$--$0.866$）、$N_R=4$ 为 $0.427$（$0.238$--$0.780$）、$N_R=5$ 为 $0.405$（$0.201$--$0.842$）、$N_R=6$ 为 $0.376$（$0.214$--$0.737$）；双翻转最大值由 $N_R=2$ 的 $0.542$ 降至 $N_R=6$ 的 $0.325$。因此，$\kappa_{\min}$ 仅作量级标度估计，而非严格普适下界。同时，引理~\ref{lem:step_trans} 给出精确闭合能带上限 $\kappa<\kappa_{\max}\equiv\Omega_C/(2N_R^2)$；要求 $\kappa_{\min}\lesssim\kappa<\kappa_{\max}$ 将时钟带宽门槛收紧至随 $N_R$ 线性标度：
+\begin{equation}\label{eq:linear_bound}
+\frac{J_{\scr}}{4(N_R - 1)} \lesssim \kappa < \frac{\Omega_C}{2N_R^2}
+\quad\Longrightarrow\quad
+\frac{\Omega_C}{N_R J_{\scr}} = \frac{\Omega_C}{\Pi_S N_S J_{\scr}} \gtrsim \frac{N_R}{2(N_R - 1)} \;\xrightarrow{\;N_R \gg 1\;}\; \frac{1}{2}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+联立 $W>\frac{\theta_{\imp}}{2}\sqrt{N_R}$ 与 $W\ll \Omega_C/[2\max(\omega_S,J_{\scr})]$ 给出标度估计式~\eqref{eq:sql_bound}。对第~(2) 项，一阶非简并微扰压制单翻转混杂要求 $J_{\scr} h_1 \ll \Delta E_{\flip}=4\kappa(N_R-1)$，即 $\kappa\gtrsim\kappa_{\min}^{\eff}$（取 $h_1\sim 1$ 得参考值 $\kappa_{\min}$）；联立引理~\ref{lem:step_trans} 的 $\kappa_{\min}\lesssim\kappa<\kappa_{\max}$ 即得式~\eqref{eq:linear_bound}。
 \end{proof}
 
 \begin{corollary}[扇区选择性逆向过滤]\label{cor:reverse_filter}
 当 $\kappa > \kappa_{\max}=\Omega_C/(2N_R^2)$ 时，出窗锁存势阶 $H_{\stab}=-\kappa\hat{M}_R^2\otimes\hat{\Pi}_C^{(\post)}$ 对经典指针扇区 $|M_R|=N_R$ 实施近全反射（$T_{|M|=N_R}\to 0$），而被 $H_{\scr}^{(R)}$ 置乱进入低 $|M_R|$ 错误扇区（特别是 $M_R=0$ 零势阶扇区）的分量仍可畅通透射。因此，超阈值锁存台阶表现为一台阻挡经典指针信号、放行置乱噪声的扇区选择性逆向滤波器：即使总透射率 $T_{\mathrm{trans}}$ 仍保持有限值，透射态经典客观性已丧失（$I_3^{(\cond)}<0$，$T\cdot I_1^{(\cond)}\to 0$）。
 \end{corollary}
 
-图~\ref{fig:clock_habitable}(c) 在 $N_R=4,\ \Omega_C=32,\ J_{\scr}=0.70$（$\kappa_{\min}=0.0583,\ \kappa_{\max}=1.0$）下验证了定理~\ref{thm:clock_habitable} 与推论~\ref{cor:reverse_filter}。当 $\kappa=0$ 时，出窗置乱使 $I_3^{(\cond)}=-0.378$ 比特（尽管 $T_{\mathrm{trans}}=0.988$）；在窗口内部 $\kappa=0.30$ 处，总透射保持 $T_{\mathrm{trans}}=0.984$，指针扇区透射升至 $T_{|M|=N_R}=0.732$，客观度达到峰值 $I_3^{(\cond)}=+0.354$ 比特与 $T\cdot I_1^{(\cond)}=0.596$ 比特；越过 $\kappa_{\max}$ 至 $\kappa=1.60$ 后，指针透射骤降至 $T_{|M|=N_R}=0.0078$，而置乱错误扇区透射达 $T_{|M|<N_R}=0.723$（$T_{\mathrm{trans}}=0.731$），令 $I_3^{(\cond)}=-0.120$ 比特且 $T\cdot I_1^{(\cond)}=0.027$ 比特。图~\ref{fig:clock_habitable}(d) 展示了 $N_R\in\{2,4,6,8,12\}$ 的门槛分离：持久带宽 $\Omega_C^*(N_R)$ 局域对数斜率为 $0.818$，与式~\eqref{eq:linear_bound} 中 $N_R^2/(N_R-1)$ 的有限尺寸导数一致并渐近趋于线性；瞬态 SQL 曲线局域斜率为 $0.347$（因偶数 $N_R$ 的二项中心 $\mu=0$ 模式零势垒永不反射），归一化比 $\Omega_C^*/\sqrt{N_R}$ 在全区间稳守 $[1.81, 2.18]$。此外，在固定 $\Pi_S=2,\ \omega_S=1.0$ 的 $N_S\in\{1,2\}$ 分块编码测试中，将 $N_S=2$ 处的 $\Omega_C$ 由 $16.0$ 提升至 $21.33$ 与 $32.0$，单副本保真度 $I_{\mathrm{copy}}/H_S$ 依次由 $0.858$ 增至 $0.901$ 与 $0.939$（与 $N_S=1$ 在相同 $\omega_S\tau_{\win}=0.75$ 下的基准 $0.829$ 相一致）。
+图~\ref{fig:clock_habitable}(c) 在 $N_R=4,\ \Omega_C=32,\ J_{\scr}=0.70$（$\kappa_{\min}=0.0583,\ \kappa_{\max}=1.0$）下验证了引理~\ref{lem:step_trans}、命题~\ref{prop:clock_habitable} 与推论~\ref{cor:reverse_filter}。当 $\kappa=0$ 时，出窗置乱使 $I_3^{(\cond)}=-0.378$ 比特（尽管 $T_{\mathrm{trans}}=0.988$）；在窗口内部 $\kappa=0.30$ 处，总透射保持 $T_{\mathrm{trans}}=0.984$，指针扇区透射升至 $T_{|M|=N_R}=0.732$，客观度达到峰值 $I_3^{(\cond)}=+0.354$ 比特与 $T\cdot I_1^{(\cond)}=0.596$ 比特；越过 $\kappa_{\max}$ 至 $\kappa=1.60$ 后，指针透射骤降至 $T_{|M|=N_R}=0.0078$，而置乱错误扇区透射达 $T_{|M|<N_R}=0.723$（$T_{\mathrm{trans}}=0.731$），令 $I_3^{(\cond)}=-0.120$ 比特且 $T\cdot I_1^{(\cond)}=0.027$ 比特。图~\ref{fig:clock_habitable}(d) 展示了 $N_R\in\{2,4,6,8,12\}$ 的门槛分离：持久带宽 $\Omega_C^*(N_R)$ 局域对数斜率为 $0.818$，与式~\eqref{eq:linear_bound} 中 $N_R^2/(N_R-1)$ 的有限尺寸导数一致并渐近趋于线性；瞬态 SQL 曲线局域斜率为 $0.347$（因偶数 $N_R$ 的二项中心 $\mu=0$ 模式零势垒永不反射），归一化比 $\Omega_C^*/\sqrt{N_R}$ 在全区间稳守 $[1.81, 2.18]$。此外，在固定 $\Pi_S=2,\ \omega_S=1.0$ 的 $N_S\in\{1,2\}$ 分块编码测试中，将 $N_S=2$ 处的 $\Omega_C$ 由 $16.0$ 提升至 $21.33$ 与 $32.0$，单副本保真度 $I_{\mathrm{copy}}/H_S$ 依次由 $0.858$ 增至 $0.901$ 与 $0.939$（与 $N_S=1$ 在相同 $\omega_S\tau_{\win}=0.75$ 下的基准 $0.829$ 相一致）。
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.90\textwidth]{figures/fig2_clock_habitable.pdf}
-\caption{紧束缚自主时钟散射、亚势垒色散退相干与持久记忆带宽标度。(a) 切比雪夫单频透射率 $T(\Pi_{\br}, W=12)$（点线，引理~\ref{lem:chebyshev}）、波包谱积分（实线）与 $d_C=400$ 动力学波包透射率（圆点，最大误差 $1.43\times 10^{-2}$）。(b) 亚势垒色散退相干指数 $\Gamma_{\disp}$ 随 $\Pi_{\br}$ 的变化（引理~\ref{lem:disp_decoh}）：条件透射波包（圆点，拟合斜率 $3.67$）紧密贴合四次方滞后解析公式（点线），而未投影全波包（方块，斜率 $2.34$）受二次方反射损耗主导。(c) $N_R=4, \Omega_C=32, J_{\scr}=0.70$ 下的自主锁存宜居窗口与扇区选择性逆向过滤（定理~\ref{thm:clock_habitable} 与推论~\ref{cor:reverse_filter}）：当 $\Pi_{\latch}>1$ 时指针透射 $T_{|M|=N_R}$ 跌至 $0.0078$，置乱扇区透射 $T_{|M|<N_R}$ 升至 $0.723$，导致 $I_3^{\cond}<0$。(d) $T=0.5$ 门槛时钟带宽 $\Omega_C^*(N_R)$：持久锁存服从线性标度 $\propto N_R^2/(N_R-1)$，而瞬态写入服从 SQL 平方根标度 $\propto\sqrt{N_R}$。}
+\caption{紧束缚自主时钟散射、亚势垒色散退相干与持久记忆带宽标度。(a) 切比雪夫单频透射率 $T(\Pi_{\br}, W=12)$（点线，引理~\ref{lem:chebyshev}）、波包谱积分（实线）与 $d_C=400$ 动力学波包透射率（圆点，最大误差 $1.43\times 10^{-2}$）。(b) 亚势垒色散退相干指数 $\Gamma_{\disp}$ 随 $\Pi_{\br}$ 的变化（引理~\ref{lem:disp_decoh}）：条件透射波包（圆点，拟合斜率 $3.67$）紧密贴合四次方滞后解析公式（点线），而未投影全波包（方块，斜率 $2.34$）受二次方反射损耗主导。(c) $N_R=4, \Omega_C=32, J_{\scr}=0.70$ 下的自主锁存宜居窗口与扇区选择性逆向过滤（引理~\ref{lem:step_trans}、命题~\ref{prop:clock_habitable} 与推论~\ref{cor:reverse_filter}）：当 $\Pi_{\latch}>1$ 时指针透射 $T_{|M|=N_R}$ 跌至 $0.0078$，置乱扇区透射 $T_{|M|<N_R}$ 升至 $0.723$，导致 $I_3^{\cond}<0$。(d) $T=0.5$ 门槛时钟带宽 $\Omega_C^*(N_R)$：持久锁存服从线性标度 $\propto N_R^2/(N_R-1)$，而瞬态写入服从 SQL 平方根标度 $\propto\sqrt{N_R}$。}
 \label{fig:clock_habitable}
 \end{figure}
 
@@ -314,14 +327,25 @@ H_{\tot}^{(\mathrm{unif})} = \frac{\omega_S}{2}\sigma_S^z + J_{\scr}\hat{H}_{\sc
 \end{equation}
 其中耦合算符经对称厄米化定义为 $\hat{K}_C^\pm \equiv \frac{1}{2}\{\hat{E}_C^\pm,\hat{\Pi}_C^{(\win)}\}$。
 
-\begin{theorem}[四态相图与最优波包宽度]\label{thm:unified}
-在哈密顿量~\eqref{eq:H_18C} 中取紧束缚动量踢算符 $\hat{E}_C^\pm = e^{\pm i\Delta k\,\hat{m}_C}$ 并满足共振能隙匹配 $\sin\Delta k = 2\omega_S/\Omega_C = 2/\Pi_\omega$（$\Pi_\omega\equiv\Omega_C/\omega_S > 2$），则：
+\begin{theorem}[时钟--参考系合一的对易子与交叠]\label{thm:unified}
+在哈密顿量~\eqref{eq:H_18C} 中取紧束缚动量踢算符 $\hat{E}_C^\pm = e^{\pm i\Delta k\,\hat{m}_C}$ 并在能带中心 $k_0=\pi/2$ 处满足精确共振能隙匹配 $\sin\Delta k = 2\omega_S/\Omega_C = 2/\Pi_\omega$（$\Pi_\omega\equiv\Omega_C/\omega_S > 2$），则：
 \begin{enumerate}
-\item \emph{厄米性与窗口边界对易恒等式}：$(\hat{K}_C^+)^\dagger = \hat{K}_C^-$，故 $H_{\tot}^{(\mathrm{unif})}$ 厄米且总能量守恒。对满足 $[H_C,\hat{E}_C^\pm]=\pm\omega_S\hat{E}_C^\pm$ 的任意能量阶梯，自由能对易子局域于窗口两边缘并呈反厄米形式：
+\item \emph{厄米性、Peres 阶梯精确恒等式与紧束缚体残差}：$(\hat{K}_C^+)^\dagger = \hat{K}_C^-$，故 $H_{\tot}^{(\mathrm{unif})}$ 厄米且总能量守恒。在满足 $[H_C,\hat{E}_C^\pm]=\pm\omega_S\hat{E}_C^\pm$ 的\emph{线性 Peres 能量阶梯}上，自由能对易子严格局域于窗口两边缘并呈反厄米形式：
 \begin{equation}\label{eq:boundary_comm}
-\bigl[H_S + H_C,\; \sigma_S^+\hat{K}_C^- + \sigma_S^-\hat{K}_C^+\bigr] = \frac{1}{2}\sigma_S^+\bigl\{\hat{E}_C^-,\,[H_C,\hat{\Pi}_C^{(\win)}]\bigr\} - \mathrm{H.c.},
+\bigl[H_S + H_C,\; \sigma_S^+\hat{K}_C^- + \sigma_S^-\hat{K}_C^+\bigr] = \frac{1}{2}\sigma_S^+\bigl\{\hat{E}_C^-,\,[H_C,\hat{\Pi}_C^{(\win)}]\bigr\} - \mathrm{H.c.}
 \end{equation}
-从而确保窗内共振在壳跃迁并避免快速旋转平均 $e^{\pm i\omega_S t}$ 对测量耦合的压制。
+而在色散为 $E(k)=-\frac{\Omega_C}{2}\cos k$ 的\emph{余弦紧束缚时钟} $H_C=-\frac{\Omega_C}{4}\sum_m(|m+1\rangle\langle m|+\mathrm{H.c.})$ 上，体项仅在单点波矢 $k=\pi/2$ 处严格抵消；对一般体平面波 $|k\rangle$（$k=\frac{\pi}{2}+\delta k$），精确残差为
+\begin{equation}\label{eq:bulk_residual}
+\bigl([H_C,\hat{E}_C^\pm]\mp\omega_S\hat{E}_C^\pm\bigr)|k\rangle = \Delta_{\mathrm{bulk}}^\pm(k)\,\hat{E}_C^\pm|k\rangle,
+\qquad
+\Delta_{\mathrm{bulk}}^\pm(k) = \mp\omega_S(1-\cos\delta k) - \Omega_C\sin(\delta k)\sin^2\!\left(\frac{\Delta k}{2}\right),
+\end{equation}
+因而式~\eqref{eq:boundary_comm} 退化为附带体残差 $\frac{1}{2}\sigma_S^+\{\hat{E}_C^-\Delta_{\mathrm{bulk}}^-, \hat{\Pi}_C^{(\win)}\} - \mathrm{H.c.}$ 的在壳近似（全布里渊区体算符谱范数满足 $\|R_{\mathrm{bulk}}\|/\omega_S\ge 2$）。在小 $\delta k$、大带宽极限（$\Pi_\omega\gg 2, |\delta k|\ll 1$）下，$\Delta_{\mathrm{bulk}}^\pm(k)/\omega_S\approx -\frac{1}{2}(\pm\delta k^2+\frac{2}{\Pi_\omega}\delta k)$；维持 $|\Delta_{\mathrm{bulk}}^\pm(k)|/\omega_S\le\varepsilon$ 将时钟波包限制在动量窗口
+\begin{equation}\label{eq:k_window}
+\bigl|k - \tfrac{\pi}{2}\bigr| \lesssim \min\!\bigl(\sqrt{2\varepsilon},\;\varepsilon\,\Pi_\omega\bigr)
+\quad\Longrightarrow\quad
+\sigma_C \gg \max\!\left(\frac{1}{2\sqrt{2\varepsilon}},\;\frac{1}{2\varepsilon\,\Pi_\omega}\right).
+\end{equation}
 \item \emph{交叠恒等式与线性带区 WAY 资源比}：因位置表象下 $[\hat{E}_C^\pm,\hat{\Pi}_C^{(\win)}]\equiv 0$，对称化算符化简为 $\hat{K}_C^\pm=\sum_{m=m_1}^{m_1+W-1}e^{\pm i\Delta k\,m}|m\rangle\langle m|_C$。对宽度为 $\sigma_C$ 的高斯时钟波包，有
 \begin{equation}\label{eq:kick_overlap}
 \bigl|\langle\psi_C|\hat{E}_C^\pm|\psi_C\rangle\bigr| = \exp\!\left(-\frac{(\Delta k)^2\sigma_C^2}{2}\right) \;\approx\; \exp\!\left(-\frac{1}{2\eta_{\QRF}^2}\right),
@@ -329,22 +353,25 @@ H_{\tot}^{(\mathrm{unif})} = \frac{\omega_S}{2}\sigma_S^z + J_{\scr}\hat{H}_{\sc
 \eta_{\QRF} \equiv \frac{2\Delta E_C}{\omega_S} = \frac{\Pi_\omega}{2\sigma_C},
 \end{equation}
 其中第一等号对全部 $\Pi_\omega > 2$ 精确成立，第二约等号在线性色散带区 $\Pi_\omega \gg 2$（$\Delta k = \arcsin(2/\Pi_\omega)\approx 2/\Pi_\omega$）成立。
-\item \emph{最优波包宽度 $\sigma_C^*$ 与四态相图}：扫描 $(\sigma_C, g, J_{\scr}, \kappa)$ 呈现四种动力学态：态~I（WAY 相干态，$\sigma_C\gg\Pi_\omega/2\Rightarrow\eta_{\QRF}\lesssim 1$，$V_{SF}\to 1$）、态~II（客观宜居态，中等 $\sigma_C^*$，$I_3^{(\cond)}>0$ 且 $T_{|M|=N_R}$ 高透射）、态~III（信息置乱态，$\kappa<\kappa_{\min}$ 或 $\Pi_{\scr}\gtrsim 1$，$I_3^{(\cond)}<0$）与态~IV（时钟停摆态，$\Pi_{\br}\gtrsim 1$、$\Pi_{\latch}>1$ 或 $\Pi_\omega\le 2$）。由于 $\sigma_C$ 过大撞上 WAY 相干壁（$\eta_{\QRF}\propto\sigma_C^{-1}$）而 $\sigma_C$ 过小撞上亚势垒色散与反射壁（$\Gamma_{\disp}\propto\sigma_C^{-2}$），有效客观信息通量必然在非平凡最优宽度 $\sigma_C^*$ 处取得极大值。
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-由 $(\hat{E}_C^+)^\dagger=\hat{E}_C^-$ 与 $(\hat{\Pi}_C^{(\win)})^\dagger=\hat{\Pi}_C^{(\win)}$ 立即得 $(\hat{K}_C^+)^\dagger=\frac{1}{2}\{\hat{\Pi}_C^{(\win)},\hat{E}_C^-\}=\hat{K}_C^-$。利用 $[H_S,\sigma_S^+]=+\omega_S\sigma_S^+$ 与 $[H_C,\hat{E}_C^-]=-\omega_S\hat{E}_C^-$ 展开 $[H_S+H_C,\sigma_S^+\hat{K}_C^-]$，体相项相互抵消，仅留局域于窗口边缘的 $\frac{1}{2}\sigma_S^+\{\hat{E}_C^-,[H_C,\hat{\Pi}_C^{(\win)}]\}$；又因任意厄米算符 $A$ 与厄米算符 $H_S+H_C$ 之对易子必为反厄米，共轭项带负号，式~\eqref{eq:boundary_comm} 证毕。对高斯波包 $\psi_C(m)\propto\exp[-(m-m_0)^2/(4\sigma_C^2)+ik_0 m]$，直接求和 $\sum_m|\psi_C(m)|^2e^{\pm i\Delta k\,m}=\exp[-(\Delta k)^2\sigma_C^2/2]$，代入 $\Delta k\approx 2/\Pi_\omega$ 即得式~\eqref{eq:kick_overlap}。
+由 $(\hat{E}_C^+)^\dagger=\hat{E}_C^-$ 与 $(\hat{\Pi}_C^{(\win)})^\dagger=\hat{\Pi}_C^{(\win)}$ 立即得 $(\hat{K}_C^+)^\dagger=\frac{1}{2}\{\hat{\Pi}_C^{(\win)},\hat{E}_C^-\}=\hat{K}_C^-$。利用 $[H_S,\sigma_S^+]=+\omega_S\sigma_S^+$ 展开 $[H_S+H_C,\sigma_S^+\hat{K}_C^-]$ 得边缘项 $\frac{1}{2}\sigma_S^+\{\hat{E}_C^-,[H_C,\hat{\Pi}_C^{(\win)}]\}$ 与体相项 $\frac{1}{2}\sigma_S^+\{[H_C,\hat{E}_C^-]+\omega_S\hat{E}_C^-,\hat{\Pi}_C^{(\win)}\}$。在线性 Peres 阶梯上，$[H_C,\hat{E}_C^-]=-\omega_S\hat{E}_C^-$ 使体相项恒为零，由 $[H_S+H_C,A]$ 的反厄米性证得式~\eqref{eq:boundary_comm}。在余弦紧束缚链上，$\hat{E}_C^\pm|k\rangle=|k\pm\Delta k\rangle$ 给出 $([H_C,\hat{E}_C^\pm]\mp\omega_S\hat{E}_C^\pm)|k\rangle=[E(k\pm\Delta k)-E(k)\mp\omega_S]\hat{E}_C^\pm|k\rangle$，代入 $E(\frac{\pi}{2}+\delta k)=\frac{\Omega_C}{2}\sin\delta k$ 与 $\frac{\Omega_C}{2}\sin\Delta k=\omega_S$ 即得式~\eqref{eq:bulk_residual}，对 $|\delta k|\ll 1,\ \Pi_\omega\gg 2$ 展开（配合高斯动量宽度 $\Delta k_C=1/(2\sigma_C)$）即得式~\eqref{eq:k_window}。对第~(2) 项，对高斯波包 $\psi_C(m)\propto\exp[-(m-m_0)^2/(4\sigma_C^2)+ik_0 m]$ 求和 $\sum_m|\psi_C(m)|^2e^{\pm i\Delta k\,m}=\exp[-(\Delta k)^2\sigma_C^2/2]$，代入 $\Delta k\approx 2/\Pi_\omega$ 即得式~\eqref{eq:kick_overlap}。
 \end{proof}
 
-在 16 格点 Peres 阶梯~\cite{Peres1980}上的数值检验表明，对称化算符的厄米误差为 $1.25\times 10^{-16}$（未对称化乘积的非厄米范数为 $0.866$），边界对易恒等式~\eqref{eq:boundary_comm} 在全空间成立至 $4.33\times 10^{-15}$；在紧束缚动力学（$N_R=4, d_C=180$）中，总能量守恒至 $|\Delta E_{\tot}|=2.00\times 10^{-15}$。关闭共振动量踢（$\Delta k=0$）会使指针透射率由 $0.942$ 跌至 $0.358$，并令 $I_3^{(\cond)}$ 由 $+0.234$ 转负至 $-0.006$ 比特。图~\ref{fig:unified_mrom}(a)--(b) 展示了 $\sigma_C$ 扫描的倒 U 型宜居窗口：在 $\Pi_\omega=20$（$\Omega_C=32,\ \omega_S=1.6$）下，$T\cdot I_1^{(\cond)}$ 与 $I_3^{(\cond)}$ 在 $\sigma_C^*=2.2$ 处分别达到峰值 $0.782$ 与 $+0.785$ 比特，而在小 $\sigma_C$ 色散/反射翼（$\sigma_C=0.4$ 处 $0.211$）与大 $\sigma_C$ WAY 翼（$\sigma_C=16.0$ 处 $0.071$）两侧塌陷；带宽压缩至 $\Pi_\omega=10$ 时，峰值相应收窄并降至 $0.581$ 与 $+0.578$ 比特，直接印证 $\Pi_\omega$ 的尺度相对性。
+\begin{proposition}[四态相图与最优波包宽度]\label{prop:unified_phases}
+在紧束缚模型~\eqref{eq:H_18C} 内，扫描 $(\sigma_C, g, J_{\scr}, \kappa)$ 将观察者动力学划分为四种操作性动力学态：态~I（WAY 相干态，$\sigma_C\gg\Pi_\omega/2\Rightarrow\eta_{\QRF}\lesssim 1$，$V_{SF}\to 1$）、态~II（客观宜居态，中等 $\sigma_C^*$，$I_3^{(\cond)}>0$ 且 $T_{|M|=N_R}$ 高透射）、态~III（信息置乱态，$\kappa\lesssim\kappa_{\min}$ 或 $\Pi_{\scr}\gtrsim 1$，$I_3^{(\cond)}<0$）与态~IV（时钟停摆态，$\Pi_{\br}\gtrsim 1$、$\Pi_{\latch}>1$ 或 $\Pi_\omega\le 2$）。由于 $\sigma_C$ 过大撞上 WAY 相干壁（$\eta_{\QRF}\propto\sigma_C^{-1}$）而 $\sigma_C$ 过小撞上亚势垒色散与反射壁（$\Gamma_{\disp}\propto\sigma_C^{-2}$），有效客观信息通量在经验数值上于非平凡中等宽度 $\sigma_C^*$ 处达峰（不宣称一般解析唯一性证明）。
+\end{proposition}
+
+在\emph{线性 16 格点 Peres 阶梯}~\cite{Peres1980}上的数值检验表明，对称化算符的厄米误差为 $1.25\times 10^{-16}$（未对称化乘积的非厄米范数为 $0.866$），边界对易精确恒等式~\eqref{eq:boundary_comm} 在全阶梯成立至 $4.33\times 10^{-15}$。而在\emph{余弦紧束缚链}（$d_C=180$, $\sin\Delta k=2/\Pi_\omega$）上，直接核算式~\eqref{eq:bulk_residual} 证实了非零体残差：尽管全体算符谱范数满足 $\|R_{\mathrm{bulk}}\|_2/\omega_S=2.0011, 2.0049, 2.1880$（$\Pi_\omega=20,10,2.2$），高斯波包相对残差 $\|([H_C,\hat{E}_C^+]-\omega_S\hat{E}_C^+)\psi_C\|/\omega_S$ 在宜居区仍保持适中——$\Pi_\omega=20,\sigma_C=2.2$ 时为 $0.0452$（$4.52\%$），$\Pi_\omega=10,\sigma_C=2.2$ 时为 $0.0492$（$4.92\%$），逼近带边 $\Pi_\omega=2.2,\sigma_C=3.0$ 时升至 $0.1081$（$10.81\%$）。紧束缚动力学（$N_R=4, d_C=180$）的总能量守恒至 $|\Delta E_{\tot}|=2.00\times 10^{-15}$。关闭共振动量踢（$\Delta k=0$）会使指针透射率由 $0.942$ 跌至 $0.358$，并令 $I_3^{(\cond)}$ 由 $+0.234$ 转负至 $-0.006$ 比特。图~\ref{fig:unified_mrom}(a)--(b) 展示了 $\sigma_C$ 扫描的倒 U 型宜居窗口：在 $\Pi_\omega=20$（$\Omega_C=32,\ \omega_S=1.6$）下，$T\cdot I_1^{(\cond)}$ 与 $I_3^{(\cond)}$ 在 $\sigma_C^*=2.2$ 处分别达到峰值 $0.782$ 与 $+0.785$ 比特，而在小 $\sigma_C$ 色散/反射翼（$\sigma_C=0.4$ 处 $0.211$）与大 $\sigma_C$ WAY 翼（$\sigma_C=16.0$ 处 $0.071$）两侧塌陷；带宽压缩至 $\Pi_\omega=10$ 时，峰值相应收窄并降至 $0.581$ 与 $+0.578$ 比特，直接印证 $\Pi_\omega$ 的尺度相对性。
 
 图~\ref{fig:unified_mrom}(c) 给出了四态相图五个工作点的特征谱：态~I（$\eta_{\QRF}=0.4$，$V_{SC}=0.9994$，$I_3^{(\cond)}=-0.009$）、态~II（$\eta_{\QRF}=3.64,\ \kappa=0.35$，$T_{|M|=N_R}=0.790$，$T\cdot I_1^{(\cond)}=0.502$，$I_3^{(\cond)}=+0.293$）、态~III（$\kappa=0$，$T_{|M|=N_R}=0.144$，$I_3^{(\cond)}=-0.340$）、态~IVa（$\Pi_{\br,\typ}=1.4$，$T\cdot I_1^{(\cond)}=3.0\times 10^{-5}$）与态~IVb（$\Pi_{\latch}=1.6$，$T_{|M|=N_R}=0.0078$，$I_3^{(\cond)}=-0.100$）。需要指出一项 $N_R=4$ 小尺寸有限效应：在近纯三体演化中，当置乱态满足 $I_1<0.9H_S$ 时，互信息曲线在半尺寸 $k=N_R/2=2$ 处的佩奇爬坡会使线性插值冗余度 $R_{0.1}$（信息缺口 $\delta=0.1$）趋近 $2$，因此 $N_R=4$ 下区分态~II 与态~III 应以 $I_3^{(\cond)}$ 符号（正与负）、$T\cdot I_1^{(\cond)}$ 及 $T_{|M|=N_R}$ 为主判据。最后，图~\ref{fig:unified_mrom}(d) 在 $\sigma_C=3.0$ 处检验了带边色散近似：线性近似 $\Delta k\approx 2/\Pi_\omega$ 与精确值 $\arcsin(2/\Pi_\omega)$ 在 $\Pi_\omega=10$ 处误差仅 $0.25\%$、$\Pi_\omega=20$ 处仅 $0.015\%$，但逼近带边 $\Pi_\omega=2.2$ 时精确交叠（$0.00285$）与线性估计（$0.02426$）相差 $8.5$ 倍（相对偏差 $750\%$），证实带边区须采用式~\eqref{eq:kick_overlap} 中的精确形式。
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.90\textwidth]{figures/fig3_unified_mrom.pdf}
-\caption{时钟--参考系合一（$C\equiv F$）动力学与四态相图（定理~\ref{thm:unified}）。(a) 时钟波包宽度 $\sigma_C$ 扫描的倒 U 型宜居窗口：$\Pi_\omega=20$ 在 $\sigma_C^*=2.2$ 处达峰（$T I_1^{\cond}=0.782$，$I_3^{\cond}=+0.785$ 比特），带宽压缩至 $\Pi_\omega=10$ 时峰值收窄降至 $0.581$ 与 $+0.578$ 比特。(b) $\Pi_\omega=20$ 下的双侧竞争机制：小 $\sigma_C$ 端因色散与反射压低透射率 $T_{\mathrm{trans}}$，大 $\sigma_C$ 端因 WAY 约束压低动量踢交叠 $|\langle\psi_C|\hat{E}_C^\pm|\psi_C\rangle|$，将指针磁化 $\langle\hat{M}_R\rangle_+/N_R$ 限制在中间宜居窗口内。(c) 五个工作点在四类动力学态上的诊断指标：仅态~II 呈现显著正值 $I_3^{\cond}$。(d) 带边色散检验（$\sigma_C=3$）：$\Pi_\omega\to 2^+$ 时精确 $\Delta k=\arcsin(2/\Pi_\omega)$ 与线性近似 $\Delta k\approx 2/\Pi_\omega$ 的交叠偏离。}
+\caption{时钟--参考系合一（$C\equiv F$）动力学与四态相图（定理~\ref{thm:unified} 与命题~\ref{prop:unified_phases}）。(a) 时钟波包宽度 $\sigma_C$ 扫描的倒 U 型宜居窗口：$\Pi_\omega=20$ 在 $\sigma_C^*=2.2$ 处达峰（$T I_1^{\cond}=0.782$，$I_3^{\cond}=+0.785$ 比特），带宽压缩至 $\Pi_\omega=10$ 时峰值收窄降至 $0.581$ 与 $+0.578$ 比特。(b) $\Pi_\omega=20$ 下的双侧竞争机制：小 $\sigma_C$ 端因色散与反射压低透射率 $T_{\mathrm{trans}}$，大 $\sigma_C$ 端因 WAY 约束压低动量踢交叠 $|\langle\psi_C|\hat{E}_C^\pm|\psi_C\rangle|$，将指针磁化 $\langle\hat{M}_R\rangle_+/N_R$ 限制在中间宜居窗口内。(c) 五个工作点在四类动力学态上的诊断指标：仅态~II 呈现显著正值 $I_3^{\cond}$。(d) 带边色散检验（$\sigma_C=3$）：$\Pi_\omega\to 2^+$ 时精确 $\Delta k=\arcsin(2/\Pi_\omega)$ 与线性近似 $\Delta k\approx 2/\Pi_\omega$ 的交叠偏离。}
 \label{fig:unified_mrom}
 \end{figure}
 
@@ -354,7 +381,7 @@ H_{\tot}^{(\mathrm{unif})} = \frac{\omega_S}{2}\sigma_S^z + J_{\scr}\hat{H}_{\sc
 
 \subsection{通用林德布拉德方程与吉布斯自洽性}
 
-考察 $Z_2$ 对称双稳态寄存器 $H_R = -\kappa\hat{M}_R^2 + J_{\scr}\hat{H}_{\scr}^{(R)}$。在双稳态区（$\kappa > \kappa_{\min}$），两个最低本征态 $|E_0\rangle$ 与 $|E_1\rangle$ 近似为 $|\Neel_\pm\rangle$ 的对称与反对称猫态叠加，具有相反的 $Z_2$ 宇称 $\hat{P}_{Z_2}=\pm 1$（基态具体宇称符号依 $N_R$ 与无序样本而定），两者间存在远小于单翻转能隙的介观隧道劈裂 $\Delta E_{\tun}\equiv E_1-E_0 \ll \Delta E_{\flip}=4\kappa(N_R-1)$。若对这类近简并双态套用传统完全长期近似（Secular Davies 主方程），方程会在 $\Delta E_{\tun}\ll\gamma_B$ 时丢弃 $|E_0\rangle\langle E_1|$ 与 $|E_1\rangle\langle E_0|$ 交叉项，从而在任意温度下人为抹除经典指针态。
+考察 $Z_2$ 对称双稳态寄存器 $H_R = -\kappa\hat{M}_R^2 + J_{\scr}\hat{H}_{\scr}^{(R)}$。在双稳态区（$\kappa \gtrsim \kappa_{\min}$），两个最低本征态 $|E_0\rangle$ 与 $|E_1\rangle$ 近似为 $|\Neel_\pm\rangle$ 的对称与反对称猫态叠加，具有相反的 $Z_2$ 宇称 $\hat{P}_{Z_2}=\pm 1$（基态具体宇称符号依 $N_R$ 与无序样本而定），两者间存在远小于单翻转能隙的介观隧道劈裂 $\Delta E_{\tun}\equiv E_1-E_0 \ll \Delta E_{\flip}=4\kappa(N_R-1)$。若对这类近简并双态套用传统完全长期近似（Secular Davies 主方程），方程会在 $\Delta E_{\tun}\ll\gamma_B$ 时丢弃 $|E_0\rangle\langle E_1|$ 与 $|E_1\rangle\langle E_0|$ 交叉项，从而在任意温度下人为抹除经典指针态。
 
 为消除这一长期近似伪象并保持完全正定保迹（CPTP），我们采用通用林德布拉德方程（ULE）~\cite{Nathan2020}：
 \begin{equation}\label{eq:ule}
@@ -389,7 +416,7 @@ J(\omega) = \frac{2\gamma_B}{1 + e^{-\beta_O\omega}}\,e^{-\omega^2\tau_B^2/2},
 \begin{equation}\label{eq:sigma_o}
 \Sigma_O \equiv \Delta S_{\mathrm{nats}}(R) + \beta_O Q_{\diss} = D(\rho_R(t_0)\|\rho_\beta) - D(\rho_R(t_f)\|\rho_\beta),
 \end{equation}
-无量纲热力学不可逆度（nat/nat）定义为 $\Pi_{\thrm}\equiv\Sigma_O/[I(S:R)\ln 2]$。因 Spohn 单调性 $-\frac{d}{dt}D(\rho\|\rho_{\ssstate})\ge 0$~\cite{Spohn1978} 针对真实稳态 $\rho_{\ssstate}$ 成立，相对 $\rho_\beta$ 存在 $\mathcal{O}(\beta_O\gamma_B^2)$ 非长期残差 $D(\rho_{\ssstate}\|\rho_\beta)$，故本文热力学自洽检验均限定在弱耦合区 $\gamma_B\le 0.05$。在 $N_R=4$ 上的数值核算验证了引理~\ref{lem:ule_gibbs}（对角误差 $5.25\times 10^{-20}$，非对角误差 $3.26\times 10^{-18}$）；在 $\gamma_B\in\{0.01,0.03,0.05\}$ 与 $\beta_O\in[0.5,5.0]$ 全参数格点上，最差吉布斯迹距离仅为 $\|\rho_{\ssstate}-\rho_\beta\|_1=0.00379$［图~\ref{fig:entropy_clock}(a)］，且全轨迹最低熵产生为正（$\min\Sigma_O = +0.219\text{ nat}$）。
+无量纲热力学不可逆度（nat/nat）定义为 $\Pi_{\thrm}\equiv\Sigma_O/[I(S:R)\ln 2]$。因 Spohn 单调性 $-\frac{d}{dt}D(\rho\|\rho_{\ssstate})\ge 0$~\cite{Spohn1978} 针对真实稳态 $\rho_{\ssstate}$ 成立，相对 $\rho_\beta$ 存在 $\mathcal{O}(\beta_O\gamma_B^2)$ 非长期残差 $D(\rho_{\ssstate}\|\rho_\beta)$（故式~\eqref{eq:sigma_o} 相对 $\rho_{\ssstate}$ 在该弱耦合偏移意义下成立），本文基准热力学自洽检验限定在弱耦合区 $\gamma_B\le 0.05$。在 $N_R=4$ 上的数值核算验证了引理~\ref{lem:ule_gibbs}（对角误差 $5.25\times 10^{-20}$，非对角误差 $3.26\times 10^{-18}$）；在 $\gamma_B\in\{0.01,0.03,0.05\}$ 与 $\beta_O\in[0.5,5.0]$ 全参数格点上，最差吉布斯迹距离仅为 $\|\rho_{\ssstate}-\rho_\beta\|_1=0.00379$［图~\ref{fig:entropy_clock}(a)］，且全轨迹最低熵产生为正（$\min\Sigma_O = +0.219\text{ nat}$）。作为补充，对 $\gamma_B=0.15$（仅用于图~\ref{fig:entropy_clock}(b) 中单个第一层算例）的扩展强耗散压力检验显示：第一层寄存器（$N_R=2,\kappa=2.6,\beta_O=2.5$）处 $\|\rho_{\ssstate}-\rho_\beta\|_1=0.00176$（对比 $\gamma_B=0.01$ 时 $0.000118$、$\gamma_B=0.05$ 时 $0.000588$），而 $N_R=4,\kappa=0.35,\beta_O=2.5\text{--}3.0$ 处为 $0.0111\text{--}0.0113$，均远低于 $0.05$ 且随 $\gamma_B$ 线性缩放。
 
 \subsection{双侧热力学宜居窗口与尺度指数张开}
 
@@ -415,63 +442,68 @@ J(\omega) = \frac{2\gamma_B}{1 + e^{-\beta_O\omega}}\,e^{-\omega^2\tau_B^2/2},
 
 与之对照，完全长期近似丢弃了相长干涉交叉项 $+ab$，给出与温度无关的常速率 $\frac{1}{2}(a^2+b^2)=\gamma_B N_R^2 e^{-\Delta^2\tau_B^2/2}$，即便在 $\Pi_\beta=0$ 仍以全速破坏经典指针态。ULE 在 $\Pi_\beta\ll 1$ 时展现出二次方保护 $\Gamma_{\pump}\propto\Pi_\beta^2/8$，仅在 $\Pi_\beta\gtrsim 1$ 时才开启向唯一对称猫基态 $|E_0\rangle$ 的全速冷却［图~\ref{fig:thermal_habitable}(a)，数值误差 $2.22\times 10^{-16}$］。
 
-\begin{lemma}[两体瞬子隧道劈裂标度]\label{lem:tun_scale}
-因全连接置乱器 $\hat{H}_{\scr}^{(R)}$ 含两体双翻转项（$\Delta M_R=\pm 4$），连接 $|\Neel_+\rangle$（$M_R=+N_R$）与 $|\Neel_-\rangle$（$M_R=-N_R$）的最低微扰阶数为 $k_{\min}=\lceil N_R/2\rceil$。在深双稳态区（$J_{\scr}\ll\Delta E_{\flip}$），高阶 Rayleigh--Schr\"odinger 微扰给出
+\begin{proposition}[两体瞬子隧道劈裂标度]\label{prop:tun_scale}
+因全连接置乱器 $\hat{H}_{\scr}^{(R)}$ 含两体双翻转项（$\Delta M_R=\pm 4$），连接 $|\Neel_+\rangle$（$M_R=+N_R$）与 $|\Neel_-\rangle$（$M_R=-N_R$）的最低微扰阶数为 $k_{\min}=\lceil N_R/2\rceil$。在深双稳态区（$J_{\scr}\ll\Delta E_{\flip}$），高阶 Rayleigh--Schr\"odinger 微扰给出超线性压低标度：
 \begin{equation}\label{eq:tun_scale}
-\Delta E_{\tun}(N_R, \kappa, J_{\scr}) \sim \Delta E_{\flip}\left(\frac{c_1 J_{\scr}}{\kappa N_R^{3/2}}\right)^{\lceil N_R/2 \rceil} \sim \Delta E_{\flip}\,\exp\!\bigl[-c(\kappa/J_{\scr})\,N_R\bigr],
+\Delta E_{\tun}(N_R, \kappa, J_{\scr}) \sim \Delta E_{\flip}\left(\frac{c_1 J_{\scr}}{\kappa N_R^{3/2}}\right)^{\lceil N_R/2 \rceil}
+= \Delta E_{\flip}\,\exp\!\left[-\frac{3}{4}N_R\ln N_R - \frac{1}{2}\ln\!\left(\frac{\kappa}{c_1 J_{\scr}}\right)N_R + \mathcal{O}(\ln N_R)\right],
 \end{equation}
 从而在 $N_R$ 变化时形成跨阶跃升（$N_R=2\to 3, 4\to 5$）与同阶缓升（$3\to 4, 5\to 6$）交替的偶奇阶梯结构。
-\end{lemma}
+\end{proposition}
 
-\begin{theorem}[双侧热力学宜居窗口与宏观张开律]\label{thm:thermal_habitable}
-对耦合至物理完备局域 KMS 热浴 $\{X_\alpha=\hat{Z}_\alpha^L,\hat{X}_\alpha^L\}$ 的双稳态寄存器，在保持时长 $\gamma_B^{-1}\ll t_{\mathrm{hold}}\ll\Gamma_{\Zeno}^{-1}$ 内维持正三体客观互信息（$I_3>0$）的逆温度区间被夹于双侧边界之间：
+\begin{proof}
+$\hat{H}_{\scr}^{(R)}$ 中每一两体项至多翻转两个逻辑自旋（$\Delta M_R=\pm 4$），故跨越 $M_R=+N_R$ 至 $M_R=-N_R$ 至少需 $k_{\min}=\lceil N_R/2\rceil$ 次 $J_{\scr}\hat{H}_{\scr}^{(R)}$ 作用。在 $k_{\min}$ 阶 Rayleigh--Schr\"odinger 微扰论中，有效隧穿矩阵元标度为 $\Delta E_{\tun}\sim\sum_\gamma\bigl[\prod_{j=1}^{k_{\min}}\langle j|J_{\scr}\hat{H}_{\scr}^{(R)}|j-1\rangle\bigr]/\bigl[\prod_{j=1}^{k_{\min}-1}(E_j-E_0)\bigr]$，其中典型中间汉明权重 $m_j$ 处能隙 $E_j-E_0=4\kappa m_j(N_R-m_j)\sim\Delta E_{\flip}\sim\kappa N_R$。因单位本征值均方根归一化下全连接两体耦合前置因子按 $N_R^{-1/2}$ 衰减，每一微扰因子贡献 $\sim c_1 J_{\scr}/(\kappa N_R^{3/2})$（$c_1$ 为 $\mathcal{O}(1)$ 组合/干涉常数，余下 $k_{\min}-1$ 阶分母标度归入 $\Delta E_{\flip}$ 前置因子）。取负对数得 $\lceil N_R/2\rceil\ln[\kappa N_R^{3/2}/(c_1 J_{\scr})]=\frac{3}{4}N_R\ln N_R+\frac{1}{2}\ln[\kappa/(c_1 J_{\scr})]N_R+\mathcal{O}(\ln N_R)$，证得式~\eqref{eq:tun_scale}。
+\end{proof}
+
+\begin{proposition}[双侧热力学宜居窗口与宏观张开律]\label{prop:thermal_habitable}
+在耦合至物理完备局域 KMS 热浴 $\{X_\alpha=\hat{Z}_\alpha^L,\hat{X}_\alpha^L\}$ 的双稳态寄存器模型内，在保持时长 $\gamma_B^{-1}\ll t_{\mathrm{hold}}\ll\Gamma_{\Zeno}^{-1}$ 内维持正三体客观互信息（$I_3>0$）的逆温度区间被夹于双侧边界之间：
 \begin{equation}\label{eq:thermal_zone}
 \Pi_{\flip} \gg 1 \quad\text{且}\quad \Pi_\beta \ll 1
 \quad\Longleftrightarrow\quad
 \frac{1}{\Delta E_{\flip}} \;\ll\; \beta_O \;\ll\; \frac{1}{\Delta E_{\tun}}.
 \end{equation}
-高温端（$\Pi_{\flip}\lesssim 1$）由局域 $\hat{X}_\alpha^L$ 通道以阿伦尼乌斯速率 $\Gamma_{\mathrm{act}}\sim\gamma_B N_R e^{-\Pi_{\flip}}$ 热熔化记录（$I_3\to 0$）；低温端（$\Pi_\beta\gtrsim 1$）由奇宇称 $\hat{Z}_\alpha^L$ 通道将双经典分支共同泵浦进对称猫基态 $|E_0\rangle$（$I_3\to 0$）。在中温窗口内，$\{\hat{Z}_\alpha^L\}$ 对 $|E_0\rangle,|E_1\rangle$ 叠加的退相干通过量子芝诺效应将相干隧穿速率压低至 $\Gamma_{\Zeno}\sim\Delta E_{\tun}^2/(2\gamma_B N_R)$，使经典记录在指数长时标上稳定存活。由引理~\ref{lem:tun_scale}，宜居窗口的对数宽度随 $N_R$ 线性扩张：
+高温端（$\Pi_{\flip}\lesssim 1$）由局域 $\hat{X}_\alpha^L$ 通道以启发式阿伦尼乌斯速率 $\Gamma_{\mathrm{act}}\sim\gamma_B N_R e^{-\Pi_{\flip}}$ 热熔化记录（$I_3\to 0$）；低温端（$\Pi_\beta\gtrsim 1$）由奇宇称 $\hat{Z}_\alpha^L$ 通道将双经典分支共同泵浦进对称猫基态 $|E_0\rangle$（$I_3\to 0$）。在中温窗口内，$\{\hat{Z}_\alpha^L\}$ 对 $|E_0\rangle,|E_1\rangle$ 叠加的退相干通过量子芝诺效应将相干隧穿速率压低至 $\Gamma_{\Zeno}\sim\Delta E_{\tun}^2/(2\gamma_B N_R)$，使经典记录在长时标上稳定存活。由命题~\ref{prop:tun_scale}，在单位均方根归一化的全连接置乱下，宜居窗口的对数宽度随 $N_R$ \emph{超线性}扩张：
 \begin{equation}\label{eq:log_width}
-\Delta(\ln\beta_O) \equiv \ln\!\left(\frac{\Delta E_{\flip}}{\Delta E_{\tun}}\right) \;\sim\; c(\kappa/J_{\scr})\,N_R \;\xrightarrow{\;N_R \to \infty\;}\; \infty,
+\Delta(\ln\beta_O) \equiv \ln\!\left(\frac{\Delta E_{\flip}}{\Delta E_{\tun}}\right) \;\sim\; \frac{3}{4}N_R\ln N_R + \frac{1}{2}\ln\!\left(\frac{\kappa}{c_1 J_{\scr}}\right)N_R + \mathcal{O}(\ln N_R) \;\xrightarrow{\;N_R \to \infty\;}\; \infty,
 \end{equation}
-在微观极限（$N_R=2$）近乎闭合，而在宏观极限向指数宽广的温度范围张开。
-\end{theorem}
+在微观极限（$N_R=2$）近乎闭合，而在宏观极限向超指数宽广的温度范围张开。（在基准参数 $\kappa=0.35,J_{\scr}=0.70,c_1=1$ 下，线性项系数 $\frac{1}{2}\ln(\kappa/J_{\scr})=-0.347$ 为负，故 $N_R\in[2,6]$ 上的全部正增长均由超线性项 $\frac{3}{2}\lceil N_R/2\rceil\ln N_R$ 驱动。）
+\end{proposition}
 
 \begin{proof}
-联立热激活压制条件（$\Pi_{\flip}\gg 1$）与引理~\ref{lem:ule_pump} 给出的低温猫态泵浦压制条件（$\Pi_\beta\ll 1$）立得式~\eqref{eq:thermal_zone}。在中温窗口内，有效双态哈密顿量 $H_{\mathrm{eff}}=\frac{\Delta E_{\tun}}{2}\tau_z$ 受到速率为 $\gamma_\phi\sim 2\gamma_B N_R\gg\Delta E_{\tun}$ 的 $\tau_x$ 退相干，绝热消去 $\tau_y$ 分量即得芝诺弛豫率 $\Gamma_{\Zeno}=\Delta E_{\tun}^2/(2\gamma_\phi)\sim\Delta E_{\tun}^2/(2\gamma_B N_R)$。对式~\eqref{eq:tun_scale} 中 $\Delta E_{\flip}/\Delta E_{\tun}$ 取对数即得式~\eqref{eq:log_width}。
+联立启发式阿伦尼乌斯热激活压制条件（$\Pi_{\flip}\gg 1$）与引理~\ref{lem:ule_pump} 给出的精确 ULE 低温猫态泵浦压制条件（$\Pi_\beta\ll 1$）立得式~\eqref{eq:thermal_zone}。在中温窗口内，有效双态哈密顿量 $H_{\mathrm{eff}}=\frac{\Delta E_{\tun}}{2}\tau_z$ 受到速率为 $\gamma_\phi\sim 2\gamma_B N_R\gg\Delta E_{\tun}$ 的 $\tau_x$ 退相干，绝热消去 $\tau_y$ 分量即得芝诺弛豫率 $\Gamma_{\Zeno}=\Delta E_{\tun}^2/(2\gamma_\phi)\sim\Delta E_{\tun}^2/(2\gamma_B N_R)$。对式~\eqref{eq:tun_scale} 中 $\Delta E_{\flip}/\Delta E_{\tun}$ 取对数即得式~\eqref{eq:log_width}。
 \end{proof}
 
-图~\ref{fig:thermal_habitable}(b)--(d) 展示了定理~\ref{thm:thermal_habitable} 在 $N_R=4$（$\kappa=0.35,\ J_{\scr}=0.70,\ \gamma_B=0.05,\ \tau_B=0.15,\ t_{\mathrm{hold}}=60.0$，$\Delta E_{\flip}=4.20,\ \Delta E_{\tun}=0.02136$）下的数值验证。在完备局域热浴 $\{Z_\alpha^L, X_\alpha^L\}$ 下，$I_3(\beta_O)$ 呈现清晰的倒 U 型窗口：高温 $\beta_O=0.01$ 处熔化至 $I_3=0.000$，中温 $\beta_O=3.18$ 处由芝诺锁定达到峰值 $I_3=+0.729$ 比特与 $\langle\hat{M}_R\rangle_+/N_R=+0.904$（同温度下完全长期近似错误地给出 $I_3=0.000$），低温 $\beta_O=600$ 处则冷却入对称猫基态 $P(|E_0\rangle)\to 1.000$ 且 $I_3\to 0.000$。对比不同对称性耦合通道印证了选择定则：集体耦合 $\hat{M}_R$ 因对称保护显著抑制高温热激活（$\beta_O=0.01$ 处仍保持 $I_3=+0.367$，中温峰值达 $+0.814$），但低温端同样发生猫态泵浦；纯偶宇称 $\{X_\alpha^L\}$ 耦合则在低温端不触发猫态坍缩（$\beta_O=600$ 处 $I_3=+0.897,\ P(|E_0\rangle)=0.500$）。在 $N_R\in\{2,3,4,5,6\}$ 的 40 组无序系综统计中［图~\ref{fig:thermal_habitable}(d)］，对数宽度 $\ln(\Delta E_{\flip}/\Delta E_{\tun})$ 在单样本（种子 123：$0.22\to 2.92\to 5.28\to 10.53\to 10.69$）、40 样本均值（$1.17\to 4.58\to 5.36\to 8.72\to 10.47$）与 40 样本中位数（$1.01\to 3.89\to 5.11\to 8.51\to 10.08$）三条曲线上全部单调递增，并清晰呈现 $\lceil N_R/2\rceil$ 两体阶梯（其中奇数 $N_R=3$ 处因三个零均值随机单比特场 $h_{x,\alpha}$ 的实振幅相消干涉而出现较大介观涨落方差）。
+图~\ref{fig:thermal_habitable}(b)--(d) 展示了命题~\ref{prop:thermal_habitable} 在 $N_R=4$（$\kappa=0.35,\ J_{\scr}=0.70,\ \gamma_B=0.05,\ \tau_B=0.15,\ t_{\mathrm{hold}}=60.0$，$\Delta E_{\flip}=4.20,\ \Delta E_{\tun}=0.02136$）下的数值验证。在完备局域热浴 $\{Z_\alpha^L, X_\alpha^L\}$ 下，$I_3(\beta_O)$ 呈现清晰的倒 U 型窗口：高温 $\beta_O=0.01$ 处熔化至 $I_3=0.000$，中温 $\beta_O=3.18$ 处由芝诺锁定达到峰值 $I_3=+0.729$ 比特与 $\langle\hat{M}_R\rangle_+/N_R=+0.904$（同温度下完全长期近似错误地给出 $I_3=0.000$），低温 $\beta_O=600$ 处则冷却入对称猫基态 $P(|E_0\rangle)\to 1.000$ 且 $I_3\to 0.000$。对比不同对称性耦合通道印证了选择定则：集体耦合 $\hat{M}_R$ 因对称保护显著抑制高温热激活（$\beta_O=0.01$ 处仍保持 $I_3=+0.367$，中温峰值达 $+0.814$），但低温端同样发生猫态泵浦；纯偶宇称 $\{X_\alpha^L\}$ 耦合则在低温端不触发猫态坍缩（$\beta_O=600$ 处 $I_3=+0.897,\ P(|E_0\rangle)=0.500$）。在 $N_R\in\{2,3,4,5,6\}$ 的 40 组无序系综统计中［图~\ref{fig:thermal_habitable}(d)］，对数宽度 $\ln(\Delta E_{\flip}/\Delta E_{\tun})$ 在单样本（种子 123：$0.22\to 2.92\to 5.28\to 10.53\to 10.69$）、40 样本均值（$1.17\to 4.58\to 5.36\to 8.72\to 10.47$）与 40 样本中位数（$1.01\to 3.89\to 5.11\to 8.51\to 10.08$）三条曲线上全部单调递增，并清晰呈现 $\lceil N_R/2\rceil$ 两体阶梯（其中奇数 $N_R=3$ 处因三个零均值随机单比特场 $h_{x,\alpha}$ 的实振幅相消干涉而出现较大介观涨落方差）。
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.90\textwidth]{figures/fig4_thermal_habitable.pdf}
-\caption{双侧热力学宜居窗口与尺度指数张开（引理~\ref{lem:ule_pump} 与定理~\ref{thm:thermal_habitable}）。(a) 低能双态猫态泵浦率 $\Gamma_{\pump}$ 随 $\Pi_\beta=\beta_O\Delta E_{\tun}$ 的变化：数值 ULE（圆点）与式~\eqref{eq:gamma_pump}（实线）吻合至 $2.22\times 10^{-16}$，而完全长期近似（方块）在 $\Pi_\beta=0$ 处存在非物理常速率伪象。(b) $N_R=4,\ t_{\mathrm{hold}}=60$ 下的三体互信息 $I_3(\beta_O)$：完备局域热浴 $\{Z_\alpha^L, X_\alpha^L\}$（圆点）呈现双侧宜居窗口（阴影区，$\Pi_{\flip}>1,\ \Pi_\beta<1$），集体耦合 $\hat{M}_R$（方块）抑制高温激活，纯偶宇称 $\{X_\alpha^L\}$（三角）消除低温猫态泵浦，完全长期近似（星号）则抹平中温客观性。(c) 完备局域热浴下的指针磁化 $\langle\hat{M}_R\rangle_+/N_R$ 与对称猫基态布居数 $P(|E_0\rangle)$。(d) 40 组无序系综下 $\ln(\Delta E_{\flip}/\Delta E_{\tun})$ 随 $N_R=2\text{--}6$ 的单调扩张（均值 $\pm 1\sigma$、中位数与代表样本种子 123）。}
+\caption{双侧热力学宜居窗口与超线性尺度张开（引理~\ref{lem:ule_pump} 与命题~\ref{prop:tun_scale}--\ref{prop:thermal_habitable}）。(a) 低能双态猫态泵浦率 $\Gamma_{\pump}$ 随 $\Pi_\beta=\beta_O\Delta E_{\tun}$ 的变化：数值 ULE（圆点）与式~\eqref{eq:gamma_pump}（实线）吻合至 $2.22\times 10^{-16}$，而完全长期近似（方块）在 $\Pi_\beta=0$ 处存在非物理常速率伪象。(b) $N_R=4,\ t_{\mathrm{hold}}=60$ 下的三体互信息 $I_3(\beta_O)$：完备局域热浴 $\{Z_\alpha^L, X_\alpha^L\}$（圆点）呈现双侧宜居窗口（阴影区，$\Pi_{\flip}>1,\ \Pi_\beta<1$），集体耦合 $\hat{M}_R$（方块）抑制高温激活，纯偶宇称 $\{X_\alpha^L\}$（三角）消除低温猫态泵浦，完全长期近似（星号）则抹平中温客观性。(c) 完备局域热浴下的指针磁化 $\langle\hat{M}_R\rangle_+/N_R$ 与对称猫基态布居数 $P(|E_0\rangle)$。(d) 40 组无序系综下 $\ln(\Delta E_{\flip}/\Delta E_{\tun})$ 随 $N_R=2\text{--}6$ 的单调扩张（均值 $\pm 1\sigma$、中位数与代表样本种子 123）。}
 \label{fig:thermal_habitable}
 \end{figure}
 
 \subsection{局域耗散缓解时钟反射与 \texorpdfstring{$\Omega_C \leftrightarrow \Sigma_O$}{带宽-熵产生} 代价转换}
 
-\begin{theorem}[带宽--熵产生资源转换]\label{thm:tradeoff}
-当有限观察者 $(R,C)$ 耦合至位于宜居窗口~\eqref{eq:thermal_zone} 内的局域 KMS 热浴 $B_O$ 时，定理~\ref{thm:clock_habitable} 中闭合时钟的线性带宽瓶颈 $\Omega_C^{\mathrm{closed}} > 2\kappa N_R^2 \gtrsim \frac{1}{2}N_R J_{\scr}$ 通过两条定量通道转化为局域热力学熵产生：
+\begin{proposition}[带宽--熵产生资源转换]\label{prop:tradeoff}
+当有限观察者 $(R,C)$ 耦合至位于宜居窗口~\eqref{eq:thermal_zone} 内的局域 KMS 热浴 $B_O$ 时，命题~\ref{prop:clock_habitable} 中闭合时钟的线性带宽瓶颈 $\Omega_C^{\mathrm{closed}} > 2\kappa N_R^2 \gtrsim \frac{1}{2}N_R J_{\scr}$ 通过两条定量通道转化为局域热力学熵产生：
 \begin{enumerate}
 \item \emph{超能带反射的非弹性缓解}：在无测量基线哈密顿量 $H_{RC}^{(0)} = J_{\scr}\hat{H}_{\scr}^{(R)}\otimes\id_C - \kappa\hat{M}_R^2\otimes\hat{\Pi}_C^{(\post)} + \id_R\otimes H_C$ 的全局本征基上，针对出窗耦合算符 $X_\alpha\otimes\hat{\Pi}_C^{(\post)}$ 构造 ULE 跃迁算符。当锁存能超过时钟能带上限（$\kappa > \kappa_{\max}$）时，向下的 KMS 跃迁吸收多余锁存能 $\Delta E_{\latch}$，在保持入窗前波包零扰动的同时非弹性抬升经典指针扇区透射率 $T_{|M|=N_R}$，并付出为正的熵产生代价。
 \item \emph{持久客观性的热力学账单}：在两阶段出窗冷却演化中，将失配或高能态冷却锁入深指针势阱释放满势阱锁定热 $Q_{\diss}^{(\mathrm{full})}\sim\kappa N_R(N_R-1)\gtrsim\frac{1}{4}N_R J_{\scr}$，诱发线性规模熵产生 $\Sigma_O^{(\mathrm{full})}\gtrsim\beta_O\kappa N_R(N_R-1)\propto\beta_O N_R J_{\scr}$；若自主时钟已将大部分权重写入指针而仅残留比例为 $p_{\mathrm{err}}$ 的置乱误差，则主动纠错放热按 $Q_{\diss}^{(\mathrm{corr})}\sim p_{\mathrm{err}}\Delta E_{\flip}$ 缩放，更高的持久客观度与更低的热翻转误差 $\epsilon_{\thrm}\sim e^{-\Pi_{\flip}}$ 要求单调增大的 $\Sigma_O$ 及发散的不可逆度 $\Pi_{\thrm}=\Sigma_O/[I(S:R)\ln 2]$。
 \end{enumerate}
-\end{theorem}
+\end{proposition}
 
 \begin{proof}
 在 $H_{RC}^{(0)}$ 全局本征基上对 $X_\alpha\otimes\hat{\Pi}_C^{(\post)}$ 构造的 $L_{\ULE}^{(\alpha)}$ 满足全局 KMS 细致平衡，且对支持在 $m<m_1+W$ 的入窗前时钟态恒为零。当 $\kappa>\kappa_{\max}$ 时，入射 $E=0$ 时钟态向 $|M_R|=N_R$ 出窗流形的弹性跃迁因 $\kappa N_R^2>\Omega_C/2$ 而被能带截断禁止；但向热浴释放能量 $\omega\approx\kappa N_R^2$ 的非弹性通道因 $J(+\omega)>0$ 而开启，恢复有限指针透射并输出放热 $Q_{\diss}>0$。对满势阱锁定，由 $M_R\approx 0$ 冷却至 $|\Neel_\pm\rangle$ 的能量差为 $Q_{\diss}^{(\mathrm{full})}\approx\kappa N_R^2-\kappa N_R=\kappa N_R(N_R-1)$（计入零点涨落），代入式~\eqref{eq:sigma_o} 即得 $\Sigma_O^{(\mathrm{full})}\ge\beta_O Q_{\diss}^{(\mathrm{full})}-N_R\ln 2\sim\beta_O\kappa N_R(N_R-1)$。同理，纠错冷却比例 $p_{\mathrm{err}}$ 跨过单翻转能隙 $\Delta E_{\flip}$ 释放 $Q_{\diss}^{(\mathrm{corr})}\sim p_{\mathrm{err}}\Delta E_{\flip}$，从而将持久客观度与 $\Sigma_O$ 单调绑定。
 \end{proof}
 
-我们采用双层零截断数值架构验证定理~\ref{thm:tradeoff}，避免高维超算符内存瓶颈。第一层利用 $\sigma_S^z$ 对易性将 $N_R=2, d_C=44$ 的全密度矩阵 $\rho_{SRC}$ 解耦为三组 $176\times 176$ 维分块主方程，并采用 $H_{RC}^{(0)}$ 的全局本征基 ULE（与之对照，采用与时钟无关的混搭算符 $L(H_R^{(\post)})\otimes\id_C$ 会在入窗前违背细致平衡并导致负熵产生）。全参数测试下，入窗前热交换可忽略（$|Q_{\mathrm{pre}}|\le 1.17\times 10^{-4}$），保迹精度 $\le 3.33\times 10^{-16}$。在超能带区（$\kappa=2.6>\kappa_{\max}=2.0,\ \beta_O=2.5$），开启局域耗散将指针扇区透射率 $T_{|M|=N_R}$ 抬升 $4.67$ 倍——从 $\gamma_B=0$ 的 $0.0401$ 增至 $\gamma_B=0.05$ 的 $0.0981$ 及 $\gamma_B=0.15$ 的 $0.1874$，同时将 $I_3^{(\cond)}$ 由 $-0.430$ 抬升至 $-0.201$ 与 $-0.105$ 比特［图~\ref{fig:entropy_clock}(b)］。关于图~\ref{fig:entropy_clock}(b) 中的约化态熵变 $\Sigma_{RC}=\Delta S_{\mathrm{nats}}(RC)+\beta_O Q_{\diss}$，需作一项辨析：在闭合极限 $\gamma_B=0$ 下，$\Sigma_{RC}$ 呈现有限非零基底（$\kappa=2.6$ 时 $0.332\text{ nat}$，$\kappa=0.6$ 时 $0.691\text{ nat}$），这是纯粹由系统 $S$ 与观察者 $RC$ 之间幺正纠缠产生的约化纠缠熵 $S_{\mathrm{nats}}(\rho_{RC})=S_{\mathrm{nats}}(\rho_S)\le\ln 2$；而热浴净不可逆熵产生 $\Sigma_{\bath}\equiv\Delta S_{\mathrm{nats}}(SRC)+\beta_O Q_{\diss}$ 在 $\gamma_B=0$ 时严格为零，开启局域热浴后单调增长（$\gamma_B=0.05, 0.15$ 对应 $\Sigma_{RC}=2.24, 4.92\text{ nat}$）。我们还如实记录：在极小尺寸 $N_R=2$ 的温和锁存（$\kappa=0.6$）处，尽管冷却提升了 $T_{|M|=N_R}$（$0.7238\to 0.7492$）与磁化（$-0.337\to -0.218$），但因定理~\ref{thm:thermal_habitable} 已揭示的 $N_R=2$ 大隧道能隙，$I_3^{(\cond)}$ 从 $-0.288$ 略降至 $-0.322$，印证持续正客观度需在 $N_R\ge 4$ 实现。
+我们采用双层零截断数值架构验证命题~\ref{prop:tradeoff}，避免高维超算符内存瓶颈，并明确标示两层之间的验证边界：第一层在极小寄存器规模 $N_R=2, d_C=44$ 上对完全耦合的 $R+C$ 系统执行全局本征基 ULE 演化（可直接观测非弹性解阻，但因有限尺寸效应 $I_3^{(\cond)}$ 仍为负值）；第二层将时钟过窗写入与出窗后 ULE 冷却解耦，以覆盖 $N_R=4$ 与 $I_3>0$。因此，当前数值算例中尚无单一完全耦合的 $R+C$ ULE 模拟同时展现非弹性解阻与 $I_3^{(\cond)}>0$。第一层利用 $\sigma_S^z$ 对易性将 $N_R=2, d_C=44$ 的全密度矩阵 $\rho_{SRC}$ 解耦为三组 $176\times 176$ 维分块主方程，并采用 $H_{RC}^{(0)}$ 的全局本征基 ULE（与之对照，采用与时钟无关的混搭算符 $L(H_R^{(\post)})\otimes\id_C$ 会在入窗前违背细致平衡并导致负熵产生）。全参数测试下，入窗前热交换可忽略（$|Q_{\mathrm{pre}}|\le 1.17\times 10^{-4}$），保迹精度 $\le 3.33\times 10^{-16}$。在超能带区（$\kappa=2.6>\kappa_{\max}=2.0,\ \beta_O=2.5$），开启局域耗散将指针扇区透射率 $T_{|M|=N_R}$ 抬升 $4.67$ 倍——从 $\gamma_B=0$ 的 $0.0401$ 增至 $\gamma_B=0.01$ 的 $0.0526$、$\gamma_B=0.05$ 的 $0.0981$ 及 $\gamma_B=0.15$ 的 $0.1874$，同时将 $I_3^{(\cond)}$ 由 $-0.430$ 抬升至 $-0.324$、$-0.201$ 与 $-0.105$ 比特［图~\ref{fig:entropy_clock}(b)］。关于图~\ref{fig:entropy_clock}(b) 中的约化态熵变 $\Sigma_{RC}=\Delta S_{\mathrm{nats}}(RC)+\beta_O Q_{\diss}$，需作一项辨析：在闭合极限 $\gamma_B=0$ 下，$\Sigma_{RC}$ 呈现有限非零基底（$\kappa=2.6$ 时 $0.332\text{ nat}$，$\kappa=0.6$ 时 $0.691\text{ nat}$），这是纯粹由系统 $S$ 与观察者 $RC$ 之间幺正纠缠产生的约化纠缠熵 $S_{\mathrm{nats}}(\rho_{RC})=S_{\mathrm{nats}}(\rho_S)\le\ln 2$。与之对照，热浴净不可逆熵产生 $\Sigma_{\bath}\equiv\Delta S_{\mathrm{nats}}(SRC)+\beta_O Q_{\diss}$ 在 $\gamma_B=0$ 时严格为零，开启局域热浴后单调增长：在 $\kappa=2.6,\beta_O=2.5$ 处，$\gamma_B=0.00, 0.01, 0.05, 0.15$ 分别给出 $\Sigma_{\bath}=0.0000, 0.4518, 1.9481, 4.6977\text{ nat}$（对比 $\Sigma_{RC}=0.3319, 0.7745, 2.2372, 4.9158\text{ nat}$）。我们还如实记录：在极小尺寸 $N_R=2$ 的温和锁存（$\kappa=0.6$）处，尽管冷却提升了 $T_{|M|=N_R}$（$0.7238\to 0.7492$）与磁化（$-0.337\to -0.218$），但因命题~\ref{prop:thermal_habitable} 已揭示的 $N_R=2$ 大隧道能隙，$I_3^{(\cond)}$ 从 $-0.288$ 略降至 $-0.322$，印证持续正客观度需在 $N_R\ge 4$ 实现。
 
 第二层通过两阶段演化（稀疏 Krylov 时钟过窗写入衔接 $2^{N_R}$ 维 ULE 弛豫）扫描 $N_R\in\{2,3,4\}$。在 $N_R=4$ 出窗错误冷却扫描 $\beta_O\in[0.55,3.50]$ 中［图~\ref{fig:entropy_clock}(c)］，总熵产生单调递增（$\Sigma_O=1.123\to 4.504\text{ nat}$，在 $Q_{\diss}>0$ 冷却区 $\Pi_{\thrm}$ 由 $\beta_O=0.90$ 的 $6.47$ 升至 $\beta_O=3.50$ 的 $17.59$），伴随指针权重（$0.637\to 0.938$）与持久客观度（$I_3:+0.066\to +0.330$ 比特）同步单调提升。在 $\beta_O=2.0$ 的满势阱锁定标度检验中［图~\ref{fig:entropy_clock}(d)］，随 $N_R=2,3,4$ 增长，放热量 $Q_{\diss}^{(\mathrm{full})}=0.958\to 2.317\to 3.437$（紧密跟随 $\kappa N_R(N_R-1)=0.70, 2.10, 4.20$），总熵产生呈线性增长 $\Sigma_O^{(\mathrm{full})}=2.585\to 5.659\to 8.159\text{ nat}$。
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.90\textwidth]{figures/fig5_entropy_clock_tradeoff.pdf}
-\caption{ULE 热力学自洽检验、超能带非弹性时钟缓解与带宽--熵产生转换（引理~\ref{lem:ule_gibbs} 与定理~\ref{thm:tradeoff}）。(a) $N_R=4$ 弱耦合区（$\gamma_B\le 0.05$）ULE 稳态与吉布斯态的迹距离 $\|\rho_{\ssstate}-\rho_\beta\|_1\times 10^3$ 始终 $\le 3.79\times 10^{-3}$。(b) 第一层 176 维全局本征基 ULE（$N_R=2, d_C=44, \beta_O=2.5$）在超能带锁存区（$\kappa=2.6>\kappa_{\max}=2.0$）：局域耗散将指针透射率 $T_{|M|=N_R}$ 非弹性抬升 $4.67$ 倍，伴随 $\Sigma_{RC}$ 上升（其中 $\gamma_B=0$ 处的 $0.33\text{ nat}$ 为纯幺正 $S$--$RC$ 纠缠熵基底，此时净热浴熵产生为零）。(c) 第二层 $N_R=4$ 出窗错误冷却（$\beta_O\in[0.55,3.50]$）：指针权重 $P(|M_R|=N_R)$ 与持久客观度 $I_3$ 随总熵产生 $\Sigma_O$ 单调上升。(d) 第二层满势阱锁定标度（$N_R=2,3,4,\ \beta_O=2.0,\ \kappa=0.35$）：$\Sigma_O^{(\mathrm{full})}$ 与 $Q_{\diss}^{(\mathrm{full})}$ 随 $\kappa N_R(N_R-1)$ 单调增长。}
+\caption{ULE 热力学自洽检验、超能带非弹性时钟缓解与带宽--熵产生转换（引理~\ref{lem:ule_gibbs} 与命题~\ref{prop:tradeoff}）。(a) $N_R=4$ 弱耦合区（$\gamma_B\le 0.05$）ULE 稳态与吉布斯态的迹距离 $\|\rho_{\ssstate}-\rho_\beta\|_1\times 10^3$ 始终 $\le 3.79\times 10^{-3}$。(b) 第一层 176 维全局本征基 ULE（$N_R=2, d_C=44, \beta_O=2.5$）在超能带锁存区（$\kappa=2.6>\kappa_{\max}=2.0$）：局域耗散将指针透射率 $T_{|M|=N_R}$（蓝柱）非弹性抬升 $4.67$ 倍，同时展示约化熵 $\Sigma_{RC}$（红柱，其中 $\gamma_B=0$ 处的 $0.33\text{ nat}$ 为纯幺正 $S$--$RC$ 纠缠熵基底）与净不可逆热浴熵产生 $\Sigma_{\bath}=\Delta S_{\mathrm{nats}}(SRC)+\beta_O Q_{\diss}$（虚线，在 $\gamma_B=0$ 处恒为零，在 $\gamma_B=0.05, 0.15$ 处升至 $1.95$ 与 $4.70\text{ nat}$，中间点 $\gamma_B=0.01$ 为 $0.45\text{ nat}$）。(c) 第二层 $N_R=4$ 出窗错误冷却（$\beta_O\in[0.55,3.50]$）：指针权重 $P(|M_R|=N_R)$ 与持久客观度 $I_3$ 随总熵产生 $\Sigma_O$ 单调上升。(d) 第二层满势阱锁定标度（$N_R=2,3,4,\ \beta_O=2.0,\ \kappa=0.35$）：$\Sigma_O^{(\mathrm{full})}$ 与 $Q_{\diss}^{(\mathrm{full})}$ 随 $\kappa N_R(N_R-1)$ 单调增长。}
 \label{fig:entropy_clock}
 \end{figure}
 
@@ -494,7 +526,7 @@ D_{\FTL}^{(\mathrm{local})}(t) \equiv 0 \qquad (\forall\,\beta_A,\beta_B \ge 0,\
 \begin{equation}\label{eq:kk_pos}
 \operatorname{Re}\tilde{\chi}_{\bath}(0) = \frac{2}{\pi}\int_0^\infty \frac{\tanh(\beta\omega/2)}{\omega}\,S_{\bath}(\omega)\,d\omega \;>\; 0 \qquad (\forall\,\beta > 0),
 \end{equation}
-而仅在 $\beta=0$ 处归零。因此，任何 $\beta>0$ 共享热浴都会诱发非零非局域二阶兰姆位移相互作用 $H_{\Lamb}^{(AB)}=-\lambda^2\operatorname{Re}\tilde{\chi}_{\bath}(0)\,Z_A\otimes B_m$，将鲍勃的局域选择 $B_2=\sigma_B^x$ 转化为爱丽丝端的非对角相干性，产生 $\mathcal{O}(10^{-1})$ 量级的超距信号。
+而仅在 $\beta=0$ 处归零。因此，在二阶弱耦合 Redfield 微扰论内，任何 $\beta>0$ 共享热浴都会诱发非零非局域兰姆位移相互作用 $H_{\Lamb}^{(AB)}=-\lambda^2\operatorname{Re}\tilde{\chi}_{\bath}(0)\,Z_A\otimes B_m$，将鲍勃的局域选择 $B_2=\sigma_B^x$ 转化为爱丽丝端的非对角相干性，产生 $\mathcal{O}(10^{-1})$ 量级的超距信号。
 \end{enumerate}
 \end{theorem}
 
@@ -508,11 +540,11 @@ D_{\FTL}^{(\mathrm{local})}(t) \equiv 0 \qquad (\forall\,\beta_A,\beta_B \ge 0,\
 \centering
 \small
 \setlength{\tabcolsep}{3.2pt}
-\caption{有限温测量热浴的因果--热力学三难结构（定理~\ref{thm:causality}）。唯有观察者自带的局域 KMS 热浴能同时实现持久热力学记录锁定、无超距信号，并保持真空洛伦兹对称性完好。}
+\caption{有限温测量热浴的因果--热力学三难结构（定理~\ref{thm:causality}）。唯有观察者自带的局域 KMS 热浴能同时实现持久热力学记录锁定、满足无信号原理，并保持真空洛伦兹对称性完好。}
 \label{tab:trilemma}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-热浴架构 & 逆温度 & 推迟响应 $\chi(t)$ & 冷却与锁存能力 & 无超距信号（$D_{\FTL}$） \\
+热浴架构 & 逆温度 & 推迟响应 $\chi(t)$ & 冷却与锁存能力 & 无信号原理（$D_{\FTL}$） \\
 \midrule
 共享非局域浴（$\beta=0$） & $\beta=0$ & $\equiv 0$ & 无冷却（高温熔化） & 归零（马尔可夫极限） \\
 共享非局域浴（$\beta>0$） & $\beta>0$ & $\operatorname{Re}\tilde{\chi}(0)>0$ & 可冷却锁存 & 破坏（$\mathcal{O}(10^{-1})$） \\
@@ -532,19 +564,21 @@ D_{\FTL}^{(\mathrm{local})}(t) \equiv 0 \qquad (\forall\,\beta_A,\beta_B \ge 0,\
 
 \section{介观实验预言与讨论}\label{sec:discussion}
 
-第~\ref{sec:way_dfs}--\ref{sec:causality} 节建立的尺度相对性框架，在实验预言上同时区别于教科书理想脉冲测量理论与绝对尺度客观坍缩模型~\cite{Bassi2013}。绝对尺度坍缩模型在微观量子芯片上偏离标准量子力学的幅度被压低 16--18 个数量级而难以检出，却在超低温悬臂梁~\cite{Vinante2020} 与地下辐射探测~\cite{Bassi2013} 中预言无源自发加热；与之相反，本文框架不含任何绝对质量或长度阈值，对孤立系统（$g=0$）预言零自发加热，而只要在 8--12 比特可编程量子处理器上将局域相对资源比调入介观区（$\eta_{\QRF}\sim 1$、$\Pi_{\br}\sim 1$ 或 $\Pi_{\latch}\sim 1$），即可触发完整的多态相变。
+第~\ref{sec:way_dfs}--\ref{sec:causality} 节建立的尺度相对性框架，在实验预言上同时区别于教科书理想脉冲测量理论与绝对尺度客观坍缩模型~\cite{Bassi2013}。绝对尺度坍缩模型在微观量子芯片上偏离标准量子力学的幅度被压低 16--18 个数量级而难以检出，却在超低温悬臂梁~\cite{Vinante2020} 与地下辐射探测~\cite{Bassi2013} 中预言无源自发加热；与之相反，本文框架不含任何绝对质量或长度阈值，对孤立系统（$g=0$）预言零自发加热，而只要将局域相对资源比调入介观区（$\eta_{\QRF}\sim 1$、$\Pi_{\br}\sim 1$ 或 $\Pi_{\latch}\sim 1$），即可触发多态操作性动力学相区转变。就物理硬件资源而言，上文提及的 8--12 比特配额\emph{仅}涵盖逻辑 DFS 自旋链 $N_S+2N_R$（$N_S=1\text{--}2,\ N_R=4\text{--}5$），尚未计入自主时钟希尔伯特空间（本文仿真中 $d_C=44\text{--}400$）。若采用独热编码实现紧束缚时钟需 44--400 比特，而二进制编码虽可压缩至 6--9 比特，却需要非局域多比特递增门来实现最近邻跃迁。更切实可行的实验载体是混合架构：将 8--12 个自旋寄存器比特耦合至玻色腔 Fock 阶梯（电路 QED）、离子阱声子运动模或合成频率/时间维度，或采用专为观测势垒反射与逆向过滤起始而缩减的原理验证时钟链（$d_C\approx 12\text{--}20$）。
 
-具体而言，以下四项介观特征可在现有超导跨导比特阵列或离子阱链平台上直接检验：
+具体而言，以下四项介观特征可在上述混合超导跨导比特--谐振腔或离子阱自旋--声子平台上检验：
 \begin{enumerate}
-\item \emph{耦合强度、锁存势与波包宽度的倒 U 型宜居窗口}：外加经典脉冲门控预言增大 $g$ 或 $\kappa$ 总能单调压制内部置乱 $J_{\scr}$ 并提升客观度；自主有限带宽时钟门控（定理~\ref{thm:clock_habitable} 与~\ref{thm:unified}）则预言扫描 $g$、$\kappa$ 或 $\sigma_C$ 时 $T\cdot I_1^{(\cond)}$ 与 $I_3^{(\cond)}$ 均呈现双侧塌陷的倒 U 型宜居窗口，且最优波包宽度 $\sigma_C^*$ 随 $\Pi_\omega=\Omega_C/\omega_S$ 增大而展宽并抬升。
+\item \emph{耦合强度、锁存势与波包宽度的倒 U 型宜居窗口}：外加经典脉冲门控预言增大 $g$ 或 $\kappa$ 总能单调压制内部置乱 $J_{\scr}$ 并提升客观度；自主有限带宽时钟门控（命题~\ref{prop:clock_habitable} 与~\ref{prop:unified_phases}，定理~\ref{thm:unified}）则预言扫描 $g$、$\kappa$ 或 $\sigma_C$ 时 $T\cdot I_1^{(\cond)}$ 与 $I_3^{(\cond)}$ 均呈现双侧塌陷的倒 U 型宜居窗口，且最优波包宽度 $\sigma_C^*$ 随 $\Pi_\omega=\Omega_C/\omega_S$ 增大而展宽并抬升。
 \item \emph{结果条件化的非对称双峰时钟到达延迟}：在非对称亮/暗读出 $g|1\rangle\langle 1|_S\otimes\hat{G}_R\otimes\hat{\Pi}_C^{(\win)}$（引理~\ref{lem:disp_decoh}）下，按系统结果 $a_S\in\{0,1\}$ 条件化末态时钟格点分布，可在亚势垒区观测到空间到达峰间距 $\Delta m_{\mathrm{exit}}\approx\frac{W}{2}\Pi_{\br,\typ}^2$（$\Pi_{\br,\typ}=0.2\text{--}0.8$ 对应 $0.24\text{--}1.79$ 格点）以及反射势垒前的四次方 $\Pi_{\br}^4$ 条件色散退相干标度。
-\item \emph{扇区选择性逆向过滤与非弹性耗散缓解}：将出窗稳定势 $\kappa$ 增至超过 $\kappa_{\max}=\Omega_C/(2N_R^2)$（推论~\ref{cor:reverse_filter}）会使经典指针扇区近乎全反射（$T_{|M|=N_R}<0.01$）而置乱错误扇区继续透射，导致总透射率保持高位的同时 $I_3^{(\cond)}$ 转负；接入局域可控冷却通道（定理~\ref{thm:tradeoff}）则以可测熵产生为代价非弹性抬升 $T_{|M|=N_R}$（在 176 维基准中提升 $4.67$ 倍）。
-\item \emph{双侧热力学宜居窗口与 $N_R$ 标度扩张}：将 4--6 逻辑比特双稳态寄存器耦合至可调温度工程热浴（定理~\ref{thm:thermal_habitable}），可同时观测到高温阿伦尼乌斯熔化与低温奇宇称猫态泵浦（$P(|E_0\rangle)\to 1$，纯偶宇称耦合下消失），且对数窗口宽度 $\ln(\Delta E_{\flip}/\Delta E_{\tun})$ 随 $N_R$ 增大沿两体 $\lceil N_R/2\rceil$ 阶梯单调扩张。
+\item \emph{扇区选择性逆向过滤与非弹性耗散缓解}：将出窗稳定势 $\kappa$ 增至超过 $\kappa_{\max}=\Omega_C/(2N_R^2)$（引理~\ref{lem:step_trans} 与推论~\ref{cor:reverse_filter}）会使经典指针扇区近乎全反射（$T_{|M|=N_R}<0.01$）而置乱错误扇区继续透射，导致总透射率保持高位的同时 $I_3^{(\cond)}$ 转负；接入局域可控冷却通道（命题~\ref{prop:tradeoff}）则以可测熵产生为代价非弹性抬升 $T_{|M|=N_R}$（在 176 维基准中提升 $4.67$ 倍）。
+\item \emph{双侧热力学宜居窗口与 $N_R$ 标度扩张}：将 4--6 逻辑比特双稳态寄存器耦合至可调温度工程热浴（命题~\ref{prop:tun_scale} 与~\ref{prop:thermal_habitable}），可同时观测到高温阿伦尼乌斯熔化与低温奇宇称猫态泵浦（$P(|E_0\rangle)\to 1$，纯偶宇称耦合下消失），且对数窗口宽度 $\ln(\Delta E_{\flip}/\Delta E_{\tun})$ 随 $N_R$ 增大沿两体 $\lceil N_R/2\rceil$ 阶梯超线性扩张。
 \end{enumerate}
 
-关于跨平台标度与理论诠释，有两点边界需要澄清。首先，在数据坍缩口径上，引理~\ref{lem:dim_lock} 保证了在\emph{同一色散家族}（如近邻紧束缚时钟链）内跨越不同绝对能标 $\Omega_C$ 与系统规模 $N_S\in\{1,2\}$ 时，物理量在无量纲坐标 $(\eta_{\QRF}, \Pi_\omega, \Pi_{\br}, \Pi_{\latch}, \Pi_{\flip}, \Pi_\beta)$ 上实现\emph{精确曲线坍缩}；而在不同色散几何的硬件平台（如玻色腔模与自旋链）之间，定量前置因子随能带结构变化，但渐近标度指数——包括 $\eta_{\QRF}^{-2}$ WAY 衰减、$\Pi_{\br}^4$ 条件色散退相干、瞬态 $\sqrt{N_R}$ 对比持久 $N_R$ 的带宽门槛以及热力学宜居窗口对数宽度的线性 $N_R$ 张开——保持形式普适。其次，本文证明的全部定理均为标准线性幺正及 CPTP 开放量子系统动力学的推论。对有限观察者的时钟或局域热浴求偏迹得到的是刻画系综统计、冗余经典关联与局域热力学的不当混合态；至于单次测量结果唯一性的本体论解释，则独立于上述有效动力学，可在纯幺正关系分支诠释与附加于同一线性有效主方程之上的线性兼容随机轨线展开之间保持中立。
+现实噪声预算对上述特征的观测施加三项主要约束。第一，通过数字 Trotter 化实现全连接无序置乱器 $\hat{H}_{\scr}^{(R)}$ 与时钟门控稳定势 $-\kappa\hat{M}_R^2\otimes\hat{\Pi}_C^{(\post)}$ 每步需 $\mathcal{O}(N_R^2)$ 个双比特纠缠门（外加条件受控相位深度），故优先选用模拟全连接自旋--声子或腔介导耦合。第二，分辨倒 U 型峰与双峰到达偏移要求相干时间满足 $T_1, T_2 \gg t_{\mathrm{tr}}+\tau_{\win}$，且读出保真度须足以分辨 $0.24\text{--}1.79$ 格点位移并区分 $|M_R|=N_R$ 与置乱错误扇区。第三，实验上无需扫描数值仿真的全部逆温度跨度 $\beta_O\in[0.01,600]$：观测双侧过渡只需在寄存器能标附近约两个数量级内夹住 $\Pi_{\flip}\sim 1$ 与 $\Pi_\beta\sim 1$（例如利用热库工程或重置速率可控的耗散辅助比特调控有效温度）。
 
-综合上述六项定理可见，在标准线性量子力学内部，测量保真度、冗余记录形成、时钟反作用与热力学持久性均可由局域有限观察者与被测系统之间的无量纲相对资源比决定，而无需在基本方程中引入任何固定的绝对尺度截断。
+关于跨平台标度与理论诠释，有两点边界需要澄清。首先，在数据坍缩口径上，引理~\ref{lem:dim_lock} 保证了在\emph{同一色散家族}（如近邻紧束缚时钟链）内跨越不同绝对能标 $\Omega_C$ 与系统规模 $N_S\in\{1,2\}$ 时，物理量在无量纲坐标 $(\eta_{\QRF}, \Pi_\omega, \Pi_{\br}, \Pi_{\latch}, \Pi_{\flip}, \Pi_\beta)$ 上实现\emph{精确曲线坍缩}；而在不同色散几何的硬件平台（如玻色腔模与自旋链）之间，定量前置因子随能带结构变化，但渐近标度指数——包括 $\eta_{\QRF}^{-2}$ WAY 衰减、领头阶 $\Pi_{\br}^4$ 条件色散退相干、瞬态 $\sqrt{N_R}$ 对比持久 $N_R$ 的带宽门槛以及单位均方根全连接置乱下热力学宜居窗口对数宽度的超线性（$N_R\ln N_R$ 加线性）张开——在各自显式前提下保持稳健。其次，本文证明的全部严格定理与引理均为标准线性幺正及 CPTP 开放量子系统动力学的推论，配套命题则给出在同一线性框架内经数值验证的领头阶微扰、渐近或模型内标度关系。对有限观察者的时钟或局域热浴求偏迹得到的是刻画系综统计、冗余经典关联与局域热力学的不当混合态；至于单次测量结果唯一性的本体论解释，则独立于上述有效动力学，可在纯幺正关系分支诠释与附加于同一线性有效主方程之上的线性兼容随机轨线展开之间保持中立。
+
+综合上述结果可见，在标准线性量子力学内部，测量保真度、冗余记录形成、时钟反作用与热力学持久性均可由局域有限观察者与被测系统之间的无量纲相对资源比决定，而无需在基本方程中引入任何固定的绝对尺度截断。
 
 \paragraph{数据与代码可复现性说明。}
 本文全部数值数据集、无序随机种子设定（无序置乱器代表样本取种子~123、40 组无序系综取种子~100--139、6 比特共享自旋浴取种子~42）及矢量图生成脚本均归档于配套代码仓库，并可通过一键复现驱动脚本 \texttt{reproduce.py} 完成全链路校验或从零重跑。

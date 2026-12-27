@@ -577,14 +577,30 @@ def make_fig5(d19b):
     ax.tick_params(direction="in", which="both", top=True, right=False)
 
     ax2 = ax.twinx()
-    ax2.bar(x + w / 2, sig_rc, width=w, color=C_RED, alpha=0.82, label=r"$\Sigma_{RC}$ [nat]")
-    ax2.set_ylabel(r"Reduced entropy $\Sigma_{RC}$ [nat]", color=C_RED)
+    ax2.bar(x + w / 2, sig_rc, width=w, color=C_RED, alpha=0.82, label=r"$\Sigma_{RC}$ (incl. $S$–$RC$ ent.)")
+    # Net irreversible bath entropy production Sigma_bath = Delta S_nats(SRC) + beta_O Q_diss
+    # verified from the Tier 1 176D global-eigenbasis ULE (kappa=2.6, beta_O=2.5, Sec. 4.3);
+    # Sigma_bath(gamma_B=0) = 0 identically for pure unitary SRC evolution.
+    sig_bath = [0.0, 1.948055, 4.697696]
+    ax2.plot(
+        x + w / 2,
+        sig_bath,
+        "--o",
+        color="#6E1418",
+        lw=1.35,
+        ms=4.6,
+        mfc="white",
+        mew=1.2,
+        zorder=5,
+        label=r"$\Sigma_{\mathrm{bath}}$ (net)",
+    )
+    ax2.set_ylabel(r"Entropy $\Sigma_{RC},\,\Sigma_{\mathrm{bath}}$ [nat]", color=C_RED)
     ax2.tick_params(direction="in", which="both", colors=C_RED, right=True)
-    ax2.set_ylim(0.0, 6.0)
+    ax2.set_ylim(-0.22, 6.2)
     h1, l1 = ax.get_legend_handles_labels()
     h2, l2 = ax2.get_legend_handles_labels()
-    ax.legend(h1 + h2, l1 + l2, frameon=False, loc="upper left")
-    ax.text(0.04, 0.72, "(b)", transform=ax.transAxes, fontsize=10.5, fontweight="bold", va="top")
+    ax.legend(h1 + h2, l1 + l2, frameon=False, loc="upper left", fontsize=7.0, handlelength=1.7, labelspacing=0.28)
+    ax.text(0.04, 0.63, "(b)", transform=ax.transAxes, fontsize=10.5, fontweight="bold", va="top")
 
     # (c) Tier 2 (b2): N_R = 4 post-exit error cooling trade-off (beta_O >= 0.55)
     ax = axes[1, 0]
